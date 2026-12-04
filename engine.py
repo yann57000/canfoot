@@ -235,7 +235,7 @@ main{{max-width:860px;margin:0 auto;padding:6px 16px 40px}}
 .facts b{{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#5b6472}}.facts span{{font-weight:700}}
 h2{{font:800 22px/1.2 'Inter Tight',Inter,sans-serif;margin:26px 0 6px}}h3.day{{font:800 15px 'Inter Tight',Inter,sans-serif;color:{c['link']};margin:18px 0 4px;text-transform:capitalize}}
 .meta{{font-size:13px;color:#5b6472;margin:0}}
-.tabs{{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}}.ctab{{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}}.ctab button{{flex:none}}.tabs small{{opacity:.6;font-weight:700}}.tabs button{{border:1px solid #d5d9e0;background:#fff;border-radius:99px;padding:5px 12px;font:600 13px Inter;cursor:pointer}}.tabs button.on{{background:{c['bg']};color:#fff;border-color:{c['bg']}}}
+.tabs{{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}}.ctab{{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}}.ctab button{{flex:none}}.tabs small{{opacity:.6;font-weight:700}}.pfiche{{display:block;margin:10px 0 0;background:{c['bg']};color:#fff;font-weight:700;padding:11px 14px;border-radius:12px;text-decoration:none}}.pfiche[hidden]{{display:none}}.tabs button{{border:1px solid #d5d9e0;background:#fff;border-radius:99px;padding:5px 12px;font:600 13px Inter;cursor:pointer}}.tabs button.on{{background:{c['bg']};color:#fff;border-color:{c['bg']}}}
 .nl{{list-style:none;margin:0;padding:0}}.nl li{{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #e6e8ec}}
 .nl time{{flex:none;width:44px;font:700 13px Inter;color:#5b6472;padding-top:2px}}.nl a{{color:#151a22;text-decoration:none;font-weight:600}}.nl a:hover{{color:{c['link']}}}
 .nl small{{display:block;color:#5b6472;font-size:12px;text-transform:uppercase;letter-spacing:.03em;margin-top:2px}}
@@ -273,7 +273,8 @@ def tabs_js():
             "document.querySelectorAll('h3.day').forEach(function(h){var u=h.nextElementSibling;h.hidden=u&&![].some.call(u.children,function(li){return!li.hidden})})}"
             "document.querySelectorAll('.tabs').forEach(function(t){t.querySelectorAll('button').forEach(function(b){b.onclick=function(){"
             "t.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');f[t.dataset.f]=b.dataset.v;"
-            "if(t.dataset.f==='k'){try{history.replaceState(null,'',b.dataset.v?'#pays='+b.dataset.v:location.pathname)}catch(e){}}apply()}})});"
+            "if(t.dataset.f==='k'){try{history.replaceState(null,'',b.dataset.v?'#pays='+b.dataset.v:location.pathname)}catch(e){}"
+            "var a=document.getElementById('pfiche');if(a){a.hidden=!b.dataset.v;if(b.dataset.v){a.href='pays/'+b.dataset.v+'.html';a.textContent=a.dataset.l+' '+b.dataset.n+' →'}}}apply()}})});"
             "var m=location.hash.match(/pays=([a-z]{2})/);if(m){var b=document.querySelector('.ctab button[data-v='+m[1]+']');if(b)b.click()}})()</script>")
 
 
@@ -472,7 +473,9 @@ def build(offline=False):
         if order:
             lab = {"fr": "Tous les pays", "en": "All countries", "es": "Todos"}.get(lang, "All")
             tabs += (f'<div class="tabs ctab" data-f="k"><button class="on" data-v="">🌍 {lab}</button>'
-                     + "".join(f'<button data-v="{k}">{cmap[k]["flag"]} {e(cmap[k].get(lang, cmap[k]["en"]))} <small>{cnt[k]}</small></button>' for k in order) + "</div>")
+                     + "".join(f'<button data-v="{k}" data-n="{cmap[k]["flag"]} {e(cmap[k].get(lang, cmap[k]["en"]))}">{cmap[k]["flag"]} {e(cmap[k].get(lang, cmap[k]["en"]))} <small>{cnt[k]}</small></button>' for k in order) + "</div>")
+            see = {"fr": "Voir la fiche", "en": "See the team page", "es": "Ver la ficha"}.get(lang, "See")
+            tabs += f'<a class="pfiche" id="pfiche" href="#" hidden data-l="{see}"></a>'
         facts = "".join(f'<div><b>{e(k)}</b><span>{v}</span></div>' for k, v in H.get("facts", []))
         body = (f'<section class="hero"><h1>{e(H["h1"])}</h1><p>{e(H["sub"])}</p>{countdown(lang)}</section>'
                 + (f'<div class="facts">{facts}</div>' if facts else "")
