@@ -302,10 +302,11 @@
     ]
    },
    "video": {
-    "id": "WnRRXOwT9UQ",
+    "id": "ZnREBWdLyQU",
+    "src": "FIFA",
     "cap": {
-     "fr": "Tous ses buts à la CAN 2006",
-     "en": "All his goals at AFCON 2006"
+     "fr": "Le rugissement du Lion",
+     "en": "Roar of a Lion"
     }
    }
   },
@@ -335,10 +336,11 @@
     ]
    },
    "video": {
-    "id": "QGJ0Zujnax0",
+    "id": "hFS6jgWGeC8",
+    "src": "FIFA",
     "cap": {
-     "fr": "Le portrait FIFA de Roger Milla",
-     "en": "FIFA Classic Player: Roger Milla"
+     "fr": "Ses buts et ses meilleurs moments au Mondial 1990",
+     "en": "His goals and best moments at the 1990 World Cup"
     }
    }
   },
@@ -366,10 +368,11 @@
     ]
    },
    "video": {
-    "id": "WO-LcwibqDU",
+    "id": "pUx_q_nRY5I",
+    "src": "CAF TV",
     "cap": {
-     "fr": "L'histoire de Rigobert Song",
-     "en": "The Rigobert Song story"
+     "fr": "Les visages de la CAN : Rigobert Song",
+     "en": "Different Faces of AFCON: Rigobert Song"
     }
    }
   },
@@ -399,10 +402,11 @@
     ]
    },
    "video": {
-    "id": "zR-zGjW9BYA",
+    "id": "6gKmYuGaUGQ",
+    "src": "Africanews",
     "cap": {
-     "fr": "Son triplé contre le Zimbabwe à la CAN 2004",
-     "en": "His hat-trick against Zimbabwe at AFCON 2004"
+     "fr": "Football Planet avec Patrick Mboma",
+     "en": "Football Planet with Patrick Mboma"
     }
    }
   },
@@ -426,13 +430,6 @@
     "en": [
      "African Player of the Year 1979 and 1982"
     ]
-   },
-   "video": {
-    "id": "tgsdBOwgpWw",
-    "cap": {
-     "fr": "Ses plus beaux arrêts",
-     "en": "His best saves"
-    }
    }
   },
   {
@@ -459,10 +456,11 @@
     ]
    },
    "video": {
-    "id": "k-MwmK0qkLA",
+    "id": "Y8gUO6gCQHQ",
+    "src": "CAF TV",
     "cap": {
-     "fr": "Décryptage : Ahmed Hassan, légende égyptienne",
-     "en": "Ahmed Hassan, Egyptian legend"
+     "fr": "Tous ses buts à la CAN",
+     "en": "All his AFCON goals"
     }
    }
   },
@@ -490,10 +488,11 @@
     ]
    },
    "video": {
-    "id": "GrnkrfqI1RA",
+    "id": "NgkOt29Zzjs",
+    "src": "CAF TV",
     "cap": {
-     "fr": "CAN 2017 : la légende vivante des Pharaons",
-     "en": "AFCON 2017: the living legend of the Pharaohs"
+     "fr": "Entretien avec Essam El-Hadary",
+     "en": "Interview with Essam El-Hadary"
     }
    }
   },
@@ -519,13 +518,6 @@
      "African champion 1986, 1998 and 2006",
      "Egypt's all-time top scorer"
     ]
-   },
-   "video": {
-    "id": "XE65QAg-Xl8",
-    "cap": {
-     "fr": "Ses plus beaux buts",
-     "en": "His best goals"
-    }
    }
   },
   {
@@ -552,10 +544,11 @@
     ]
    },
    "video": {
-    "id": "y7ksJiDHfNw",
+    "id": "Pps7ADl1Dds",
+    "src": "CAF TV",
     "cap": {
-     "fr": "Tous ses buts à la CAN",
-     "en": "Every AFCON goal by Aboutrika"
+     "fr": "Entretien avec Aboutrika (en arabe)",
+     "en": "Interview with Aboutrika (in Arabic)"
     }
    }
   },
@@ -581,13 +574,6 @@
      "African champion 1986",
      "African Player of the Year 1983"
     ]
-   },
-   "video": {
-    "id": "Bv-vfnT4OHE",
-    "cap": {
-     "fr": "Ses buts avec l'Égypte",
-     "en": "His goals for Egypt"
-    }
    }
   },
   {
@@ -614,10 +600,11 @@
     ]
    },
    "video": {
-    "id": "6WdIhCaiXxw",
+    "id": "tMMl0QoCD9g",
+    "src": "Africanews",
     "cap": {
-     "fr": "Laurent Pokou, le plus grand joueur de la Côte d'Ivoire ?",
-     "en": "Laurent Pokou, Ivory Coast's greatest ever?"
+     "fr": "Hommage à l'ancien goléador ivoirien",
+     "en": "Tribute to the Ivorian goal machine"
     }
    }
   },
@@ -648,10 +635,11 @@
    },
    "img": "img/didier-drogba.jpg",
    "video": {
-    "id": "OPcqUrwjooA",
+    "id": "mvr9BFH0sZo",
+    "src": "CAF TV",
     "cap": {
-     "fr": "Tous ses buts avec les Éléphants",
-     "en": "All his goals for Ivory Coast"
+     "fr": "Tous ses buts à la CAN",
+     "en": "All his AFCON goals"
     }
    }
   },
@@ -679,10 +667,11 @@
     ]
    },
    "video": {
-    "id": "aIK8DDQWn9U",
+    "id": "r1rFci3VGpQ",
+    "src": "CAF TV",
     "cap": {
-     "fr": "Sa reprise de volée contre la RD Congo, demi-finale de la CAN 2015",
-     "en": "His volley against DR Congo, AFCON 2015 semi-final"
+     "fr": "Sa frappe surpuissante à la CAN 2015",
+     "en": "His thunderbolt at AFCON 2015"
     }
    }
   },
@@ -708,13 +697,6 @@
      "African champion 2015",
      "Scored the winning penalty in the final"
     ]
-   },
-   "video": {
-    "id": "qtWMuSnckY4",
-    "cap": {
-     "fr": "La séance de tirs au but de la finale 2015 (9-8)",
-     "en": "The AFCON 2015 final shoot-out (9-8)"
-    }
    }
   },
   {
@@ -741,10 +723,11 @@
     ]
    },
    "video": {
-    "id": "iganntvbUm8",
+    "id": "_S9sFlf3zXU",
+    "src": "CAF TV",
     "cap": {
-     "fr": "Son but vainqueur en finale de la CAN 2023 (France 24)",
-     "en": "His winning goal in the AFCON 2023 final (France 24)"
+     "fr": "Nigeria – Côte d'Ivoire, finale 2023 : le résumé",
+     "en": "Nigeria v Ivory Coast, 2023 final: highlights"
     }
    }
   },
@@ -772,10 +755,11 @@
     ]
    },
    "video": {
-    "id": "3g5qaiPnPLE",
+    "id": "EcIXRcC1vDI",
+    "src": "Africanews",
     "cap": {
-     "fr": "Ses buts à la CAN et sa carrière",
-     "en": "His AFCON goals and career"
+     "fr": "Abedi Pelé dans Football Planet",
+     "en": "Abedi Pelé on Football Planet"
     }
    }
   },
@@ -803,10 +787,11 @@
     ]
    },
    "video": {
-    "id": "_miSAOhMRro",
+    "id": "Oy7uBgyjRU0",
+    "src": "CAF TV",
     "cap": {
-     "fr": "Ses buts à la CAN avec le Ghana",
-     "en": "His AFCON goals for Ghana"
+     "fr": "Ghana – Algérie, CAN 2015 : le résumé",
+     "en": "Ghana v Algeria, AFCON 2015: highlights"
     }
    }
   },
@@ -834,10 +819,11 @@
     ]
    },
    "video": {
-    "id": "nG10fkD2xwY",
+    "id": "e6S2Q0_D8VI",
+    "src": "FIFA",
     "cap": {
-     "fr": "L'histoire de « Big Boss » Keshi",
-     "en": "The untold story of Stephen Keshi"
+     "fr": "Stephen Keshi raconte son numéro",
+     "en": "Stephen Keshi on his shirt number"
     }
    }
   },
@@ -867,10 +853,11 @@
     ]
    },
    "video": {
-    "id": "RA-JGxSkaPA",
+    "id": "LtL861iQHQY",
+    "src": "FIFA",
     "cap": {
-     "fr": "Hommage au « Goalsfather » du Nigeria",
-     "en": "Tribute to Nigeria's 'Goalsfather'"
+     "fr": "Les buts du Nigeria au Mondial 1994, dont Yekini",
+     "en": "Nigeria's 1994 World Cup goals, Yekini included"
     }
    }
   },
@@ -896,10 +883,11 @@
     ]
    },
    "video": {
-    "id": "3CDE8VT_QPY",
+    "id": "SKizff1Hf2s",
+    "src": "FIFA",
     "cap": {
-     "fr": "Ses buts, dribbles et gestes de génie",
-     "en": "His goals, dribbles and trickery"
+     "fr": "Les icônes du Nigeria en Coupe du monde",
+     "en": "Nigeria's World Cup icons"
     }
    }
   },
@@ -925,10 +913,11 @@
     ]
    },
    "video": {
-    "id": "VrB_5yzVnHU",
+    "id": "pYpfYKn1LC4",
+    "src": "FIFA",
     "cap": {
-     "fr": "Ses plus beaux arrêts en Coupe du monde",
-     "en": "His best World Cup saves"
+     "fr": "Ses grands moments en Coupe du monde",
+     "en": "His World Cup moments"
     }
    }
   },
@@ -956,10 +945,11 @@
     ]
    },
    "video": {
-    "id": "FnkyASgp_5c",
+    "id": "CARL8tqQibM",
+    "src": "FIFA",
     "cap": {
-     "fr": "Mikel parle de la CAN (CNN)",
-     "en": "Mikel on the AFCON (CNN)"
+     "fr": "« 11 contre Ebola » avec Mikel",
+     "en": "'11 Against Ebola' with Mikel"
     }
    }
   },
@@ -988,13 +978,6 @@
      "French league top scorer 1986 (FC Metz)",
      "Led Senegal on their return to AFCON in 1986"
     ]
-   },
-   "video": {
-    "id": "O0rJn68mOBk",
-    "cap": {
-     "fr": "Jules Bocandé, Legends Don't Die",
-     "en": "Jules Bocandé, Legends Don't Die"
-    }
    }
   },
   {
@@ -1023,10 +1006,11 @@
     ]
    },
    "video": {
-    "id": "-6yQpjAbksE",
+    "id": "yBDRLIZfRdk",
+    "src": "FIFA",
     "cap": {
-     "fr": "Ses meilleurs gestes à la CAN 2002",
-     "en": "His best skills at AFCON 2002"
+     "fr": "Sénégal – Uruguay, Mondial 2002",
+     "en": "Senegal v Uruguay, 2002 World Cup"
     }
    }
   },
@@ -1054,10 +1038,11 @@
     ]
    },
    "video": {
-    "id": "N3jY2fVVTbI",
+    "id": "3uoU3jsmsPc",
+    "src": "FIFA",
     "cap": {
-     "fr": "Il s'appelle Khalilou Fadiga (portrait)",
-     "en": "Khalilou Fadiga: a portrait"
+     "fr": "Tous les buts du Sénégal en Coupe du monde",
+     "en": "All of Senegal's World Cup goals"
     }
    }
   },
@@ -1086,9 +1071,10 @@
    },
    "video": {
     "id": "1AzU-LtAP3g",
+    "src": "FIFA",
     "cap": {
-     "fr": "Tony Sylva raconte Sénégal – France 2002 (FIFA)",
-     "en": "Tony Sylva recalls Senegal v France 2002 (FIFA)"
+     "fr": "Tony Sylva raconte la victoire sur la France en 2002",
+     "en": "Tony Sylva on the 2002 win over France"
     }
    }
   },
@@ -1116,10 +1102,11 @@
     ]
    },
    "video": {
-    "id": "QrFr0G4s7yI",
+    "id": "vYIJYae20yM",
+    "src": "FIFA",
     "cap": {
-     "fr": "Son but en or contre la Suède, Coupe du monde 2002 (FIFA)",
-     "en": "His golden goal against Sweden, 2002 World Cup (FIFA)"
+     "fr": "Les buts du Sénégal au Mondial 2002, dont son but en or",
+     "en": "Senegal's 2002 World Cup goals, his golden goal included"
     }
    }
   },
@@ -1149,10 +1136,11 @@
     ]
    },
    "video": {
-    "id": "iwxyO6v_AZs",
+    "id": "lHT5r4V1alk",
+    "src": "RFI",
     "cap": {
-     "fr": "Son but historique contre la France en 2002 (FIFA)",
-     "en": "His historic goal against France in 2002 (FIFA)"
+     "fr": "Hommage à Papa Bouba Diop",
+     "en": "Tribute to Papa Bouba Diop"
     }
    }
   },
@@ -1180,10 +1168,11 @@
     ]
    },
    "video": {
-    "id": "EG56f3f47HA",
+    "id": "_FXHPN-Lrzc",
+    "src": "France 24",
     "cap": {
-     "fr": "CAN 2021 : le Sénégal remporte sa première Coupe d'Afrique",
-     "en": "AFCON 2021: Senegal win their first title"
+     "fr": "Entretien avec Aliou Cissé",
+     "en": "Interview with Aliou Cissé"
     }
    }
   },
@@ -1211,10 +1200,11 @@
     ]
    },
    "video": {
-    "id": "KIAQP3ZihQ0",
+    "id": "Wj3NBjXB3AE",
+    "src": "FIFA",
     "cap": {
-     "fr": "Koulibaly soulève la Coupe d'Afrique 2021",
-     "en": "Koulibaly lifts the AFCON 2021 trophy"
+     "fr": "Koulibaly décisif contre l'Équateur, Mondial 2022",
+     "en": "Koulibaly steals the show v Ecuador, 2022 World Cup"
     }
    }
   },
@@ -1244,10 +1234,11 @@
     ]
    },
    "video": {
-    "id": "mj7i_0xgOE0",
+    "id": "upzV0og_axo",
+    "src": "CAF TV",
     "cap": {
-     "fr": "Ses plus beaux arrêts à la CAN 2021",
-     "en": "His best saves at AFCON 2021"
+     "fr": "Ses plus beaux arrêts, meilleur gardien de la CAN 2021",
+     "en": "His top saves, AFCON 2021 best goalkeeper"
     }
    }
   },
@@ -1275,10 +1266,11 @@
     ]
    },
    "video": {
-    "id": "P0fOFl85MiE",
+    "id": "EGfTNsPa2vw",
+    "src": "CAF TV",
     "cap": {
-     "fr": "Le tir au but vainqueur de la finale 2021 contre l'Égypte",
-     "en": "The winning penalty in the 2021 final against Egypt"
+     "fr": "Tous ses buts à la CAN",
+     "en": "All his AFCON goals"
     }
    }
   },
@@ -1306,10 +1298,11 @@
     ]
    },
    "video": {
-    "id": "ALmxxHJuruA",
+    "id": "7VujwrYmVbs",
+    "src": "FIFA",
     "cap": {
-     "fr": "Rabah Madjer, à jamais dans le panthéon du football",
-     "en": "Rabah Madjer, forever in football's pantheon"
+     "fr": "L'Algérie bat la RFA au Mondial 1982",
+     "en": "Algeria shock West Germany at the 1982 World Cup"
     }
    }
   },
@@ -1337,10 +1330,11 @@
     ]
    },
    "video": {
-    "id": "YXeQuUu0xNc",
+    "id": "RqayXF_VAAg",
+    "src": "CAF TV",
     "cap": {
-     "fr": "Son coup franc à la 95e contre le Nigeria, demi-finale 2019",
-     "en": "His 95th-minute free kick against Nigeria, 2019 semi-final"
+     "fr": "Tous ses buts à la CAN",
+     "en": "All his AFCON goals"
     }
    }
   },
@@ -1368,10 +1362,11 @@
     ]
    },
    "video": {
-    "id": "FGGuOxFJbMA",
+    "id": "Gd_bIfDOuwY",
+    "src": "FIFA",
     "cap": {
-     "fr": "Son but légendaire contre la RFA, Coupe du monde 1982",
-     "en": "His legendary goal against West Germany, 1982 World Cup"
+     "fr": "L'exploit face à la RFA en 1982 (résumé long)",
+     "en": "The 1982 upset of West Germany (extended highlights)"
     }
    }
   },
@@ -1399,10 +1394,11 @@
     ]
    },
    "video": {
-    "id": "zzBJ9A91LMw",
+    "id": "lgSsS4dxWcg",
+    "src": "France 24",
     "cap": {
-     "fr": "Meilleur joueur de la CAN 2019 : « On a gagné pour le peuple »",
-     "en": "AFCON 2019 best player: 'We won for the people'"
+     "fr": "Élu meilleur joueur de la CAN 2019",
+     "en": "Named best player of AFCON 2019"
     }
    }
   },
@@ -1430,10 +1426,11 @@
     ]
    },
    "video": {
-    "id": "7c0tzJATnE0",
+    "id": "L7g7uoFxEz4",
+    "src": "beIN SPORTS",
     "cap": {
-     "fr": "Le Maroc champion d'Afrique 1976 (images d'époque)",
-     "en": "Morocco win the 1976 AFCON (archive footage)"
+     "fr": "Hommage à Ahmed Faras",
+     "en": "Tribute to Ahmed Faras"
     }
    }
   },
@@ -1459,13 +1456,6 @@
      "African Player of the Year 1986",
      "AFCON 2004 finalist (head coach)"
     ]
-   },
-   "video": {
-    "id": "O-IdtKw46hg",
-    "cap": {
-     "fr": "Ses plus beaux arrêts avec le Maroc",
-     "en": "His best saves for Morocco"
-    }
    }
   },
   {
@@ -1490,10 +1480,11 @@
     ]
    },
    "video": {
-    "id": "ehY8Tf6DqsQ",
+    "id": "SWUgnFJorKc",
+    "src": "FIFA",
     "cap": {
-     "fr": "Son retourné contre l'Égypte, CAN 1998",
-     "en": "His overhead kick against Egypt, AFCON 1998"
+     "fr": "Maroc 2-2 Norvège, Mondial 1998",
+     "en": "Morocco 2-2 Norway, 1998 World Cup"
     }
    }
   },
@@ -1521,10 +1512,11 @@
     ]
    },
    "video": {
-    "id": "9Gy7yoaqMyE",
+    "id": "WWTHLsTXT6I",
+    "src": "FIFA",
     "cap": {
-     "fr": "Zambie 1-0 Égypte, CAN 1992 : son but",
-     "en": "Zambia 1-0 Egypt, AFCON 1992: his goal"
+     "fr": "Kalusha Bwalya se confie",
+     "en": "Kalusha Bwalya speaks"
     }
    }
   },
@@ -1552,10 +1544,11 @@
     ]
    },
    "video": {
-    "id": "7Ss6VArhofE",
+    "id": "DlWpEeBjTk4",
+    "src": "SuperSport",
     "cap": {
-     "fr": "Ses buts avec la Zambie",
-     "en": "His goals for Zambia"
+     "fr": "Son retourné spectaculaire",
+     "en": "His spectacular overhead kick"
     }
    }
   },
@@ -1583,10 +1576,11 @@
     ]
    },
    "video": {
-    "id": "9JTm7McFpzA",
+    "id": "hqXqk8cjSN8",
+    "src": "AFP",
     "cap": {
-     "fr": "Le tir au but qui donne la CAN 2012 à la Zambie",
-     "en": "The penalty that won Zambia the 2012 AFCON"
+     "fr": "La Zambie en demi-finale de la CAN 2012",
+     "en": "Zambia reach the 2012 AFCON semi-finals"
     }
    }
   },
@@ -1614,10 +1608,11 @@
     ]
    },
    "video": {
-    "id": "ji6Tuo7jbbM",
+    "id": "A388BPgZ8Yc",
+    "src": "FilGoal",
     "cap": {
-     "fr": "Égypte 2-3 Zaïre, demi-finale 1974 : son doublé",
-     "en": "Egypt 2-3 Zaire, 1974 semi-final: his brace"
+     "fr": "L'histoire du recordman de buts sur une CAN (en arabe)",
+     "en": "The story of the single-AFCON scoring record holder (in Arabic)"
     }
    }
   },
@@ -1647,10 +1642,11 @@
     ]
    },
    "video": {
-    "id": "JvAHoSS_V24",
+    "id": "AGRYAYiBWqk",
+    "src": "FIFA",
     "cap": {
-     "fr": "Sa célèbre danse assise, à la CAN 2015 (RD Congo – Guinée équatoriale)",
-     "en": "His famous sitting dance at AFCON 2015 (DR Congo v Equatorial Guinea)"
+     "fr": "L'homme derrière une célébration unique",
+     "en": "The man behind a unique goal celebration"
     }
    }
   },
@@ -1676,13 +1672,6 @@
      "African champion 1996",
      "Scored twice in the final"
     ]
-   },
-   "video": {
-    "id": "rFq4dE-Cm7s",
-    "cap": {
-     "fr": "La finale 1996 : ses deux buts contre la Tunisie",
-     "en": "The 1996 final: his two goals against Tunisia"
-    }
    }
   },
   {
@@ -1707,10 +1696,11 @@
     ]
    },
    "video": {
-    "id": "6Et6XrG8Fkw",
+    "id": "y5p4F9qSAd8",
+    "src": "SuperSport",
     "cap": {
-     "fr": "Neil Tovey raconte le trophée remis par Mandela",
-     "en": "Neil Tovey on receiving the trophy from Mandela"
+     "fr": "Neil Tovey, capitaine champion 1996",
+     "en": "Neil Tovey, 1996 winning captain"
     }
    }
   },
@@ -1738,10 +1728,11 @@
     ]
    },
    "video": {
-    "id": "2oTrxcSsB1c",
+    "id": "mtriWp9yLPE",
+    "src": "beIN SPORTS",
     "cap": {
-     "fr": "Tarak Dhiab, Ballon d'or africain",
-     "en": "Tarak Dhiab, African Golden Ball"
+     "fr": "Tarak Dhiab invité de beIN (en arabe)",
+     "en": "Tarak Dhiab on beIN (in Arabic)"
     }
    }
   },
@@ -1767,10 +1758,11 @@
     ]
    },
    "video": {
-    "id": "wcwvtooPwFQ",
+    "id": "tY28I1SxJm8",
+    "src": "CAF TV",
     "cap": {
-     "fr": "Son premier et son dernier but avec le Mali",
-     "en": "His first and last goals for Mali"
+     "fr": "Entretien avec Frédéric Kanouté",
+     "en": "Interview with Frédéric Kanouté"
     }
    }
   },
@@ -1798,10 +1790,11 @@
     ]
    },
    "video": {
-    "id": "mrzfbUwf8dI",
+    "id": "kgxzNUSr1LQ",
+    "src": "CAF TV",
     "cap": {
-     "fr": "Angola 4-4 Mali, CAN 2010 : la remontée folle",
-     "en": "Angola 4-4 Mali, AFCON 2010: the crazy comeback"
+     "fr": "Afrique du Sud – Mali, CAN 2013",
+     "en": "South Africa v Mali, AFCON 2013"
     }
    }
   },
@@ -1825,13 +1818,6 @@
     "en": [
      "African champion 1963, 1965 and 1982 (Ghana)"
     ]
-   },
-   "video": {
-    "id": "RG46OYqmXCM",
-    "cap": {
-     "fr": "C.K. Gyamfi, pionnier du football ghanéen",
-     "en": "C.K. Gyamfi, Ghanaian football pioneer"
-    }
    }
   },
   {
@@ -1856,13 +1842,6 @@
      "African champion 1959 (player)",
      "African champion 1998 (head coach)"
     ]
-   },
-   "video": {
-    "id": "e8Vap3rgTMc",
-    "cap": {
-     "fr": "La FIFA rend hommage à El-Gohary",
-     "en": "FIFA celebrates El-Gohary's legacy"
-    }
    }
   },
   {
@@ -1890,9 +1869,10 @@
    },
    "video": {
     "id": "ZIf0cdRLaw0",
+    "src": "CANAL+ Sport Afrique",
     "cap": {
-     "fr": "Claude Le Roy raconte sa CAN 1988 avec le Cameroun",
-     "en": "Claude Le Roy on his 1988 AFCON with Cameroon"
+     "fr": "Le Roy raconte Maroc – Cameroun 1988",
+     "en": "Le Roy on Morocco v Cameroon 1988"
     }
    }
   },
@@ -1916,13 +1896,6 @@
     "en": [
      "3 AFCONs in a row: 2006, 2008, 2010"
     ]
-   },
-   "video": {
-    "id": "tPHpuLlpOYE",
-    "cap": {
-     "fr": "Le triplé de l'Égypte (2006, 2008, 2010)",
-     "en": "Egypt's AFCON treble (2006, 2008, 2010)"
-    }
    }
   },
   {
@@ -1949,10 +1922,11 @@
     ]
    },
    "video": {
-    "id": "pP-zR1EKIrg",
+    "id": "6cu6SfKC0jQ",
+    "src": "France 24",
     "cap": {
-     "fr": "Renard raconte la CAN 2012 avec la Zambie",
-     "en": "Renard on Zambia's 2012 AFCON triumph"
+     "fr": "Renard ému avant de défier la Côte d'Ivoire (2019)",
+     "en": "An emotional Renard before facing Ivory Coast (2019)"
     }
    }
   },
@@ -1978,10 +1952,11 @@
     ]
    },
    "video": {
-    "id": "Lkw_0gnxDTk",
+    "id": "ZrypyZoI03w",
+    "src": "France 24",
     "cap": {
-     "fr": "CAN 2019 : « La victoire finale est méritée »",
-     "en": "AFCON 2019: 'The final victory is deserved'"
+     "fr": "Belmadi fier de ses joueurs, CAN 2019",
+     "en": "Belmadi proud of his players, AFCON 2019"
     }
    }
   },
@@ -2007,10 +1982,11 @@
     ]
    },
    "video": {
-    "id": "E-CvYhRcLRw",
+    "id": "P28vLhpLFGA",
+    "src": "CANAL+ Sport Afrique",
     "cap": {
-     "fr": "Emerse Faé, le jour où tout a basculé",
-     "en": "Emerse Faé: the day everything changed"
+     "fr": "La grande interview d'Emerse Faé",
+     "en": "The big Emerse Faé interview"
     }
    }
   },
@@ -2036,10 +2012,11 @@
     ]
    },
    "video": {
-    "id": "kbF7XNX-ltM",
+    "id": "rAM78T0FJmQ",
+    "src": "FIFA",
     "cap": {
-     "fr": "Pape Thiaw avant la finale de la CAN 2025",
-     "en": "Pape Thiaw before the AFCON 2025 final"
+     "fr": "Pape Thiaw : « Ils donneront tout pour leur pays »",
+     "en": "Pape Thiaw: 'They will give everything for their country'"
     }
    }
   }
