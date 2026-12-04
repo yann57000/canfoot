@@ -353,6 +353,54 @@
    }
   },
   {
+   "slug": "patrick-mboma",
+   "name": "Patrick Mboma",
+   "flag": "🇨🇲",
+   "country": {
+    "fr": "Cameroun",
+    "en": "Cameroon"
+   },
+   "era": "1995–2004",
+   "why": {
+    "fr": "L'avant-centre de la première génération Eto'o. Champion d'Afrique en 2000 et 2002, champion olympique en 2000 et Ballon d'or africain la même année : une saison 2000 quasi parfaite.",
+    "en": "The centre-forward alongside the young Eto'o. African champion in 2000 and 2002, Olympic champion in 2000 and African Player of the Year that same year: an almost perfect 2000."
+   },
+   "palmares": {
+    "fr": [
+     "Champion d'Afrique 2000 et 2002",
+     "Champion olympique 2000",
+     "Ballon d'or africain 2000"
+    ],
+    "en": [
+     "African champion 2000 and 2002",
+     "Olympic champion 2000",
+     "African Player of the Year 2000"
+    ]
+   }
+  },
+  {
+   "slug": "thomas-nkono",
+   "name": "Thomas N'Kono",
+   "flag": "🇨🇲",
+   "country": {
+    "fr": "Cameroun",
+    "en": "Cameroon"
+   },
+   "era": "1976–1994",
+   "why": {
+    "fr": "L'un des plus grands gardiens de l'histoire africaine, deux fois Ballon d'or africain (1979, 1982). Il a inspiré toute une génération de gardiens, dont Gianluigi Buffon, qui a raconté avoir choisi ce poste en le regardant jouer au Mondial 1990.",
+    "en": "One of the greatest goalkeepers in African history, twice African Player of the Year (1979, 1982). He inspired a whole generation of keepers, including Gianluigi Buffon, who said he chose the position after watching him at the 1990 World Cup."
+   },
+   "palmares": {
+    "fr": [
+     "Ballon d'or africain 1979 et 1982"
+    ],
+    "en": [
+     "African Player of the Year 1979 and 1982"
+    ]
+   }
+  },
+  {
    "slug": "ahmed-hassan",
    "name": "Ahmed Hassan",
    "flag": "🇪🇬",
@@ -449,6 +497,30 @@
    }
   },
   {
+   "slug": "mahmoud-el-khatib",
+   "name": "Mahmoud El-Khatib",
+   "flag": "🇪🇬",
+   "country": {
+    "fr": "Égypte",
+    "en": "Egypt"
+   },
+   "era": "1974–1988",
+   "why": {
+    "fr": "« Bibo », idole absolue d'Al Ahly et de l'Égypte. Ballon d'or africain 1983 et champion d'Afrique en 1986, il est devenu plus tard président d'Al Ahly.",
+    "en": "'Bibo', the absolute idol of Al Ahly and Egypt. African Player of the Year in 1983 and African champion in 1986, he later became Al Ahly's president."
+   },
+   "palmares": {
+    "fr": [
+     "Champion d'Afrique 1986",
+     "Ballon d'or africain 1983"
+    ],
+    "en": [
+     "African champion 1986",
+     "African Player of the Year 1983"
+    ]
+   }
+  },
+  {
    "slug": "laurent-pokou",
    "name": "Laurent Pokou",
    "flag": "🇨🇮",
@@ -520,6 +592,54 @@
     "en": [
      "African champion 2015 (captain)",
      "4 consecutive African Player of the Year awards"
+    ]
+   }
+  },
+  {
+   "slug": "boubacar-barry",
+   "name": "Boubacar Barry",
+   "flag": "🇨🇮",
+   "country": {
+    "fr": "Côte d'Ivoire",
+    "en": "Ivory Coast"
+   },
+   "era": "2000–2015",
+   "why": {
+    "fr": "Le héros de la finale 2015. Remplaçant pendant une grande partie du tournoi, il a arrêté le tir au but du gardien ghanéen puis transformé lui-même le tir au but du titre, au bout d'une séance terminée à 9-8.",
+    "en": "The hero of the 2015 final. A back-up for much of the tournament, he saved the Ghana goalkeeper's penalty and then scored the title-winning kick himself, in a shoot-out that ended 9-8."
+   },
+   "palmares": {
+    "fr": [
+     "Champion d'Afrique 2015",
+     "Tir au but de la victoire en finale"
+    ],
+    "en": [
+     "African champion 2015",
+     "Scored the winning penalty in the final"
+    ]
+   }
+  },
+  {
+   "slug": "sebastien-haller",
+   "name": "Sébastien Haller",
+   "flag": "🇨🇮",
+   "country": {
+    "fr": "Côte d'Ivoire",
+    "en": "Ivory Coast"
+   },
+   "era": "2020–",
+   "why": {
+    "fr": "Un an après avoir vaincu un cancer, Haller a marqué le but de la victoire en finale de la CAN 2023 contre le Nigeria, à Abidjan, au terme du parcours le plus fou de l'histoire du tournoi.",
+    "en": "A year after beating cancer, Haller scored the winning goal in the AFCON 2023 final against Nigeria in Abidjan, capping the craziest run in the tournament's history."
+   },
+   "palmares": {
+    "fr": [
+     "Champion d'Afrique 2023",
+     "Buteur de la finale 2023"
+    ],
+    "en": [
+     "African champion 2023",
+     "Scored the winner in the 2023 final"
     ]
    }
   },
@@ -644,6 +764,52 @@
    }
   },
   {
+   "slug": "vincent-enyeama",
+   "name": "Vincent Enyeama",
+   "flag": "🇳🇬",
+   "country": {
+    "fr": "Nigeria",
+    "en": "Nigeria"
+   },
+   "era": "2002–2015",
+   "why": {
+    "fr": "Le dernier rempart du Nigeria champion d'Afrique en 2013. Spécialiste des grands arrêts dans les grands matchs, longtemps capitaine des Super Eagles, il a été l'un des gardiens les plus sélectionnés de l'histoire africaine.",
+    "en": "The last line of defence for the Nigeria side that won AFCON in 2013. A big-save specialist in big games and long-time Super Eagles captain, he was one of the most capped goalkeepers in African history."
+   },
+   "palmares": {
+    "fr": [
+     "Champion d'Afrique 2013"
+    ],
+    "en": [
+     "African champion 2013"
+    ]
+   }
+  },
+  {
+   "slug": "john-obi-mikel",
+   "name": "John Obi Mikel",
+   "flag": "🇳🇬",
+   "country": {
+    "fr": "Nigeria",
+    "en": "Nigeria"
+   },
+   "era": "2005–2019",
+   "why": {
+    "fr": "Le cerveau du milieu nigérian lors du sacre de 2013. Vainqueur de la Ligue des champions avec Chelsea en 2012, il a apporté calme et maîtrise aux Super Eagles pendant plus de dix ans.",
+    "en": "The brain of Nigeria's midfield in the 2013 triumph. A Champions League winner with Chelsea in 2012, he brought calm and control to the Super Eagles for more than a decade."
+   },
+   "palmares": {
+    "fr": [
+     "Champion d'Afrique 2013",
+     "Vainqueur de la Ligue des champions 2012"
+    ],
+    "en": [
+     "African champion 2013",
+     "Champions League winner 2012"
+    ]
+   }
+  },
+  {
    "slug": "jules-bocande",
    "name": "Jules Bocandé",
    "flag": "🇸🇳",
@@ -697,6 +863,78 @@
    }
   },
   {
+   "slug": "khalilou-fadiga",
+   "name": "Khalilou Fadiga",
+   "flag": "🇸🇳",
+   "country": {
+    "fr": "Sénégal",
+    "en": "Senegal"
+   },
+   "era": "2000–2005",
+   "why": {
+    "fr": "Le meneur de jeu de la génération 2002. Gaucher élégant, il distribuait le jeu des Lions finalistes de la CAN 2002 et a marqué un penalty contre l'Uruguay lors du Mondial la même année. Il incarne le football technique et créatif de cette équipe.",
+    "en": "The playmaker of the 2002 generation. An elegant left-footer, he ran the game for the Lions who reached the AFCON 2002 final and scored a penalty against Uruguay at that year's World Cup. He embodied the team's technical, creative football."
+   },
+   "palmares": {
+    "fr": [
+     "Finaliste de la CAN 2002",
+     "Quart de finale du Mondial 2002"
+    ],
+    "en": [
+     "AFCON 2002 finalist",
+     "2002 World Cup quarter-finalist"
+    ]
+   }
+  },
+  {
+   "slug": "tony-sylva",
+   "name": "Tony Sylva",
+   "flag": "🇸🇳",
+   "country": {
+    "fr": "Sénégal",
+    "en": "Senegal"
+   },
+   "era": "1999–2008",
+   "why": {
+    "fr": "Le gardien de l'épopée 2002. Solide et spectaculaire, il a tenu la cage des Lions en finale de la CAN 2002 et pendant tout le parcours jusqu'en quart de finale de la Coupe du monde.",
+    "en": "The goalkeeper of the 2002 adventure. Solid and spectacular, he kept goal for the Lions in the AFCON 2002 final and throughout the run to the World Cup quarter-finals."
+   },
+   "palmares": {
+    "fr": [
+     "Finaliste de la CAN 2002",
+     "Quart de finale du Mondial 2002"
+    ],
+    "en": [
+     "AFCON 2002 finalist",
+     "2002 World Cup quarter-finalist"
+    ]
+   }
+  },
+  {
+   "slug": "henri-camara",
+   "name": "Henri Camara",
+   "flag": "🇸🇳",
+   "country": {
+    "fr": "Sénégal",
+    "en": "Senegal"
+   },
+   "era": "1999–2008",
+   "why": {
+    "fr": "L'homme du but en or. En huitième de finale du Mondial 2002, son doublé contre la Suède, dont le but en or en prolongation, a envoyé le Sénégal en quart de finale. Il a longtemps été le meilleur buteur de l'histoire des Lions.",
+    "en": "The golden-goal man. In the 2002 World Cup round of 16, his brace against Sweden, including the golden goal in extra time, sent Senegal into the quarter-finals. He was long the Lions' all-time top scorer."
+   },
+   "palmares": {
+    "fr": [
+     "Doublé et but en or contre la Suède (Mondial 2002)",
+     "Finaliste de la CAN 2002"
+    ],
+    "en": [
+     "Brace and golden goal v Sweden (2002 World Cup)",
+     "AFCON 2002 finalist"
+    ]
+   }
+  },
+  {
    "slug": "papa-bouba-diop",
    "name": "Papa Bouba Diop",
    "flag": "🇸🇳",
@@ -723,30 +961,6 @@
    }
   },
   {
-   "slug": "sadio-mane-legende",
-   "name": "Sadio Mané",
-   "flag": "🇸🇳",
-   "country": {
-    "fr": "Sénégal",
-    "en": "Senegal"
-   },
-   "era": "2012–",
-   "why": {
-    "fr": "Le joueur qui a offert au Sénégal ses deux étoiles. Il a transformé le tir au but de la victoire en finale 2022, après deux finales perdues par son pays (2002, 2019), puis a remporté la CAN 2025. Meilleur buteur de l'histoire des Lions et double Ballon d'or africain.",
-    "en": "The player who gave Senegal both of their stars. He scored the winning penalty in the 2022 final, after his country had lost two finals (2002, 2019), then won AFCON 2025. Senegal's all-time top scorer and two-time African Player of the Year."
-   },
-   "palmares": {
-    "fr": [
-     "Champion d'Afrique 2021 et 2025",
-     "Ballon d'or africain 2019 et 2022"
-    ],
-    "en": [
-     "African champion 2021 and 2025",
-     "African Player of the Year 2019 and 2022"
-    ]
-   }
-  },
-  {
    "slug": "aliou-cisse",
    "name": "Aliou Cissé",
    "flag": "🇸🇳",
@@ -767,6 +981,80 @@
     "en": [
      "AFCON 2002 finalist (captain)",
      "African champion 2021 (head coach)"
+    ]
+   }
+  },
+  {
+   "slug": "kalidou-koulibaly",
+   "name": "Kalidou Koulibaly",
+   "flag": "🇸🇳",
+   "country": {
+    "fr": "Sénégal",
+    "en": "Senegal"
+   },
+   "era": "2015–",
+   "why": {
+    "fr": "Le capitaine qui a soulevé la première CAN de l'histoire du Sénégal, en 2022. Roc de la défense pendant une décennie, il a aussi marqué le but de la qualification contre l'Équateur au Mondial 2022.",
+    "en": "The captain who lifted Senegal's first ever AFCON, in 2022. The rock of the defence for a decade, he also scored the winner against Ecuador that sent Senegal through at the 2022 World Cup."
+   },
+   "palmares": {
+    "fr": [
+     "Champion d'Afrique 2021 (capitaine)",
+     "Buteur décisif contre l'Équateur au Mondial 2022"
+    ],
+    "en": [
+     "African champion 2021 (captain)",
+     "Decisive goal v Ecuador at the 2022 World Cup"
+    ]
+   }
+  },
+  {
+   "slug": "edouard-mendy",
+   "name": "Édouard Mendy",
+   "flag": "🇸🇳",
+   "country": {
+    "fr": "Sénégal",
+    "en": "Senegal"
+   },
+   "era": "2018–",
+   "why": {
+    "fr": "Gardien du premier sacre sénégalais en 2022. La même année que son titre de champion d'Europe avec Chelsea (2021), il a été élu meilleur gardien du monde par la FIFA, une première pour un gardien africain.",
+    "en": "Goalkeeper of Senegal's first title in 2022. In the same period he won the Champions League with Chelsea (2021) and was named FIFA's best goalkeeper in the world, a first for an African keeper."
+   },
+   "palmares": {
+    "fr": [
+     "Champion d'Afrique 2021",
+     "Meilleur gardien FIFA 2021",
+     "Vainqueur de la Ligue des champions 2021"
+    ],
+    "en": [
+     "African champion 2021",
+     "FIFA Best Goalkeeper 2021",
+     "Champions League winner 2021"
+    ]
+   }
+  },
+  {
+   "slug": "sadio-mane-legende",
+   "name": "Sadio Mané",
+   "flag": "🇸🇳",
+   "country": {
+    "fr": "Sénégal",
+    "en": "Senegal"
+   },
+   "era": "2012–",
+   "why": {
+    "fr": "Le joueur qui a offert au Sénégal ses deux étoiles. Il a transformé le tir au but de la victoire en finale 2022, après deux finales perdues par son pays (2002, 2019), puis a remporté la CAN 2025. Meilleur buteur de l'histoire des Lions et double Ballon d'or africain.",
+    "en": "The player who gave Senegal both of their stars. He scored the winning penalty in the 2022 final, after his country had lost two finals (2002, 2019), then won AFCON 2025. Senegal's all-time top scorer and two-time African Player of the Year."
+   },
+   "palmares": {
+    "fr": [
+     "Champion d'Afrique 2021 et 2025",
+     "Ballon d'or africain 2019 et 2022"
+    ],
+    "en": [
+     "African champion 2021 and 2025",
+     "African Player of the Year 2019 and 2022"
     ]
    }
   },
@@ -819,6 +1107,54 @@
    }
   },
   {
+   "slug": "lakhdar-belloumi",
+   "name": "Lakhdar Belloumi",
+   "flag": "🇩🇿",
+   "country": {
+    "fr": "Algérie",
+    "en": "Algeria"
+   },
+   "era": "1978–1989",
+   "why": {
+    "fr": "Le génie du football algérien. Ballon d'or africain 1981, il a marqué le but de la victoire historique contre la RFA lors du Mondial 1982, l'un des plus grands exploits du football africain.",
+    "en": "Algerian football's genius. African Player of the Year in 1981, he scored the winner in Algeria's historic victory over West Germany at the 1982 World Cup, one of African football's greatest upsets."
+   },
+   "palmares": {
+    "fr": [
+     "Ballon d'or africain 1981",
+     "But de la victoire contre la RFA (Mondial 1982)"
+    ],
+    "en": [
+     "African Player of the Year 1981",
+     "Winner v West Germany (1982 World Cup)"
+    ]
+   }
+  },
+  {
+   "slug": "ismael-bennacer",
+   "name": "Ismaël Bennacer",
+   "flag": "🇩🇿",
+   "country": {
+    "fr": "Algérie",
+    "en": "Algeria"
+   },
+   "era": "2016–",
+   "why": {
+    "fr": "Élu meilleur joueur de la CAN 2019, le milieu algérien a été le moteur du deuxième sacre des Fennecs, aux côtés de Riyad Mahrez.",
+    "en": "Named player of the tournament at AFCON 2019, the Algerian midfielder drove the Desert Foxes to their second title alongside Riyad Mahrez."
+   },
+   "palmares": {
+    "fr": [
+     "Champion d'Afrique 2019",
+     "Meilleur joueur de la CAN 2019"
+    ],
+    "en": [
+     "African champion 2019",
+     "AFCON 2019 player of the tournament"
+    ]
+   }
+  },
+  {
    "slug": "ahmed-faras",
    "name": "Ahmed Faras",
    "flag": "🇲🇦",
@@ -839,6 +1175,52 @@
     "en": [
      "African champion 1976 (captain)",
      "African Player of the Year 1975"
+    ]
+   }
+  },
+  {
+   "slug": "badou-zaki",
+   "name": "Badou Zaki",
+   "flag": "🇲🇦",
+   "country": {
+    "fr": "Maroc",
+    "en": "Morocco"
+   },
+   "era": "1979–1992",
+   "why": {
+    "fr": "Gardien légendaire, Ballon d'or africain 1986 après un Mondial historique où le Maroc a été le premier pays africain à atteindre les huitièmes de finale. Devenu sélectionneur, il a mené le Maroc en finale de la CAN 2004.",
+    "en": "A legendary goalkeeper, African Player of the Year in 1986 after a historic World Cup in which Morocco became the first African side to reach the round of 16. As head coach, he took Morocco to the 2004 AFCON final."
+   },
+   "palmares": {
+    "fr": [
+     "Ballon d'or africain 1986",
+     "Finaliste de la CAN 2004 (sélectionneur)"
+    ],
+    "en": [
+     "African Player of the Year 1986",
+     "AFCON 2004 finalist (head coach)"
+    ]
+   }
+  },
+  {
+   "slug": "mustapha-hadji",
+   "name": "Mustapha Hadji",
+   "flag": "🇲🇦",
+   "country": {
+    "fr": "Maroc",
+    "en": "Morocco"
+   },
+   "era": "1993–2002",
+   "why": {
+    "fr": "Meneur de jeu au talent rare, Ballon d'or africain 1998, l'année de son but spectaculaire contre la Norvège au Mondial.",
+    "en": "A rarely gifted playmaker, African Player of the Year in 1998, the year of his spectacular goal against Norway at the World Cup."
+   },
+   "palmares": {
+    "fr": [
+     "Ballon d'or africain 1998"
+    ],
+    "en": [
+     "African Player of the Year 1998"
     ]
    }
   },
@@ -891,6 +1273,30 @@
    }
   },
   {
+   "slug": "stoppila-sunzu",
+   "name": "Stoppila Sunzu",
+   "flag": "🇿🇲",
+   "country": {
+    "fr": "Zambie",
+    "en": "Zambia"
+   },
+   "era": "2008–",
+   "why": {
+    "fr": "Le défenseur qui a transformé le tir au but du titre en finale 2012, au bout d'une séance de 18 tirs contre la Côte d'Ivoire, à quelques kilomètres du lieu où l'avion de la sélection s'était écrasé en 1993.",
+    "en": "The defender who scored the title-winning penalty in the 2012 final, at the end of an 18-kick shoot-out against Ivory Coast, a few kilometres from where the national team's plane had crashed in 1993."
+   },
+   "palmares": {
+    "fr": [
+     "Champion d'Afrique 2012",
+     "Tir au but de la victoire en finale"
+    ],
+    "en": [
+     "African champion 2012",
+     "Scored the winning penalty in the final"
+    ]
+   }
+  },
+  {
    "slug": "mulamba-ndaye",
    "name": "Mulamba Ndaye",
    "flag": "🇨🇩",
@@ -935,6 +1341,144 @@
     "en": [
      "African champion 1996",
      "Scored twice in the final"
+    ]
+   }
+  },
+  {
+   "slug": "neil-tovey",
+   "name": "Neil Tovey",
+   "flag": "🇿🇦",
+   "country": {
+    "fr": "Afrique du Sud",
+    "en": "South Africa"
+   },
+   "era": "1992–1997",
+   "why": {
+    "fr": "Le capitaine de Bafana Bafana lors du sacre de 1996 à domicile. Il a soulevé le trophée aux côtés de Nelson Mandela, image forte de la nouvelle Afrique du Sud.",
+    "en": "Bafana Bafana's captain for the 1996 home triumph. He lifted the trophy alongside Nelson Mandela, a powerful image of the new South Africa."
+   },
+   "palmares": {
+    "fr": [
+     "Champion d'Afrique 1996 (capitaine)"
+    ],
+    "en": [
+     "African champion 1996 (captain)"
+    ]
+   }
+  },
+  {
+   "slug": "tarak-dhiab",
+   "name": "Tarak Dhiab",
+   "flag": "🇹🇳",
+   "country": {
+    "fr": "Tunisie",
+    "en": "Tunisia"
+   },
+   "era": "1975–1990",
+   "why": {
+    "fr": "La légende du football tunisien, Ballon d'or africain 1977. Meneur de jeu de la Tunisie du Mondial 1978, première sélection africaine à gagner un match de Coupe du monde.",
+    "en": "The legend of Tunisian football, African Player of the Year in 1977. Playmaker of the 1978 World Cup side, the first African team to win a World Cup match."
+   },
+   "palmares": {
+    "fr": [
+     "Ballon d'or africain 1977",
+     "Première victoire africaine en Coupe du monde (1978)"
+    ],
+    "en": [
+     "African Player of the Year 1977",
+     "First African win at a World Cup (1978)"
+    ]
+   }
+  },
+  {
+   "slug": "frederic-kanoute",
+   "name": "Frédéric Kanouté",
+   "flag": "🇲🇱",
+   "country": {
+    "fr": "Mali",
+    "en": "Mali"
+   },
+   "era": "2004–2010",
+   "why": {
+    "fr": "Ballon d'or africain 2007, premier joueur né hors d'Afrique à recevoir ce trophée. Avant-centre élégant, il a porté le Mali et a été adoré à Séville, aussi pour son engagement humanitaire.",
+    "en": "African Player of the Year in 2007, the first player born outside Africa to win the award. An elegant striker, he carried Mali and was adored in Seville, also for his humanitarian work."
+   },
+   "palmares": {
+    "fr": [
+     "Ballon d'or africain 2007"
+    ],
+    "en": [
+     "African Player of the Year 2007"
+    ]
+   }
+  },
+  {
+   "slug": "seydou-keita",
+   "name": "Seydou Keita",
+   "flag": "🇲🇱",
+   "country": {
+    "fr": "Mali",
+    "en": "Mali"
+   },
+   "era": "2000–2015",
+   "why": {
+    "fr": "Capitaine et milieu emblématique des Aigles, troisièmes de la CAN en 2012 et 2013. Vainqueur de la Ligue des champions avec Barcelone, il est l'un des joueurs maliens les plus titrés.",
+    "en": "The Eagles' iconic captain and midfielder, third at AFCON in 2012 and 2013. A Champions League winner with Barcelona, he is one of the most decorated Malian players."
+   },
+   "palmares": {
+    "fr": [
+     "3e de la CAN 2012 et 2013",
+     "Vainqueur de la Ligue des champions avec Barcelone"
+    ],
+    "en": [
+     "Third at AFCON 2012 and 2013",
+     "Champions League winner with Barcelona"
+    ]
+   }
+  },
+  {
+   "slug": "hassan-shehata",
+   "name": "Hassan Shehata",
+   "flag": "🇪🇬",
+   "country": {
+    "fr": "Entraîneurs",
+    "en": "Coaches"
+   },
+   "era": "2004–2011",
+   "why": {
+    "fr": "Le seul sélectionneur à avoir gagné trois CAN d'affilée, avec l'Égypte en 2006, 2008 et 2010. Il a bâti la plus grande dynastie de l'histoire du football africain.",
+    "en": "The only coach to win three AFCONs in a row, with Egypt in 2006, 2008 and 2010. He built the greatest dynasty in African football history."
+   },
+   "palmares": {
+    "fr": [
+     "3 CAN de suite : 2006, 2008, 2010"
+    ],
+    "en": [
+     "3 AFCONs in a row: 2006, 2008, 2010"
+    ]
+   }
+  },
+  {
+   "slug": "herve-renard",
+   "name": "Hervé Renard",
+   "flag": "🇿🇲",
+   "country": {
+    "fr": "Entraîneurs",
+    "en": "Coaches"
+   },
+   "era": "2008–",
+   "why": {
+    "fr": "Le premier sélectionneur à gagner la CAN avec deux pays différents : la Zambie en 2012, puis la Côte d'Ivoire en 2015. Il a aussi qualifié le Maroc pour le Mondial 2018.",
+    "en": "The first coach to win AFCON with two different countries: Zambia in 2012, then Ivory Coast in 2015. He also took Morocco to the 2018 World Cup."
+   },
+   "palmares": {
+    "fr": [
+     "Champion d'Afrique 2012 (Zambie)",
+     "Champion d'Afrique 2015 (Côte d'Ivoire)"
+    ],
+    "en": [
+     "African champion 2012 (Zambia)",
+     "African champion 2015 (Ivory Coast)"
     ]
    }
   }
