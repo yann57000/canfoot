@@ -1,7 +1,7 @@
 {
  "name": "CanFoot",
- "site": "https://yann57000.github.io/canfoot/",
- "cname": "",
+ "site": "https://canfoot.live/",
+ "cname": "canfoot.live",
  "langs": ["fr", "en"],
  "utc_offset_h": 0,
  "keep_days": 30,
