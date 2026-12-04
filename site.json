@@ -147,6 +147,10 @@
     "label": "Actu"
    },
    {
+    "href": "pays.html",
+    "label": "Pays"
+   },
+   {
     "href": "guide.html",
     "label": "Tout savoir"
    },
@@ -183,6 +187,10 @@
    {
     "href": "index.html",
     "label": "News"
+   },
+   {
+    "href": "pays.html",
+    "label": "Nations"
    },
    {
     "href": "guide.html",

@@ -392,6 +392,58 @@ def people_pages(lang, offline, urls, base_out):
         urls.append(CFG["site"] + lang_prefix(lang) + rel)
 
 
+TT = {"fr": {"idx": "Les sélections de la CAN", "idx_sub": "Le surnom de chaque équipe, son histoire et son palmarès dans la compétition, et toute son actu.",
+              "nick": "Pourquoi ce surnom ?", "pal": "Palmarès à la CAN", "titles": "Titres", "finals": "Finales perdues", "none": "Aucun", "hist": "Son histoire dans la compétition",
+              "leg": "Ses légendes", "stars": "Ses stars", "news": "Son actu", "all": "← Toutes les sélections"},
+      "en": {"idx": "AFCON nations", "idx_sub": "Each team's nickname, its history and record in the competition, and all its news.",
+              "nick": "Where does the nickname come from?", "pal": "AFCON record", "titles": "Titles", "finals": "Lost finals", "none": "None", "hist": "Its AFCON story",
+              "leg": "Its legends", "stars": "Its stars", "news": "Latest news", "all": "← All nations"}}
+
+
+def team_pages(lang, urls, base_out, news):
+    path = os.path.join(ROOT, "teams.json")
+    if not os.path.exists(path):
+        return
+    TM = json.load(open(path, encoding="utf-8"))
+    P = json.load(open(os.path.join(ROOT, "people.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "people.json")) else {}
+    L, name = TT.get(lang, TT["en"]), CFG["name"]
+    cmap = {c["k"]: c for c in CFG.get("countries", [])}
+    order = [k for k in CFG.get("country_order", {}).get(lang, list(TM)) if k in TM]
+    os.makedirs(os.path.join(base_out, "pays"), exist_ok=True)
+    cards = []
+    for k in order:
+        c, t = cmap[k], TM[k]
+        cname = c.get(lang, c["en"])
+        nt = len(t["titles"])
+        cards.append(f'<a class="card" href="pays/{k}.html"><div class="av"><i></i><b style="font-size:30px">{c["flag"]}</b></div><div><i>{e(t["nick"][lang])}</i><b>{e(cname)}</b>'
+                     f'<span style="font-size:13px;color:#5b6472">{"🏆" * nt if nt else ""}</span></div></a>')
+        mine = [n for n in news if k in countries_of(n["t"])][:20]
+        ctry_fr = c["fr"]
+        legs = [p for p in P.get("legends", []) if p["flag"] == c["flag"] and p["country"]["fr"] != "Entraîneurs"]
+        stars = [p for p in P.get("stars", []) if p["flag"] == c["flag"]]
+        lk = lambda p, d: f'<a class="card" href="../{d}/{p["slug"]}.html">' + (f'<img class="mini" src="{"../" * (0 if lang == CFG["langs"][0] else 1)}../{p["img"]}" alt="">' if p.get("img") else avatar(p, True)) + f'<div><b>{e(p["name"])}</b></div></a>'
+        titles = ", ".join(str(y) for y in t["titles"]) or L["none"]
+        finals = ", ".join(str(y) for y in t["finals"]) or L["none"]
+        body = (f'<section class="hero"><div class="ph"><div class="av"><b style="font-size:44px">{c["flag"]}</b></div><div><h1>{e(cname)}</h1><p>{e(t["nick"][lang])}</p></div></div>'
+                f'<ul class="keys"><li>🏆 {L["titles"]} : {nt}</li></ul></section>'
+                f'<article class="art"><h2>{L["nick"]}</h2><p>{e(t["nick_why"][lang])}</p>'
+                f'<h2>{L["pal"]}</h2><table><tr><th>{L["titles"]}</th><td>{titles}</td></tr><tr><th>{L["finals"]}</th><td>{finals}</td></tr></table>'
+                f'<h2>{L["hist"]}</h2><p>{e(t["hist"][lang])}</p></article>'
+                + (f'<h2>{L["stars"]}</h2><div class="grid">{"".join(lk(p, "stars") for p in stars)}</div>' if stars else "")
+                + (f'<h2>{L["leg"]}</h2><div class="grid">{"".join(lk(p, "legends") for p in legs)}</div>' if legs else "")
+                + f'<h2>{L["news"]}</h2>{news_list(mine, lang)}<p><a href="../pays.html">{L["all"]}</a></p>')
+        rel = f"pays/{k}.html"
+        title = (f'{cname} à la CAN : surnom ({t["nick"][lang]}), palmarès, histoire | {name}' if lang == "fr"
+                 else f'{cname} at AFCON: nickname ({t["nick"][lang]}), record, history | {name}')
+        with open(os.path.join(base_out, rel), "w", encoding="utf-8") as f:
+            f.write(page(lang, rel, title, f'{t["nick"][lang]} — {t["nick_why"][lang][:120]}', body, "pays.html"))
+        urls.append(CFG["site"] + lang_prefix(lang) + rel)
+    body = f'<section class="hero"><h1>{L["idx"]}</h1><p>{L["idx_sub"]}</p></section><div class="grid">{"".join(cards)}</div>'
+    with open(os.path.join(base_out, "pays.html"), "w", encoding="utf-8") as f:
+        f.write(page(lang, "pays.html", f'{L["idx"]} | {name}', L["idx_sub"], body, "pays.html"))
+    urls.append(CFG["site"] + lang_prefix(lang) + "pays.html")
+
+
 def build(offline=False):
     import shutil
     if os.path.isdir(OUT):
@@ -441,6 +493,7 @@ def build(offline=False):
                 f.write(page(lang, fn, title, desc, body, fn))
             urls.append(CFG["site"] + lang_prefix(lang) + fn)
         people_pages(lang, offline, urls, base_out)
+        team_pages(lang, urls, base_out, news)
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                 + "".join(f"<url><loc>{u}</loc><lastmod>{NOW.date().isoformat()}</lastmod></url>\n" for u in urls) + "</urlset>\n")
