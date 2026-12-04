@@ -1321,6 +1321,32 @@
    }
   },
   {
+   "slug": "robert-kidiaba",
+   "name": "Robert Kidiaba",
+   "flag": "🇨🇩",
+   "country": {
+    "fr": "RD Congo (Zaïre)",
+    "en": "DR Congo (Zaire)"
+   },
+   "era": "2002–2015",
+   "why": {
+    "fr": "Le gardien le plus célèbre d'Afrique centrale, connu dans le monde entier pour sa célébration : assis sur la pelouse, il sautait sur les fesses après chaque but de son équipe. Avec le TP Mazembe, il a gagné la Ligue des champions africaine et atteint la finale de la Coupe du monde des clubs en 2010, une première pour un club africain. Avec les Léopards, il a terminé troisième de la CAN 2015.",
+    "en": "Central Africa's most famous goalkeeper, known worldwide for his celebration: sitting on the pitch and bouncing on his backside after every goal his team scored. With TP Mazembe he won the African Champions League and reached the 2010 Club World Cup final, a first for an African club. With the Leopards he finished third at AFCON 2015."
+   },
+   "palmares": {
+    "fr": [
+     "3e de la CAN 2015",
+     "Finaliste de la Coupe du monde des clubs 2010 (TP Mazembe)",
+     "Vainqueur de la Ligue des champions africaine"
+    ],
+    "en": [
+     "Third at AFCON 2015",
+     "2010 Club World Cup finalist (TP Mazembe)",
+     "African Champions League winner"
+    ]
+   }
+  },
+  {
    "slug": "mark-williams",
    "name": "Mark Williams",
    "flag": "🇿🇦",
@@ -1437,6 +1463,76 @@
    }
   },
   {
+   "slug": "charles-gyamfi",
+   "name": "Charles Gyamfi",
+   "flag": "🇬🇭",
+   "country": {
+    "fr": "Entraîneurs",
+    "en": "Coaches"
+   },
+   "era": "1960s–1980s",
+   "why": {
+    "fr": "Le père des Black Stars. Seul entraîneur à avoir gagné trois CAN, avec le Ghana en 1963, 1965 et 1982 — un record qu'il partage avec Hassan Shehata.",
+    "en": "The father of the Black Stars. He won three AFCONs with Ghana, in 1963, 1965 and 1982, a record he shares with Hassan Shehata."
+   },
+   "palmares": {
+    "fr": [
+     "Champion d'Afrique 1963, 1965 et 1982 (Ghana)"
+    ],
+    "en": [
+     "African champion 1963, 1965 and 1982 (Ghana)"
+    ]
+   }
+  },
+  {
+   "slug": "mahmoud-el-gohary",
+   "name": "Mahmoud El-Gohary",
+   "flag": "🇪🇬",
+   "country": {
+    "fr": "Entraîneurs",
+    "en": "Coaches"
+   },
+   "era": "1959–1998",
+   "why": {
+    "fr": "Champion d'Afrique comme joueur en 1959, puis comme sélectionneur en 1998 : El-Gohary a gagné la CAN des deux côtés du banc. Il a aussi qualifié l'Égypte pour le Mondial 1990.",
+    "en": "African champion as a player in 1959, then as head coach in 1998: El-Gohary won AFCON on both sides of the touchline. He also took Egypt to the 1990 World Cup."
+   },
+   "palmares": {
+    "fr": [
+     "Champion d'Afrique 1959 (joueur)",
+     "Champion d'Afrique 1998 (sélectionneur)"
+    ],
+    "en": [
+     "African champion 1959 (player)",
+     "African champion 1998 (head coach)"
+    ]
+   }
+  },
+  {
+   "slug": "claude-le-roy",
+   "name": "Claude Le Roy",
+   "flag": "🇨🇲",
+   "country": {
+    "fr": "Entraîneurs",
+    "en": "Coaches"
+   },
+   "era": "1985–2019",
+   "why": {
+    "fr": "« Le sorcier blanc ». Champion d'Afrique avec le Cameroun en 1988, Claude Le Roy a dirigé une dizaine de sélections africaines (Cameroun, Sénégal, Ghana, RD Congo, Congo, Togo…) et compte parmi les entraîneurs ayant disputé le plus de CAN. Personne n'a autant parcouru le football africain que lui.",
+    "en": "'The white wizard'. African champion with Cameroon in 1988, Claude Le Roy has coached around ten African national teams (Cameroon, Senegal, Ghana, DR Congo, Congo, Togo…) and is among the coaches with the most AFCON appearances. No one has travelled African football like him."
+   },
+   "palmares": {
+    "fr": [
+     "Champion d'Afrique 1988 (Cameroun)",
+     "Sélectionneur d'une dizaine de pays africains"
+    ],
+    "en": [
+     "African champion 1988 (Cameroon)",
+     "Coached around ten African nations"
+    ]
+   }
+  },
+  {
    "slug": "hassan-shehata",
    "name": "Hassan Shehata",
    "flag": "🇪🇬",
@@ -1479,6 +1575,72 @@
     "en": [
      "African champion 2012 (Zambia)",
      "African champion 2015 (Ivory Coast)"
+    ]
+   }
+  },
+  {
+   "slug": "djamel-belmadi",
+   "name": "Djamel Belmadi",
+   "flag": "🇩🇿",
+   "country": {
+    "fr": "Entraîneurs",
+    "en": "Coaches"
+   },
+   "era": "2018–2024",
+   "why": {
+    "fr": "Arrivé à la tête d'une Algérie en crise en 2018, il l'a menée au titre continental un an plus tard, en Égypte, avec un jeu solide et une série record de matchs sans défaite.",
+    "en": "He took over a struggling Algeria in 2018 and led them to the continental title a year later in Egypt, with a solid style and a record unbeaten run."
+   },
+   "palmares": {
+    "fr": [
+     "Champion d'Afrique 2019 (Algérie)"
+    ],
+    "en": [
+     "African champion 2019 (Algeria)"
+    ]
+   }
+  },
+  {
+   "slug": "emerse-fae",
+   "name": "Emerse Faé",
+   "flag": "🇨🇮",
+   "country": {
+    "fr": "Entraîneurs",
+    "en": "Coaches"
+   },
+   "era": "2024–",
+   "why": {
+    "fr": "Simple adjoint au début de la CAN 2023, il a pris les commandes d'une Côte d'Ivoire au bord de l'élimination et l'a menée jusqu'au titre, à domicile. Le plus grand retournement de situation de l'histoire du tournoi.",
+    "en": "An assistant at the start of AFCON 2023, he took charge of an Ivory Coast side on the brink of elimination and led them all the way to the title on home soil. The greatest turnaround in tournament history."
+   },
+   "palmares": {
+    "fr": [
+     "Champion d'Afrique 2023 (Côte d'Ivoire)"
+    ],
+    "en": [
+     "African champion 2023 (Ivory Coast)"
+    ]
+   }
+  },
+  {
+   "slug": "pape-thiaw",
+   "name": "Pape Thiaw",
+   "flag": "🇸🇳",
+   "country": {
+    "fr": "Entraîneurs",
+    "en": "Coaches"
+   },
+   "era": "2024–",
+   "why": {
+    "fr": "Ancien attaquant des Lions et adjoint d'Aliou Cissé, il lui a succédé et a offert au Sénégal sa deuxième étoile lors de la CAN 2025, un titre confirmé par le TAS après dix mois de bataille juridique.",
+    "en": "A former Lions striker and Aliou Cissé's assistant, he succeeded him and gave Senegal their second star at AFCON 2025, a title upheld by CAS after a ten-month legal battle."
+   },
+   "palmares": {
+    "fr": [
+     "Champion d'Afrique 2025 (Sénégal)"
+    ],
+    "en": [
+     "African champion 2025 (Senegal)"
     ]
    }
   }
