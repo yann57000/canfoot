@@ -370,6 +370,19 @@ def picture(p, root, lang):
     return f'<figure class="pic"><img src="{root}{p["img"]}" alt="{e(p["name"])}" loading="lazy"><figcaption>{cap}</figcaption></figure>'
 
 
+def video(p, lang):
+    """vidéo YouTube chargée au clic (page légère, pas de cookie avant le clic)."""
+    v = p.get("video")
+    if not v:
+        return ""
+    cap = v.get("cap", {}).get(lang) or v.get("cap", {}).get("en", "")
+    return (f'<figure class="vid" style="margin:16px 0"><div style="position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;cursor:pointer" '
+            f'onclick="this.innerHTML=\'<iframe src=&quot;https://www.youtube-nocookie.com/embed/{v["id"]}?autoplay=1&quot; style=&quot;position:absolute;inset:0;width:100%;height:100%;border:0&quot; allow=&quot;autoplay; encrypted-media; picture-in-picture&quot; allowfullscreen></iframe>\'">'
+            f'<img src="https://i.ytimg.com/vi/{v["id"]}/hqdefault.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;opacity:.85">'
+            f'<span style="position:absolute;inset:0;display:grid;place-items:center;font-size:56px;color:#fff;text-shadow:0 2px 12px #000">▶</span></div>'
+            f'<figcaption class="meta">🎬 {e(cap)}</figcaption></figure>')
+
+
 def update_people_news(people, lang, offline, per_run=4):
     """Actu de chaque star (Google Actualités, quelques joueurs par passage, à tour de rôle)."""
     path = os.path.join(DATA, f"people_{lang}.json")
@@ -466,7 +479,7 @@ def people_pages(lang, offline, urls, base_out):
         same = [q for q in legends if q is not p and q["country"][lang] == p["country"][lang]] + [q for q in legends if q["country"][lang] != p["country"][lang]]
         more = "".join(card(q, f'{q["slug"]}.html', q["country"][lang], root0 + "../") for q in same[:6])
         body = (f'<section class="hero"><div class="ph">{avatar(p)}<div><h1>{e(p["name"])}</h1><p>{p["flag"]} {e(p["country"][lang])} · {e(p["era"])}</p></div></div>{picture(p, root0 + "../", lang)}</section>'
-                f'<article class="art"><h2>{L["why"]}</h2><p>{e(p["why"][lang])}</p><h2>{L["pal"]}</h2><ul class="pal">{pal}</ul></article>'
+                f'<article class="art"><h2>{L["why"]}</h2><p>{e(p["why"][lang])}</p>{video(p, lang)}<h2>{L["pal"]}</h2><ul class="pal">{pal}</ul></article>'
                 f'<h2>{L["same"]}</h2><div class="grid">{more}</div><p><a href="../legends.html">{L["alllegends"]}</a></p>')
         rel = f'legends/{p["slug"]}.html'
         with open(os.path.join(base_out, rel), "w", encoding="utf-8") as f:
