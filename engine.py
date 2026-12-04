@@ -277,7 +277,14 @@ def page(lang, rel, title, desc, body, active="", ld=None, og=None):
 
 def css():
     c = CFG["colors"]
-    return f"""body{{margin:0;background:{c['page']};color:#151a22;font:16px/1.55 Inter,system-ui,sans-serif}}a{{color:{c['link']}}}
+    st = CFG.get("stripe")
+    extra = ""
+    if st:
+        g = ",".join(f"{col} {i * 100 // len(st)}% {(i + 1) * 100 // len(st)}%" for i, col in enumerate(st))
+        extra = (f"header{{border-bottom:6px solid transparent;border-image:linear-gradient(90deg,{g}) 1}}"
+                 f".hero{{position:relative;overflow:hidden}}.hero::after{{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,{g})}}"
+                 f".lg::before{{content:'';display:inline-block;width:10px;height:22px;margin-right:8px;vertical-align:-2px;border-radius:3px;background:linear-gradient(180deg,{g})}}")
+    return extra + f"""body{{margin:0;background:{c['page']};color:#151a22;font:16px/1.55 Inter,system-ui,sans-serif}}a{{color:{c['link']}}}
 header{{background:{c['bg']};padding:14px 16px 12px;position:relative}}header .in{{max-width:860px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}}
 .lg{{color:#fff;text-decoration:none;font:800 26px 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}}.lg span{{color:{c['accent']}}}
 .lang{{display:flex;gap:4px}}.lang a{{color:#fff;opacity:.7;text-decoration:none;font:700 12px Inter;padding:4px 7px;border-radius:6px;border:1px solid #ffffff40}}.lang a.on{{opacity:1;background:#ffffff26}}
@@ -572,7 +579,13 @@ def og_image(lang, rel, title, desc, pic=None):
         for i in range(630):          # léger dégradé
             a = i / 630
             d.line([(0, i), (1200, i)], fill=tuple(int(int(c["bg"][k:k + 2], 16) * (1 - a) + int(c["bg2"][k:k + 2], 16) * a) for k in (1, 3, 5)))
-        d.rectangle([0, 0, 1200, 12], fill=c["accent"])
+        st = CFG.get("stripe")
+        if st:
+            w_ = 1200 / len(st)
+            for i, col in enumerate(st):
+                d.rectangle([int(i * w_), 0, int((i + 1) * w_), 12], fill=col)
+        else:
+            d.rectangle([0, 0, 1200, 12], fill=c["accent"])
         textw = 1060
         if pic and os.path.exists(os.path.join(ROOT, "static", pic)):
             ph = Image.open(os.path.join(ROOT, "static", pic)).convert("RGB")
