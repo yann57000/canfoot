@@ -644,6 +644,85 @@
    }
   },
   {
+   "slug": "jules-bocande",
+   "name": "Jules Bocandé",
+   "flag": "🇸🇳",
+   "country": {
+    "fr": "Sénégal",
+    "en": "Senegal"
+   },
+   "era": {
+    "fr": "Années 1980-1990",
+    "en": "1980s-1990s"
+   },
+   "why": {
+    "fr": "La première grande star du football sénégalais. Attaquant puissant et spectaculaire, Bocandé a terminé meilleur buteur du championnat de France en 1986 avec le FC Metz, une première pour un joueur sénégalais. Il a porté les Lions lors de leur retour en phase finale de la CAN en 1986, après 18 ans d'absence, et a ouvert la voie à toutes les générations suivantes. Il nous a quittés en 2012.",
+    "en": "Senegalese football's first great star. A powerful, spectacular striker, Bocandé finished as the French league's top scorer in 1986 with FC Metz, a first for a Senegalese player. He led the Lions on their return to the AFCON finals in 1986, after an 18-year absence, and paved the way for every generation that followed. He passed away in 2012."
+   },
+   "palmares": {
+    "fr": [
+     "Meilleur buteur du championnat de France 1986 (FC Metz)",
+     "Leader des Lions au retour du Sénégal à la CAN en 1986"
+    ],
+    "en": [
+     "French league top scorer 1986 (FC Metz)",
+     "Led Senegal on their return to AFCON in 1986"
+    ]
+   }
+  },
+  {
+   "slug": "el-hadji-diouf",
+   "name": "El Hadji Diouf",
+   "flag": "🇸🇳",
+   "country": {
+    "fr": "Sénégal",
+    "en": "Senegal"
+   },
+   "era": "2000–2009",
+   "why": {
+    "fr": "Le visage de la génération dorée de 2002. Ballon d'or africain deux années de suite (2001, 2002), Diouf a emmené le Sénégal en finale de la CAN 2002, puis en quart de finale de la Coupe du monde la même année, pour la première participation du pays. Provocateur, insaisissable, il a fait connaître le football sénégalais au monde entier.",
+    "en": "The face of the 2002 golden generation. African Player of the Year two years running (2001, 2002), Diouf took Senegal to the AFCON 2002 final, then to the World Cup quarter-finals that same year in the country's first appearance. Provocative and elusive, he put Senegalese football on the world map."
+   },
+   "palmares": {
+    "fr": [
+     "Finaliste de la CAN 2002",
+     "Quart de finale de la Coupe du monde 2002",
+     "Ballon d'or africain 2001 et 2002"
+    ],
+    "en": [
+     "AFCON 2002 finalist",
+     "2002 World Cup quarter-finalist",
+     "African Player of the Year 2001 and 2002"
+    ]
+   }
+  },
+  {
+   "slug": "papa-bouba-diop",
+   "name": "Papa Bouba Diop",
+   "flag": "🇸🇳",
+   "country": {
+    "fr": "Sénégal",
+    "en": "Senegal"
+   },
+   "era": "2001–2008",
+   "why": {
+    "fr": "L'auteur du but le plus célèbre de l'histoire du Sénégal : le 31 mai 2002, il marque l'unique but du match d'ouverture de la Coupe du monde contre la France, championne du monde en titre. Milieu infatigable surnommé « l'armoire à glace », il a aussi disputé la finale de la CAN 2002 et reste le meilleur buteur des Lions en Coupe du monde, avec trois buts. Il est décédé en 2020, à 42 ans.",
+    "en": "Scorer of the most famous goal in Senegal's history: on 31 May 2002 he netted the only goal of the World Cup opener against reigning world champions France. A tireless midfielder nicknamed 'the wardrobe', he also played in the AFCON 2002 final and remains Senegal's top World Cup scorer, with three goals. He passed away in 2020, aged 42."
+   },
+   "palmares": {
+    "fr": [
+     "But historique contre la France au Mondial 2002",
+     "Finaliste de la CAN 2002",
+     "Meilleur buteur du Sénégal en Coupe du monde (3 buts)"
+    ],
+    "en": [
+     "Historic goal against France at the 2002 World Cup",
+     "AFCON 2002 finalist",
+     "Senegal's top World Cup scorer (3 goals)"
+    ]
+   }
+  },
+  {
    "slug": "sadio-mane-legende",
    "name": "Sadio Mané",
    "flag": "🇸🇳",

@@ -345,6 +345,9 @@ def people_pages(lang, offline, urls, base_out):
             f.write(page(lang, rel, f'{p["name"]} · CAN 2027 · {p["country"][lang]} | {name}', desc, body.replace('href="../stars.html"', 'href="../stars.html"'), "stars.html"))
         urls.append(CFG["site"] + lang_prefix(lang) + rel)
     # index légendes, par pays
+    for p in legends:
+        if isinstance(p.get("era"), dict):
+            p = p.update(era=p["era"][lang]) or p
     by = {}
     for p in legends:
         by.setdefault(p["country"][lang], []).append(p)
