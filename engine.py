@@ -232,6 +232,8 @@ h2{{font:800 22px/1.2 'Inter Tight',Inter,sans-serif;margin:26px 0 6px}}h3.day{{
 .av b{{font:800 30px 'Inter Tight',Inter,sans-serif;color:{c['accent']}}}.av i{{position:absolute;top:-6px;right:-6px;font-style:normal;font-size:24px}}.av small{{font:700 11px Inter;opacity:.8}}
 .ph{{display:flex;gap:16px;align-items:center}}.ph h1{{margin:0}}.keys{{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}}.keys li{{background:#ffffff1f;border-radius:99px;padding:4px 10px;font-size:13px;font-weight:600}}
 a.card{{text-decoration:none;color:#151a22;display:flex;gap:12px;align-items:center}}a.card:hover{{outline:2px solid {c['link']}}}a.card .av{{width:56px;height:56px;border-radius:16px}}a.card .av b{{font-size:20px}}a.card .av i{{font-size:18px}}
+.pic{{margin:14px 0 0;border-radius:18px;overflow:hidden;background:#0b2545}}.pic img{{display:block;width:100%;height:auto;max-height:560px;object-fit:cover;object-position:50% 20%}}
+.pic figcaption{{font-size:12px;color:#ffffffb3;padding:6px 12px}}a.card img.mini{{width:56px;height:56px;border-radius:16px;object-fit:cover;object-position:50% 15%;flex:none}}
 .pal{{padding-left:18px}}.pal li{{margin:4px 0}}h2.ctry{{display:flex;gap:8px;align-items:center}}
 footer{{background:{c['bg']};color:#ffffffb3;font-size:13px;padding:18px 16px 26px}}footer .in{{max-width:860px;margin:0 auto}}footer a{{color:#fff}}"""
 
@@ -261,6 +263,13 @@ def initials(name):
 
 def avatar(p, small=False):
     return f'<div class="av"><i>{p["flag"]}</i><b>{e(initials(p["name"]))}</b>{"" if small or not p.get("num") else f"<small>#{e(p[chr(110)+chr(117)+chr(109)])}</small>"}</div>'
+
+
+def picture(p, root, lang):
+    if not p.get("img"):
+        return ""
+    cap = "Illustration" if lang == "fr" else "Illustration"
+    return f'<figure class="pic"><img src="{root}{p["img"]}" alt="{e(p["name"])}" loading="lazy"><figcaption>{cap}</figcaption></figure>'
 
 
 def update_people_news(people, lang, offline, per_run=4):
@@ -313,7 +322,9 @@ def people_pages(lang, offline, urls, base_out):
     pn = update_people_news(stars, lang, offline)
     os.makedirs(os.path.join(base_out, "stars"), exist_ok=True)
     os.makedirs(os.path.join(base_out, "legends"), exist_ok=True)
-    card = lambda p, href, sub: f'<a class="card" href="{href}">{avatar(p, True)}<div><i>{e(sub)}</i><b>{e(p["name"])}</b></div></a>'
+    root0 = "../" * (0 if lang == CFG["langs"][0] else 1)
+    card = lambda p, href, sub, r=root0: (f'<a class="card" href="{href}">' + (f'<img class="mini" src="{r}{p["img"]}" alt="" loading="lazy">' if p.get("img") else avatar(p, True))
+                                         + f'<div><i>{e(sub)}</i><b>{e(p["name"])}</b></div></a>')
     # index stars
     grid = "".join(card(p, f'stars/{p["slug"]}.html', f'{p["country"][lang]} · {p["role"][lang]}') for p in stars)
     body = f'<section class="hero"><h1>{L["stars"]}</h1><p>{L["stars_sub"]}</p></section><div class="grid">{grid}</div>'
@@ -322,7 +333,7 @@ def people_pages(lang, offline, urls, base_out):
     urls.append(CFG["site"] + lang_prefix(lang) + "stars.html")
     for p in stars:
         news = pn.get(p["slug"], {}).get("items", [])
-        others = "".join(card(q, f'{q["slug"]}.html', q["country"][lang]) for q in stars if q is not p)
+        others = "".join(card(q, f'{q["slug"]}.html', q["country"][lang], root0 + "../") for q in stars if q is not p)
         keys = "".join(f"<li>{e(k)}</li>" for k in p["keys"][lang])
         body = (f'<section class="hero"><div class="ph">{avatar(p)}<div><h1>{e(p["name"])}</h1><p>{p["flag"]} {e(p["country"][lang])} · {e(p["role"][lang])}</p></div></div>'
                 f'<ul class="keys">{keys}</ul></section><article class="art"><p>{e(p["bio"][lang])}</p></article>'
@@ -346,8 +357,8 @@ def people_pages(lang, offline, urls, base_out):
     for p in legends:
         pal = "".join(f"<li>{e(k)}</li>" for k in p["palmares"][lang])
         same = [q for q in legends if q is not p and q["country"][lang] == p["country"][lang]] + [q for q in legends if q["country"][lang] != p["country"][lang]]
-        more = "".join(card(q, f'{q["slug"]}.html', q["country"][lang]) for q in same[:6])
-        body = (f'<section class="hero"><div class="ph">{avatar(p)}<div><h1>{e(p["name"])}</h1><p>{p["flag"]} {e(p["country"][lang])} · {e(p["era"])}</p></div></div></section>'
+        more = "".join(card(q, f'{q["slug"]}.html', q["country"][lang], root0 + "../") for q in same[:6])
+        body = (f'<section class="hero"><div class="ph">{avatar(p)}<div><h1>{e(p["name"])}</h1><p>{p["flag"]} {e(p["country"][lang])} · {e(p["era"])}</p></div></div>{picture(p, root0 + "../", lang)}</section>'
                 f'<article class="art"><h2>{L["why"]}</h2><p>{e(p["why"][lang])}</p><h2>{L["pal"]}</h2><ul class="pal">{pal}</ul></article>'
                 f'<h2>{L["same"]}</h2><div class="grid">{more}</div><p><a href="../legends.html">{L["alllegends"]}</a></p>')
         rel = f'legends/{p["slug"]}.html'

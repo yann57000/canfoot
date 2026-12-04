@@ -1,142 +1,863 @@
 {
  "stars": [
-  {"slug": "mohamed-salah", "name": "Mohamed Salah", "flag": "🇪🇬", "num": "10", "country": {"fr": "Égypte", "en": "Egypt"}, "role": {"fr": "Attaquant", "en": "Forward"},
-   "bio": {"fr": "Le capitaine des Pharaons est le joueur africain le plus suivi de sa génération. Il a déjà disputé deux finales de CAN, perdues en 2017 contre le Cameroun et en 2022 contre le Sénégal. Le titre continental est le grand trophée qui manque à sa carrière.",
-           "en": "The Pharaohs' captain is the most followed African player of his generation. He has played in two AFCON finals, losing to Cameroon in 2017 and to Senegal in 2022. The continental title is the one big trophy missing from his career."},
-   "keys": {"fr": ["Finaliste de la CAN 2017 et 2021", "Capitaine de l'Égypte, pays le plus titré (7 CAN)"], "en": ["AFCON finalist in 2017 and 2021", "Captain of Egypt, the most successful nation (7 titles)"]}},
-  {"slug": "achraf-hakimi", "name": "Achraf Hakimi", "flag": "🇲🇦", "num": "2", "country": {"fr": "Maroc", "en": "Morocco"}, "role": {"fr": "Latéral droit", "en": "Right-back"},
-   "bio": {"fr": "Ballon d'or africain 2025, Hakimi est le latéral le plus offensif du continent. Il était déjà l'un des piliers du Maroc demi-finaliste de la Coupe du monde 2022. Après la finale perdue de la CAN 2025 à domicile, il arrive en Afrique de l'Est avec une revanche à prendre.",
-           "en": "The 2025 African Player of the Year, Hakimi is the continent's most attacking full-back. He was a cornerstone of the Morocco side that reached the 2022 World Cup semi-finals. After losing the AFCON 2025 final on home soil, he heads to East Africa looking for revenge."},
-   "keys": {"fr": ["Ballon d'or africain 2025", "Demi-finaliste de la Coupe du monde 2022"], "en": ["2025 African Player of the Year", "2022 World Cup semi-finalist"]}},
-  {"slug": "sadio-mane", "name": "Sadio Mané", "flag": "🇸🇳", "num": "10", "country": {"fr": "Sénégal", "en": "Senegal"}, "role": {"fr": "Attaquant", "en": "Forward"},
-   "bio": {"fr": "Meilleur buteur de l'histoire des Lions, double Ballon d'or africain (2019, 2022) et double champion d'Afrique. C'est lui qui a transformé le tir au but de la victoire en finale 2022, et il a marqué en demi-finale de la CAN 2025 contre l'Égypte. En 2027, il peut devenir le premier Sénégalais à gagner trois CAN.",
-           "en": "Senegal's all-time top scorer, two-time African Player of the Year (2019, 2022) and two-time African champion. He scored the winning penalty in the 2022 final and netted in the AFCON 2025 semi-final against Egypt. In 2027 he can become the first Senegalese player to win three titles."},
-   "keys": {"fr": ["Champion d'Afrique 2021 et 2025", "Ballon d'or africain 2019 et 2022", "Meilleur buteur de l'histoire du Sénégal"], "en": ["African champion 2021 and 2025", "African Player of the Year 2019 and 2022", "Senegal's all-time top scorer"]}},
-  {"slug": "victor-osimhen", "name": "Victor Osimhen", "flag": "🇳🇬", "num": "9", "country": {"fr": "Nigeria", "en": "Nigeria"}, "role": {"fr": "Avant-centre", "en": "Striker"},
-   "bio": {"fr": "Ballon d'or africain 2023, Osimhen est l'un des avant-centres les plus redoutés au monde : puissance, vitesse et jeu de tête. Finaliste de la CAN 2023 avec le Nigeria, il rêve de rendre aux Super Eagles un titre qu'ils n'ont plus gagné depuis 2013.",
-           "en": "The 2023 African Player of the Year, Osimhen is one of the most feared strikers in the world: power, pace and aerial threat. An AFCON 2023 finalist with Nigeria, he wants to give the Super Eagles a title they have not won since 2013."},
-   "keys": {"fr": ["Ballon d'or africain 2023", "Finaliste de la CAN 2023"], "en": ["2023 African Player of the Year", "AFCON 2023 finalist"]}},
-  {"slug": "yassine-bounou", "name": "Yassine Bounou", "flag": "🇲🇦", "num": "1", "country": {"fr": "Maroc", "en": "Morocco"}, "role": {"fr": "Gardien", "en": "Goalkeeper"},
-   "bio": {"fr": "« Bono » a été l'un des héros du parcours historique du Maroc au Mondial 2022, premier pays africain en demi-finale. Spécialiste des séances de tirs au but, il reste l'un des meilleurs gardiens du continent.",
-           "en": "'Bono' was one of the heroes of Morocco's historic run at the 2022 World Cup, the first African side to reach the semi-finals. A penalty shoot-out specialist, he remains one of the best goalkeepers on the continent."},
-   "keys": {"fr": ["Demi-finaliste de la Coupe du monde 2022", "Spécialiste des tirs au but"], "en": ["2022 World Cup semi-finalist", "Penalty shoot-out specialist"]}},
-  {"slug": "brahim-diaz", "name": "Brahim Díaz", "flag": "🇲🇦", "num": "10", "country": {"fr": "Maroc", "en": "Morocco"}, "role": {"fr": "Meneur de jeu", "en": "Playmaker"},
-   "bio": {"fr": "Formé en Espagne, il a choisi le Maroc et en est devenu l'un des créateurs principaux. Finaliste de la CAN 2025 à domicile, il a vécu la finale la plus folle de l'histoire, avec son penalty manqué en fin de temps réglementaire.",
-           "en": "Developed in Spain, he chose Morocco and became one of its main creators. An AFCON 2025 finalist on home soil, he lived through the craziest final in the competition's history, including his missed penalty at the end of normal time."},
-   "keys": {"fr": ["Finaliste de la CAN 2025"], "en": ["AFCON 2025 finalist"]}},
-  {"slug": "serhou-guirassy", "name": "Serhou Guirassy", "flag": "🇬🇳", "num": "9", "country": {"fr": "Guinée", "en": "Guinea"}, "role": {"fr": "Avant-centre", "en": "Striker"},
-   "bio": {"fr": "Machine à buts en Bundesliga, Guirassy est l'arme numéro un du Syli national. Un attaquant complet, à l'aise dans la surface comme dans le jeu en appui.",
-           "en": "A goal machine in the Bundesliga, Guirassy is Guinea's number-one weapon. A complete striker, as dangerous in the box as he is in link-up play."},
-   "keys": {"fr": ["Leader de l'attaque guinéenne"], "en": ["Leads Guinea's attack"]}},
-  {"slug": "amad-diallo", "name": "Amad Diallo", "flag": "🇨🇮", "num": "19", "country": {"fr": "Côte d'Ivoire", "en": "Ivory Coast"}, "role": {"fr": "Ailier", "en": "Winger"},
-   "bio": {"fr": "Dribble, vitesse et créativité : Amad est l'une des nouvelles têtes d'affiche des Éléphants, champions d'Afrique 2023 à domicile.",
-           "en": "Dribbling, pace and creativity: Amad is one of the new headliners of the Elephants, who won AFCON 2023 on home soil."},
-   "keys": {"fr": ["Nouvelle génération des Éléphants"], "en": ["Part of the Elephants' new generation"]}},
-  {"slug": "mohammed-kudus", "name": "Mohammed Kudus", "flag": "🇬🇭", "num": "20", "country": {"fr": "Ghana", "en": "Ghana"}, "role": {"fr": "Milieu offensif", "en": "Attacking midfielder"},
-   "bio": {"fr": "Le joueur le plus imprévisible des Black Stars, capable de faire basculer un match sur une action. Le Ghana, quadruple champion d'Afrique, attend un titre depuis 1982.",
-           "en": "The Black Stars' most unpredictable player, able to turn a game in one move. Ghana, four-time African champions, have been waiting for a title since 1982."},
-   "keys": {"fr": ["Meneur des Black Stars"], "en": ["The Black Stars' creative leader"]}},
-  {"slug": "pape-gueye", "name": "Pape Gueye", "flag": "🇸🇳", "num": "26", "country": {"fr": "Sénégal", "en": "Senegal"}, "role": {"fr": "Milieu", "en": "Midfielder"},
-   "bio": {"fr": "L'homme de la deuxième étoile : sa frappe en pleine lucarne à la 94e minute a offert au Sénégal la finale de la CAN 2025 contre le Maroc (1-0 après prolongation). Un milieu puissant, devenu indispensable chez les Lions.",
-           "en": "The man behind the second star: his top-corner strike in the 94th minute won Senegal the AFCON 2025 final against Morocco (1-0 after extra time). A powerful midfielder who has become essential for the Lions."},
-   "keys": {"fr": ["Buteur de la finale de la CAN 2025", "Champion d'Afrique 2025"], "en": ["Scored the winner in the AFCON 2025 final", "African champion 2025"]}}
+  {
+   "slug": "mohamed-salah",
+   "name": "Mohamed Salah",
+   "flag": "🇪🇬",
+   "num": "10",
+   "country": {
+    "fr": "Égypte",
+    "en": "Egypt"
+   },
+   "role": {
+    "fr": "Attaquant",
+    "en": "Forward"
+   },
+   "bio": {
+    "fr": "Le capitaine des Pharaons est le joueur africain le plus suivi de sa génération. Il a déjà disputé deux finales de CAN, perdues en 2017 contre le Cameroun et en 2022 contre le Sénégal. Le titre continental est le grand trophée qui manque à sa carrière.",
+    "en": "The Pharaohs' captain is the most followed African player of his generation. He has played in two AFCON finals, losing to Cameroon in 2017 and to Senegal in 2022. The continental title is the one big trophy missing from his career."
+   },
+   "keys": {
+    "fr": [
+     "Finaliste de la CAN 2017 et 2021",
+     "Capitaine de l'Égypte, pays le plus titré (7 CAN)"
+    ],
+    "en": [
+     "AFCON finalist in 2017 and 2021",
+     "Captain of Egypt, the most successful nation (7 titles)"
+    ]
+   }
+  },
+  {
+   "slug": "achraf-hakimi",
+   "name": "Achraf Hakimi",
+   "flag": "🇲🇦",
+   "num": "2",
+   "country": {
+    "fr": "Maroc",
+    "en": "Morocco"
+   },
+   "role": {
+    "fr": "Latéral droit",
+    "en": "Right-back"
+   },
+   "bio": {
+    "fr": "Ballon d'or africain 2025, Hakimi est le latéral le plus offensif du continent. Il était déjà l'un des piliers du Maroc demi-finaliste de la Coupe du monde 2022. Après la finale perdue de la CAN 2025 à domicile, il arrive en Afrique de l'Est avec une revanche à prendre.",
+    "en": "The 2025 African Player of the Year, Hakimi is the continent's most attacking full-back. He was a cornerstone of the Morocco side that reached the 2022 World Cup semi-finals. After losing the AFCON 2025 final on home soil, he heads to East Africa looking for revenge."
+   },
+   "keys": {
+    "fr": [
+     "Ballon d'or africain 2025",
+     "Demi-finaliste de la Coupe du monde 2022"
+    ],
+    "en": [
+     "2025 African Player of the Year",
+     "2022 World Cup semi-finalist"
+    ]
+   }
+  },
+  {
+   "slug": "sadio-mane",
+   "name": "Sadio Mané",
+   "flag": "🇸🇳",
+   "num": "10",
+   "country": {
+    "fr": "Sénégal",
+    "en": "Senegal"
+   },
+   "role": {
+    "fr": "Attaquant",
+    "en": "Forward"
+   },
+   "bio": {
+    "fr": "Meilleur buteur de l'histoire des Lions, double Ballon d'or africain (2019, 2022) et double champion d'Afrique. C'est lui qui a transformé le tir au but de la victoire en finale 2022, et il a marqué en demi-finale de la CAN 2025 contre l'Égypte. En 2027, il peut devenir le premier Sénégalais à gagner trois CAN.",
+    "en": "Senegal's all-time top scorer, two-time African Player of the Year (2019, 2022) and two-time African champion. He scored the winning penalty in the 2022 final and netted in the AFCON 2025 semi-final against Egypt. In 2027 he can become the first Senegalese player to win three titles."
+   },
+   "keys": {
+    "fr": [
+     "Champion d'Afrique 2021 et 2025",
+     "Ballon d'or africain 2019 et 2022",
+     "Meilleur buteur de l'histoire du Sénégal"
+    ],
+    "en": [
+     "African champion 2021 and 2025",
+     "African Player of the Year 2019 and 2022",
+     "Senegal's all-time top scorer"
+    ]
+   }
+  },
+  {
+   "slug": "victor-osimhen",
+   "name": "Victor Osimhen",
+   "flag": "🇳🇬",
+   "num": "9",
+   "country": {
+    "fr": "Nigeria",
+    "en": "Nigeria"
+   },
+   "role": {
+    "fr": "Avant-centre",
+    "en": "Striker"
+   },
+   "bio": {
+    "fr": "Ballon d'or africain 2023, Osimhen est l'un des avant-centres les plus redoutés au monde : puissance, vitesse et jeu de tête. Finaliste de la CAN 2023 avec le Nigeria, il rêve de rendre aux Super Eagles un titre qu'ils n'ont plus gagné depuis 2013.",
+    "en": "The 2023 African Player of the Year, Osimhen is one of the most feared strikers in the world: power, pace and aerial threat. An AFCON 2023 finalist with Nigeria, he wants to give the Super Eagles a title they have not won since 2013."
+   },
+   "keys": {
+    "fr": [
+     "Ballon d'or africain 2023",
+     "Finaliste de la CAN 2023"
+    ],
+    "en": [
+     "2023 African Player of the Year",
+     "AFCON 2023 finalist"
+    ]
+   }
+  },
+  {
+   "slug": "yassine-bounou",
+   "name": "Yassine Bounou",
+   "flag": "🇲🇦",
+   "num": "1",
+   "country": {
+    "fr": "Maroc",
+    "en": "Morocco"
+   },
+   "role": {
+    "fr": "Gardien",
+    "en": "Goalkeeper"
+   },
+   "bio": {
+    "fr": "« Bono » a été l'un des héros du parcours historique du Maroc au Mondial 2022, premier pays africain en demi-finale. Spécialiste des séances de tirs au but, il reste l'un des meilleurs gardiens du continent.",
+    "en": "'Bono' was one of the heroes of Morocco's historic run at the 2022 World Cup, the first African side to reach the semi-finals. A penalty shoot-out specialist, he remains one of the best goalkeepers on the continent."
+   },
+   "keys": {
+    "fr": [
+     "Demi-finaliste de la Coupe du monde 2022",
+     "Spécialiste des tirs au but"
+    ],
+    "en": [
+     "2022 World Cup semi-finalist",
+     "Penalty shoot-out specialist"
+    ]
+   }
+  },
+  {
+   "slug": "brahim-diaz",
+   "name": "Brahim Díaz",
+   "flag": "🇲🇦",
+   "num": "10",
+   "country": {
+    "fr": "Maroc",
+    "en": "Morocco"
+   },
+   "role": {
+    "fr": "Meneur de jeu",
+    "en": "Playmaker"
+   },
+   "bio": {
+    "fr": "Formé en Espagne, il a choisi le Maroc et en est devenu l'un des créateurs principaux. Finaliste de la CAN 2025 à domicile, il a vécu la finale la plus folle de l'histoire, avec son penalty manqué en fin de temps réglementaire.",
+    "en": "Developed in Spain, he chose Morocco and became one of its main creators. An AFCON 2025 finalist on home soil, he lived through the craziest final in the competition's history, including his missed penalty at the end of normal time."
+   },
+   "keys": {
+    "fr": [
+     "Finaliste de la CAN 2025"
+    ],
+    "en": [
+     "AFCON 2025 finalist"
+    ]
+   }
+  },
+  {
+   "slug": "serhou-guirassy",
+   "name": "Serhou Guirassy",
+   "flag": "🇬🇳",
+   "num": "9",
+   "country": {
+    "fr": "Guinée",
+    "en": "Guinea"
+   },
+   "role": {
+    "fr": "Avant-centre",
+    "en": "Striker"
+   },
+   "bio": {
+    "fr": "Machine à buts en Bundesliga, Guirassy est l'arme numéro un du Syli national. Un attaquant complet, à l'aise dans la surface comme dans le jeu en appui.",
+    "en": "A goal machine in the Bundesliga, Guirassy is Guinea's number-one weapon. A complete striker, as dangerous in the box as he is in link-up play."
+   },
+   "keys": {
+    "fr": [
+     "Leader de l'attaque guinéenne"
+    ],
+    "en": [
+     "Leads Guinea's attack"
+    ]
+   }
+  },
+  {
+   "slug": "amad-diallo",
+   "name": "Amad Diallo",
+   "flag": "🇨🇮",
+   "num": "19",
+   "country": {
+    "fr": "Côte d'Ivoire",
+    "en": "Ivory Coast"
+   },
+   "role": {
+    "fr": "Ailier",
+    "en": "Winger"
+   },
+   "bio": {
+    "fr": "Dribble, vitesse et créativité : Amad est l'une des nouvelles têtes d'affiche des Éléphants, champions d'Afrique 2023 à domicile.",
+    "en": "Dribbling, pace and creativity: Amad is one of the new headliners of the Elephants, who won AFCON 2023 on home soil."
+   },
+   "keys": {
+    "fr": [
+     "Nouvelle génération des Éléphants"
+    ],
+    "en": [
+     "Part of the Elephants' new generation"
+    ]
+   }
+  },
+  {
+   "slug": "mohammed-kudus",
+   "name": "Mohammed Kudus",
+   "flag": "🇬🇭",
+   "num": "20",
+   "country": {
+    "fr": "Ghana",
+    "en": "Ghana"
+   },
+   "role": {
+    "fr": "Milieu offensif",
+    "en": "Attacking midfielder"
+   },
+   "bio": {
+    "fr": "Le joueur le plus imprévisible des Black Stars, capable de faire basculer un match sur une action. Le Ghana, quadruple champion d'Afrique, attend un titre depuis 1982.",
+    "en": "The Black Stars' most unpredictable player, able to turn a game in one move. Ghana, four-time African champions, have been waiting for a title since 1982."
+   },
+   "keys": {
+    "fr": [
+     "Meneur des Black Stars"
+    ],
+    "en": [
+     "The Black Stars' creative leader"
+    ]
+   }
+  },
+  {
+   "slug": "pape-gueye",
+   "name": "Pape Gueye",
+   "flag": "🇸🇳",
+   "num": "26",
+   "country": {
+    "fr": "Sénégal",
+    "en": "Senegal"
+   },
+   "role": {
+    "fr": "Milieu",
+    "en": "Midfielder"
+   },
+   "bio": {
+    "fr": "L'homme de la deuxième étoile : sa frappe en pleine lucarne à la 94e minute a offert au Sénégal la finale de la CAN 2025 contre le Maroc (1-0 après prolongation). Un milieu puissant, devenu indispensable chez les Lions.",
+    "en": "The man behind the second star: his top-corner strike in the 94th minute won Senegal the AFCON 2025 final against Morocco (1-0 after extra time). A powerful midfielder who has become essential for the Lions."
+   },
+   "keys": {
+    "fr": [
+     "Buteur de la finale de la CAN 2025",
+     "Champion d'Afrique 2025"
+    ],
+    "en": [
+     "Scored the winner in the AFCON 2025 final",
+     "African champion 2025"
+    ]
+   }
+  }
  ],
  "legends": [
-  {"slug": "samuel-etoo", "name": "Samuel Eto'o", "flag": "🇨🇲", "country": {"fr": "Cameroun", "en": "Cameroon"}, "era": "1997–2014",
-   "why": {"fr": "Le plus grand buteur de l'histoire de la CAN, avec 18 buts. Eto'o a gagné le tournoi deux fois de suite, en 2000 et 2002, à peine sorti de l'adolescence, et l'a illuminé pendant plus de dix ans. Quatre fois Ballon d'or africain (2003, 2004, 2005, 2010), il a montré au monde qu'un attaquant africain pouvait dominer les plus grands clubs d'Europe.",
-           "en": "The all-time top scorer in AFCON history with 18 goals. Eto'o won the tournament in back-to-back editions, 2000 and 2002, while barely out of his teens, and lit it up for more than a decade. A four-time African Player of the Year (2003, 2004, 2005, 2010), he showed the world that an African striker could dominate Europe's biggest clubs."},
-   "palmares": {"fr": ["Champion d'Afrique 2000 et 2002", "Meilleur buteur de l'histoire de la CAN (18 buts)", "4 fois Ballon d'or africain"], "en": ["African champion 2000 and 2002", "AFCON all-time top scorer (18 goals)", "4-time African Player of the Year"]}},
-  {"slug": "roger-milla", "name": "Roger Milla", "flag": "🇨🇲", "country": {"fr": "Cameroun", "en": "Cameroon"}, "era": "1973–1994",
-   "why": {"fr": "Le premier héros planétaire du football africain. Milla a mené le Cameroun à ses deux premiers titres continentaux (1984, 1988) et a fini deux fois meilleur buteur de la CAN (1986, 1988). Sa danse au poteau de corner lors du Mondial 1990, à 38 ans, reste l'une des images les plus célèbres du football.",
-           "en": "African football's first global hero. Milla led Cameroon to their first two continental titles (1984, 1988) and was twice the AFCON top scorer (1986, 1988). His corner-flag dance at the 1990 World Cup, aged 38, remains one of football's most famous images."},
-   "palmares": {"fr": ["Champion d'Afrique 1984 et 1988", "Meilleur buteur de la CAN 1986 et 1988", "Ballon d'or africain 1976 et 1990"], "en": ["African champion 1984 and 1988", "AFCON top scorer 1986 and 1988", "African Player of the Year 1976 and 1990"]}},
-  {"slug": "rigobert-song", "name": "Rigobert Song", "flag": "🇨🇲", "country": {"fr": "Cameroun", "en": "Cameroon"}, "era": "1993–2010",
-   "why": {"fr": "Le roc et le capitaine des Lions indomptables. Song a disputé huit phases finales de CAN, un record qu'il partage avec Ahmed Hassan, et en a gagné deux. Il est devenu plus tard sélectionneur du Cameroun.",
-           "en": "The rock and captain of the Indomitable Lions. Song played in eight AFCON finals tournaments, a record he shares with Ahmed Hassan, winning two of them. He later became Cameroon's head coach."},
-   "palmares": {"fr": ["Champion d'Afrique 2000 et 2002", "8 participations à la CAN (record)"], "en": ["African champion 2000 and 2002", "8 AFCON tournaments (record)"]}},
-  {"slug": "ahmed-hassan", "name": "Ahmed Hassan", "flag": "🇪🇬", "country": {"fr": "Égypte", "en": "Egypt"}, "era": "1995–2012",
-   "why": {"fr": "Le joueur le plus titré de l'histoire de la CAN, avec quatre trophées (1998, 2006, 2008, 2010). Capitaine de l'Égypte qui a remporté trois CAN d'affilée, il détient aussi le record de participations (huit) et a longtemps été le joueur le plus sélectionné au monde.",
-           "en": "The most decorated player in AFCON history, with four titles (1998, 2006, 2008, 2010). Captain of the Egypt side that won three in a row, he also holds the record for tournaments played (eight) and was long the most capped player in the world."},
-   "palmares": {"fr": ["4 CAN gagnées : 1998, 2006, 2008, 2010", "8 participations (record)"], "en": ["4 AFCON titles: 1998, 2006, 2008, 2010", "8 tournaments (record)"]}},
-  {"slug": "essam-el-hadary", "name": "Essam El-Hadary", "flag": "🇪🇬", "country": {"fr": "Égypte", "en": "Egypt"}, "era": "1996–2018",
-   "why": {"fr": "Le gardien des quatre sacres égyptiens (1998, 2006, 2008, 2010). Infranchissable dans les grands matchs, il a joué jusqu'à 45 ans et est devenu en 2018 le joueur le plus âgé de l'histoire à disputer un match de Coupe du monde.",
-           "en": "The goalkeeper behind Egypt's four titles (1998, 2006, 2008, 2010). Unbeatable in big games, he played until 45 and in 2018 became the oldest player ever to appear at a World Cup."},
-   "palmares": {"fr": ["4 CAN gagnées", "Plus vieux joueur de l'histoire de la Coupe du monde (2018)"], "en": ["4 AFCON titles", "Oldest player in World Cup history (2018)"]}},
-  {"slug": "hossam-hassan", "name": "Hossam Hassan", "flag": "🇪🇬", "country": {"fr": "Égypte", "en": "Egypt"}, "era": "1985–2006",
-   "why": {"fr": "Avant-centre légendaire des Pharaons, champion d'Afrique en 1986, 1998 et 2006, sur vingt ans de carrière. Meilleur buteur de l'histoire de l'Égypte, il est ensuite devenu sélectionneur de son pays.",
-           "en": "Egypt's legendary striker, African champion in 1986, 1998 and 2006, across a twenty-year career. Egypt's all-time top scorer, he later became the national team's head coach."},
-   "palmares": {"fr": ["Champion d'Afrique 1986, 1998 et 2006", "Meilleur buteur de l'histoire de l'Égypte"], "en": ["African champion 1986, 1998 and 2006", "Egypt's all-time top scorer"]}},
-  {"slug": "mohamed-aboutrika", "name": "Mohamed Aboutrika", "flag": "🇪🇬", "country": {"fr": "Égypte", "en": "Egypt"}, "era": "2001–2013",
-   "why": {"fr": "Le cerveau de l'Égypte dorée. Aboutrika a transformé le tir au but décisif de la finale 2006, puis a marqué l'unique but de la finale 2008 contre le Cameroun. Adoré bien au-delà de l'Égypte, il est l'un des joueurs les plus aimés du monde arabe et africain.",
-           "en": "The brain of Egypt's golden era. Aboutrika scored the decisive penalty in the 2006 final shoot-out, then the only goal of the 2008 final against Cameroon. Adored far beyond Egypt, he is one of the most loved players in the Arab and African world."},
-   "palmares": {"fr": ["Champion d'Afrique 2006 et 2008", "Buteur de la finale 2008"], "en": ["African champion 2006 and 2008", "Scored the winner in the 2008 final"]}},
-  {"slug": "laurent-pokou", "name": "Laurent Pokou", "flag": "🇨🇮", "country": {"fr": "Côte d'Ivoire", "en": "Ivory Coast"}, "era": "1966–1980",
-   "why": {"fr": "« L'homme d'Asmara ». En 1970, Pokou a marqué cinq buts dans un seul match de CAN contre l'Éthiopie. Avec 14 buts en phase finale, il a été le meilleur buteur de l'histoire de la compétition pendant près de quarante ans, jusqu'à Eto'o.",
-           "en": "'The man of Asmara'. In 1970 Pokou scored five goals in a single AFCON match against Ethiopia. With 14 finals goals, he was the competition's all-time top scorer for almost forty years, until Eto'o."},
-   "palmares": {"fr": ["5 buts en un match de CAN (1970)", "14 buts en CAN, record pendant près de 40 ans"], "en": ["5 goals in one AFCON match (1970)", "14 AFCON goals, a record for almost 40 years"]}},
-  {"slug": "didier-drogba", "name": "Didier Drogba", "flag": "🇨🇮", "country": {"fr": "Côte d'Ivoire", "en": "Ivory Coast"}, "era": "2002–2014",
-   "why": {"fr": "Le symbole des Éléphants. Drogba n'a jamais gagné la CAN (finaliste en 2006 et 2012), mais son influence dépasse le terrain : en 2005, son appel à déposer les armes après la qualification pour le Mondial a marqué tout un pays. Deux fois Ballon d'or africain (2006, 2009).",
-           "en": "The Elephants' icon. Drogba never won AFCON (finalist in 2006 and 2012), but his influence went beyond the pitch: in 2005 his call to lay down arms after qualifying for the World Cup moved a whole country. Twice African Player of the Year (2006, 2009)."},
-   "palmares": {"fr": ["Finaliste de la CAN 2006 et 2012", "Ballon d'or africain 2006 et 2009", "Meilleur buteur de l'histoire de la Côte d'Ivoire"], "en": ["AFCON finalist 2006 and 2012", "African Player of the Year 2006 and 2009", "Ivory Coast's all-time top scorer"]}},
-  {"slug": "yaya-toure", "name": "Yaya Touré", "flag": "🇨🇮", "country": {"fr": "Côte d'Ivoire", "en": "Ivory Coast"}, "era": "2004–2015",
-   "why": {"fr": "Quatre fois Ballon d'or africain d'affilée (2011 à 2014), un record. Milieu complet, aussi fort à la récupération qu'à la finition, il a soulevé la CAN 2015 comme capitaine, après une finale décidée à 9 tirs au but à 8 contre le Ghana.",
-           "en": "Four consecutive African Player of the Year awards (2011 to 2014), a record. A complete midfielder, as strong winning the ball as finishing, he lifted AFCON 2015 as captain after a final decided 9-8 on penalties against Ghana."},
-   "palmares": {"fr": ["Champion d'Afrique 2015 (capitaine)", "4 Ballons d'or africains de suite"], "en": ["African champion 2015 (captain)", "4 consecutive African Player of the Year awards"]}},
-  {"slug": "abedi-pele", "name": "Abedi Pelé", "flag": "🇬🇭", "country": {"fr": "Ghana", "en": "Ghana"}, "era": "1982–1998",
-   "why": {"fr": "L'un des plus grands meneurs de jeu africains de l'histoire. Champion d'Afrique avec le Ghana en 1982, il a ensuite gagné la Ligue des champions avec Marseille en 1993 et a été trois fois Ballon d'or africain (1991, 1992, 1993).",
-           "en": "One of Africa's greatest ever playmakers. African champion with Ghana in 1982, he went on to win the Champions League with Marseille in 1993 and was African Player of the Year three times (1991, 1992, 1993)."},
-   "palmares": {"fr": ["Champion d'Afrique 1982", "Ballon d'or africain 1991, 1992, 1993"], "en": ["African champion 1982", "African Player of the Year 1991, 1992, 1993"]}},
-  {"slug": "asamoah-gyan", "name": "Asamoah Gyan", "flag": "🇬🇭", "country": {"fr": "Ghana", "en": "Ghana"}, "era": "2003–2019",
-   "why": {"fr": "Meilleur buteur de l'histoire du Ghana et visage des Black Stars pendant quinze ans. Finaliste de la CAN en 2010 et 2015, il a aussi porté le Ghana jusqu'en quart de finale du Mondial 2010.",
-           "en": "Ghana's all-time top scorer and the face of the Black Stars for fifteen years. An AFCON finalist in 2010 and 2015, he also carried Ghana to the 2010 World Cup quarter-finals."},
-   "palmares": {"fr": ["Finaliste de la CAN 2010 et 2015", "Meilleur buteur de l'histoire du Ghana"], "en": ["AFCON finalist 2010 and 2015", "Ghana's all-time top scorer"]}},
-  {"slug": "stephen-keshi", "name": "Stephen Keshi", "flag": "🇳🇬", "country": {"fr": "Nigeria", "en": "Nigeria"}, "era": "1981–2016",
-   "why": {"fr": "« Le Big Boss ». Capitaine du Nigeria champion d'Afrique en 1994, il a regagné la CAN comme sélectionneur en 2013 : un doublé joueur-entraîneur réussi par très peu d'hommes dans l'histoire.",
-           "en": "'The Big Boss'. Captain of the Nigeria side that won AFCON in 1994, he won it again as head coach in 2013: a player-coach double achieved by very few men in history."},
-   "palmares": {"fr": ["Champion d'Afrique 1994 (capitaine)", "Champion d'Afrique 2013 (sélectionneur)"], "en": ["African champion 1994 (captain)", "African champion 2013 (head coach)"]}},
-  {"slug": "rashidi-yekini", "name": "Rashidi Yekini", "flag": "🇳🇬", "country": {"fr": "Nigeria", "en": "Nigeria"}, "era": "1984–1998",
-   "why": {"fr": "Buteur implacable, meilleur buteur de la CAN en 1992 et 1994, et champion d'Afrique en 1994. Ballon d'or africain 1993, il a marqué le premier but de l'histoire du Nigeria en Coupe du monde, avec une célébration devenue légendaire.",
-           "en": "A relentless finisher, AFCON top scorer in 1992 and 1994, and African champion in 1994. The 1993 African Player of the Year, he scored Nigeria's first ever World Cup goal, with a celebration that became legendary."},
-   "palmares": {"fr": ["Champion d'Afrique 1994", "Meilleur buteur de la CAN 1992 et 1994", "Ballon d'or africain 1993"], "en": ["African champion 1994", "AFCON top scorer 1992 and 1994", "African Player of the Year 1993"]}},
-  {"slug": "jay-jay-okocha", "name": "Jay-Jay Okocha", "flag": "🇳🇬", "country": {"fr": "Nigeria", "en": "Nigeria"}, "era": "1993–2006",
-   "why": {"fr": "Le génie du dribble. Champion d'Afrique en 1994, Okocha a émerveillé l'Afrique et l'Europe par sa technique et son audace. Il est souvent cité comme le joueur le plus spectaculaire de l'histoire du football africain.",
-           "en": "The dribbling genius. African champion in 1994, Okocha dazzled Africa and Europe with his technique and audacity. He is often named the most spectacular player in African football history."},
-   "palmares": {"fr": ["Champion d'Afrique 1994"], "en": ["African champion 1994"]}},
-  {"slug": "sadio-mane-legende", "name": "Sadio Mané", "flag": "🇸🇳", "country": {"fr": "Sénégal", "en": "Senegal"}, "era": "2012–",
-   "why": {"fr": "Le joueur qui a offert au Sénégal ses deux étoiles. Il a transformé le tir au but de la victoire en finale 2022, après deux finales perdues par son pays (2002, 2019), puis a remporté la CAN 2025. Meilleur buteur de l'histoire des Lions et double Ballon d'or africain.",
-           "en": "The player who gave Senegal both of their stars. He scored the winning penalty in the 2022 final, after his country had lost two finals (2002, 2019), then won AFCON 2025. Senegal's all-time top scorer and two-time African Player of the Year."},
-   "palmares": {"fr": ["Champion d'Afrique 2021 et 2025", "Ballon d'or africain 2019 et 2022"], "en": ["African champion 2021 and 2025", "African Player of the Year 2019 and 2022"]}},
-  {"slug": "aliou-cisse", "name": "Aliou Cissé", "flag": "🇸🇳", "country": {"fr": "Sénégal", "en": "Senegal"}, "era": "1999–2024",
-   "why": {"fr": "Capitaine de la génération 2002, finaliste de la CAN cette année-là, Cissé est revenu comme sélectionneur et a offert au Sénégal son premier titre continental en 2022. Il incarne le lien entre les deux grandes générations des Lions.",
-           "en": "Captain of the 2002 generation that reached the final that year, Cissé returned as head coach and gave Senegal their first continental title in 2022. He is the link between the Lions' two great generations."},
-   "palmares": {"fr": ["Finaliste de la CAN 2002 (capitaine)", "Champion d'Afrique 2021 (sélectionneur)"], "en": ["AFCON 2002 finalist (captain)", "African champion 2021 (head coach)"]}},
-  {"slug": "rabah-madjer", "name": "Rabah Madjer", "flag": "🇩🇿", "country": {"fr": "Algérie", "en": "Algeria"}, "era": "1978–1992",
-   "why": {"fr": "Le héros de la première CAN algérienne, gagnée à domicile en 1990. Célèbre dans le monde entier pour sa talonnade en finale de la Coupe des clubs champions 1987 avec Porto, il reste l'idole d'une génération.",
-           "en": "The hero of Algeria's first AFCON, won on home soil in 1990. World famous for his back-heel goal in the 1987 European Cup final with Porto, he remains the idol of a generation."},
-   "palmares": {"fr": ["Champion d'Afrique 1990", "Ballon d'or africain 1987"], "en": ["African champion 1990", "African Player of the Year 1987"]}},
-  {"slug": "riyad-mahrez", "name": "Riyad Mahrez", "flag": "🇩🇿", "country": {"fr": "Algérie", "en": "Algeria"}, "era": "2014–",
-   "why": {"fr": "Le capitaine du deuxième sacre algérien, en 2019. Son coup franc en pleine lucarne dans le temps additionnel de la demi-finale contre le Nigeria reste l'un des plus beaux buts de l'histoire de la CAN.",
-           "en": "Captain of Algeria's second title, in 2019. His stoppage-time free-kick into the top corner in the semi-final against Nigeria remains one of the finest goals in AFCON history."},
-   "palmares": {"fr": ["Champion d'Afrique 2019 (capitaine)", "Ballon d'or africain 2016"], "en": ["African champion 2019 (captain)", "African Player of the Year 2016"]}},
-  {"slug": "ahmed-faras", "name": "Ahmed Faras", "flag": "🇲🇦", "country": {"fr": "Maroc", "en": "Morocco"}, "era": "1965–1979",
-   "why": {"fr": "Capitaine du Maroc lors de son unique titre continental, en 1976 en Éthiopie. Ballon d'or africain 1975 et longtemps meilleur buteur de l'histoire du Maroc, il reste la référence absolue du football marocain.",
-           "en": "Morocco's captain for their only continental title, in Ethiopia in 1976. African Player of the Year in 1975 and long Morocco's all-time top scorer, he remains the ultimate reference in Moroccan football."},
-   "palmares": {"fr": ["Champion d'Afrique 1976 (capitaine)", "Ballon d'or africain 1975"], "en": ["African champion 1976 (captain)", "African Player of the Year 1975"]}},
-  {"slug": "kalusha-bwalya", "name": "Kalusha Bwalya", "flag": "🇿🇲", "country": {"fr": "Zambie", "en": "Zambia"}, "era": "1983–2004",
-   "why": {"fr": "Ballon d'or africain 1988 et meilleur buteur de la CAN 1996. Il a survécu au drame de 1993, quand l'avion de l'équipe nationale s'est écrasé au large du Gabon (il voyageait séparément), puis a reconstruit la sélection. En 2012, il était président de la fédération quand la Zambie a gagné la CAN, à quelques kilomètres du lieu de l'accident.",
-           "en": "The 1988 African Player of the Year and AFCON 1996 top scorer. He survived the 1993 tragedy, when the national team's plane crashed off Gabon (he was travelling separately), then helped rebuild the team. In 2012 he was federation president when Zambia won AFCON, a few kilometres from the crash site."},
-   "palmares": {"fr": ["Meilleur buteur de la CAN 1996", "Ballon d'or africain 1988"], "en": ["AFCON 1996 top scorer", "African Player of the Year 1988"]}},
-  {"slug": "christopher-katongo", "name": "Christopher Katongo", "flag": "🇿🇲", "country": {"fr": "Zambie", "en": "Zambia"}, "era": "2003–2016",
-   "why": {"fr": "Capitaine des Chipolopolo lors du sacre le plus émouvant de l'histoire : la CAN 2012, gagnée à Libreville contre la Côte d'Ivoire. Il a été élu meilleur joueur du tournoi.",
-           "en": "Captain of the Chipolopolo for the most emotional triumph in AFCON history: the 2012 title, won in Libreville against Ivory Coast. He was named player of the tournament."},
-   "palmares": {"fr": ["Champion d'Afrique 2012 (capitaine)", "Meilleur joueur de la CAN 2012"], "en": ["African champion 2012 (captain)", "AFCON 2012 player of the tournament"]}},
-  {"slug": "mulamba-ndaye", "name": "Mulamba Ndaye", "flag": "🇨🇩", "country": {"fr": "RD Congo (Zaïre)", "en": "DR Congo (Zaire)"}, "era": "1970–1976",
-   "why": {"fr": "Auteur de 9 buts lors de la seule CAN 1974, un record pour une édition qui tient toujours. Grâce à lui, le Zaïre a remporté son deuxième titre continental.",
-           "en": "Scored 9 goals at the 1974 AFCON alone, a single-tournament record that still stands. Thanks to him, Zaire won their second continental title."},
-   "palmares": {"fr": ["Champion d'Afrique 1974", "9 buts en une seule CAN (record)"], "en": ["African champion 1974", "9 goals in a single AFCON (record)"]}},
-  {"slug": "mark-williams", "name": "Mark Williams", "flag": "🇿🇦", "country": {"fr": "Afrique du Sud", "en": "South Africa"}, "era": "1992–1997",
-   "why": {"fr": "Le héros de la finale 1996 : entré en jeu, il a marqué les deux buts de la victoire contre la Tunisie (2-0). Quatre ans après le retour de l'Afrique du Sud sur la scène sportive, ce titre à domicile a été un moment fort de la nouvelle nation arc-en-ciel.",
-           "en": "The hero of the 1996 final: coming off the bench, he scored both goals in the 2-0 win over Tunisia. Four years after South Africa's return to international sport, that home title was a defining moment for the new rainbow nation."},
-   "palmares": {"fr": ["Champion d'Afrique 1996", "Doublé en finale"], "en": ["African champion 1996", "Scored twice in the final"]}}
+  {
+   "slug": "samuel-etoo",
+   "name": "Samuel Eto'o",
+   "flag": "🇨🇲",
+   "country": {
+    "fr": "Cameroun",
+    "en": "Cameroon"
+   },
+   "era": "1997–2014",
+   "why": {
+    "fr": "Le plus grand buteur de l'histoire de la CAN, avec 18 buts. Eto'o a gagné le tournoi deux fois de suite, en 2000 et 2002, à peine sorti de l'adolescence, et l'a illuminé pendant plus de dix ans. Quatre fois Ballon d'or africain (2003, 2004, 2005, 2010), il a montré au monde qu'un attaquant africain pouvait dominer les plus grands clubs d'Europe.",
+    "en": "The all-time top scorer in AFCON history with 18 goals. Eto'o won the tournament in back-to-back editions, 2000 and 2002, while barely out of his teens, and lit it up for more than a decade. A four-time African Player of the Year (2003, 2004, 2005, 2010), he showed the world that an African striker could dominate Europe's biggest clubs."
+   },
+   "palmares": {
+    "fr": [
+     "Champion d'Afrique 2000 et 2002",
+     "Meilleur buteur de l'histoire de la CAN (18 buts)",
+     "4 fois Ballon d'or africain"
+    ],
+    "en": [
+     "African champion 2000 and 2002",
+     "AFCON all-time top scorer (18 goals)",
+     "4-time African Player of the Year"
+    ]
+   }
+  },
+  {
+   "slug": "roger-milla",
+   "name": "Roger Milla",
+   "flag": "🇨🇲",
+   "country": {
+    "fr": "Cameroun",
+    "en": "Cameroon"
+   },
+   "era": "1973–1994",
+   "why": {
+    "fr": "Le premier héros planétaire du football africain. Milla a mené le Cameroun à ses deux premiers titres continentaux (1984, 1988) et a fini deux fois meilleur buteur de la CAN (1986, 1988). Sa danse au poteau de corner lors du Mondial 1990, à 38 ans, reste l'une des images les plus célèbres du football.",
+    "en": "African football's first global hero. Milla led Cameroon to their first two continental titles (1984, 1988) and was twice the AFCON top scorer (1986, 1988). His corner-flag dance at the 1990 World Cup, aged 38, remains one of football's most famous images."
+   },
+   "palmares": {
+    "fr": [
+     "Champion d'Afrique 1984 et 1988",
+     "Meilleur buteur de la CAN 1986 et 1988",
+     "Ballon d'or africain 1976 et 1990"
+    ],
+    "en": [
+     "African champion 1984 and 1988",
+     "AFCON top scorer 1986 and 1988",
+     "African Player of the Year 1976 and 1990"
+    ]
+   }
+  },
+  {
+   "slug": "rigobert-song",
+   "name": "Rigobert Song",
+   "flag": "🇨🇲",
+   "country": {
+    "fr": "Cameroun",
+    "en": "Cameroon"
+   },
+   "era": "1993–2010",
+   "why": {
+    "fr": "Le roc et le capitaine des Lions indomptables. Song a disputé huit phases finales de CAN, un record qu'il partage avec Ahmed Hassan, et en a gagné deux. Il est devenu plus tard sélectionneur du Cameroun.",
+    "en": "The rock and captain of the Indomitable Lions. Song played in eight AFCON finals tournaments, a record he shares with Ahmed Hassan, winning two of them. He later became Cameroon's head coach."
+   },
+   "palmares": {
+    "fr": [
+     "Champion d'Afrique 2000 et 2002",
+     "8 participations à la CAN (record)"
+    ],
+    "en": [
+     "African champion 2000 and 2002",
+     "8 AFCON tournaments (record)"
+    ]
+   }
+  },
+  {
+   "slug": "ahmed-hassan",
+   "name": "Ahmed Hassan",
+   "flag": "🇪🇬",
+   "country": {
+    "fr": "Égypte",
+    "en": "Egypt"
+   },
+   "era": "1995–2012",
+   "why": {
+    "fr": "Le joueur le plus titré de l'histoire de la CAN, avec quatre trophées (1998, 2006, 2008, 2010). Capitaine de l'Égypte qui a remporté trois CAN d'affilée, il détient aussi le record de participations (huit) et a longtemps été le joueur le plus sélectionné au monde.",
+    "en": "The most decorated player in AFCON history, with four titles (1998, 2006, 2008, 2010). Captain of the Egypt side that won three in a row, he also holds the record for tournaments played (eight) and was long the most capped player in the world."
+   },
+   "palmares": {
+    "fr": [
+     "4 CAN gagnées : 1998, 2006, 2008, 2010",
+     "8 participations (record)"
+    ],
+    "en": [
+     "4 AFCON titles: 1998, 2006, 2008, 2010",
+     "8 tournaments (record)"
+    ]
+   }
+  },
+  {
+   "slug": "essam-el-hadary",
+   "name": "Essam El-Hadary",
+   "flag": "🇪🇬",
+   "country": {
+    "fr": "Égypte",
+    "en": "Egypt"
+   },
+   "era": "1996–2018",
+   "why": {
+    "fr": "Le gardien des quatre sacres égyptiens (1998, 2006, 2008, 2010). Infranchissable dans les grands matchs, il a joué jusqu'à 45 ans et est devenu en 2018 le joueur le plus âgé de l'histoire à disputer un match de Coupe du monde.",
+    "en": "The goalkeeper behind Egypt's four titles (1998, 2006, 2008, 2010). Unbeatable in big games, he played until 45 and in 2018 became the oldest player ever to appear at a World Cup."
+   },
+   "palmares": {
+    "fr": [
+     "4 CAN gagnées",
+     "Plus vieux joueur de l'histoire de la Coupe du monde (2018)"
+    ],
+    "en": [
+     "4 AFCON titles",
+     "Oldest player in World Cup history (2018)"
+    ]
+   }
+  },
+  {
+   "slug": "hossam-hassan",
+   "name": "Hossam Hassan",
+   "flag": "🇪🇬",
+   "country": {
+    "fr": "Égypte",
+    "en": "Egypt"
+   },
+   "era": "1985–2006",
+   "why": {
+    "fr": "Avant-centre légendaire des Pharaons, champion d'Afrique en 1986, 1998 et 2006, sur vingt ans de carrière. Meilleur buteur de l'histoire de l'Égypte, il est ensuite devenu sélectionneur de son pays.",
+    "en": "Egypt's legendary striker, African champion in 1986, 1998 and 2006, across a twenty-year career. Egypt's all-time top scorer, he later became the national team's head coach."
+   },
+   "palmares": {
+    "fr": [
+     "Champion d'Afrique 1986, 1998 et 2006",
+     "Meilleur buteur de l'histoire de l'Égypte"
+    ],
+    "en": [
+     "African champion 1986, 1998 and 2006",
+     "Egypt's all-time top scorer"
+    ]
+   }
+  },
+  {
+   "slug": "mohamed-aboutrika",
+   "name": "Mohamed Aboutrika",
+   "flag": "🇪🇬",
+   "country": {
+    "fr": "Égypte",
+    "en": "Egypt"
+   },
+   "era": "2001–2013",
+   "why": {
+    "fr": "Le cerveau de l'Égypte dorée. Aboutrika a transformé le tir au but décisif de la finale 2006, puis a marqué l'unique but de la finale 2008 contre le Cameroun. Adoré bien au-delà de l'Égypte, il est l'un des joueurs les plus aimés du monde arabe et africain.",
+    "en": "The brain of Egypt's golden era. Aboutrika scored the decisive penalty in the 2006 final shoot-out, then the only goal of the 2008 final against Cameroon. Adored far beyond Egypt, he is one of the most loved players in the Arab and African world."
+   },
+   "palmares": {
+    "fr": [
+     "Champion d'Afrique 2006 et 2008",
+     "Buteur de la finale 2008"
+    ],
+    "en": [
+     "African champion 2006 and 2008",
+     "Scored the winner in the 2008 final"
+    ]
+   }
+  },
+  {
+   "slug": "laurent-pokou",
+   "name": "Laurent Pokou",
+   "flag": "🇨🇮",
+   "country": {
+    "fr": "Côte d'Ivoire",
+    "en": "Ivory Coast"
+   },
+   "era": "1966–1980",
+   "why": {
+    "fr": "« L'homme d'Asmara ». En 1970, Pokou a marqué cinq buts dans un seul match de CAN contre l'Éthiopie. Avec 14 buts en phase finale, il a été le meilleur buteur de l'histoire de la compétition pendant près de quarante ans, jusqu'à Eto'o.",
+    "en": "'The man of Asmara'. In 1970 Pokou scored five goals in a single AFCON match against Ethiopia. With 14 finals goals, he was the competition's all-time top scorer for almost forty years, until Eto'o."
+   },
+   "palmares": {
+    "fr": [
+     "5 buts en un match de CAN (1970)",
+     "14 buts en CAN, record pendant près de 40 ans"
+    ],
+    "en": [
+     "5 goals in one AFCON match (1970)",
+     "14 AFCON goals, a record for almost 40 years"
+    ]
+   }
+  },
+  {
+   "slug": "didier-drogba",
+   "name": "Didier Drogba",
+   "flag": "🇨🇮",
+   "country": {
+    "fr": "Côte d'Ivoire",
+    "en": "Ivory Coast"
+   },
+   "era": "2002–2014",
+   "why": {
+    "fr": "Le symbole des Éléphants. Drogba n'a jamais gagné la CAN (finaliste en 2006 et 2012), mais son influence dépasse le terrain : en 2005, son appel à déposer les armes après la qualification pour le Mondial a marqué tout un pays. Deux fois Ballon d'or africain (2006, 2009).",
+    "en": "The Elephants' icon. Drogba never won AFCON (finalist in 2006 and 2012), but his influence went beyond the pitch: in 2005 his call to lay down arms after qualifying for the World Cup moved a whole country. Twice African Player of the Year (2006, 2009)."
+   },
+   "palmares": {
+    "fr": [
+     "Finaliste de la CAN 2006 et 2012",
+     "Ballon d'or africain 2006 et 2009",
+     "Meilleur buteur de l'histoire de la Côte d'Ivoire"
+    ],
+    "en": [
+     "AFCON finalist 2006 and 2012",
+     "African Player of the Year 2006 and 2009",
+     "Ivory Coast's all-time top scorer"
+    ]
+   },
+   "img": "img/didier-drogba.jpg"
+  },
+  {
+   "slug": "yaya-toure",
+   "name": "Yaya Touré",
+   "flag": "🇨🇮",
+   "country": {
+    "fr": "Côte d'Ivoire",
+    "en": "Ivory Coast"
+   },
+   "era": "2004–2015",
+   "why": {
+    "fr": "Quatre fois Ballon d'or africain d'affilée (2011 à 2014), un record. Milieu complet, aussi fort à la récupération qu'à la finition, il a soulevé la CAN 2015 comme capitaine, après une finale décidée à 9 tirs au but à 8 contre le Ghana.",
+    "en": "Four consecutive African Player of the Year awards (2011 to 2014), a record. A complete midfielder, as strong winning the ball as finishing, he lifted AFCON 2015 as captain after a final decided 9-8 on penalties against Ghana."
+   },
+   "palmares": {
+    "fr": [
+     "Champion d'Afrique 2015 (capitaine)",
+     "4 Ballons d'or africains de suite"
+    ],
+    "en": [
+     "African champion 2015 (captain)",
+     "4 consecutive African Player of the Year awards"
+    ]
+   }
+  },
+  {
+   "slug": "abedi-pele",
+   "name": "Abedi Pelé",
+   "flag": "🇬🇭",
+   "country": {
+    "fr": "Ghana",
+    "en": "Ghana"
+   },
+   "era": "1982–1998",
+   "why": {
+    "fr": "L'un des plus grands meneurs de jeu africains de l'histoire. Champion d'Afrique avec le Ghana en 1982, il a ensuite gagné la Ligue des champions avec Marseille en 1993 et a été trois fois Ballon d'or africain (1991, 1992, 1993).",
+    "en": "One of Africa's greatest ever playmakers. African champion with Ghana in 1982, he went on to win the Champions League with Marseille in 1993 and was African Player of the Year three times (1991, 1992, 1993)."
+   },
+   "palmares": {
+    "fr": [
+     "Champion d'Afrique 1982",
+     "Ballon d'or africain 1991, 1992, 1993"
+    ],
+    "en": [
+     "African champion 1982",
+     "African Player of the Year 1991, 1992, 1993"
+    ]
+   }
+  },
+  {
+   "slug": "asamoah-gyan",
+   "name": "Asamoah Gyan",
+   "flag": "🇬🇭",
+   "country": {
+    "fr": "Ghana",
+    "en": "Ghana"
+   },
+   "era": "2003–2019",
+   "why": {
+    "fr": "Meilleur buteur de l'histoire du Ghana et visage des Black Stars pendant quinze ans. Finaliste de la CAN en 2010 et 2015, il a aussi porté le Ghana jusqu'en quart de finale du Mondial 2010.",
+    "en": "Ghana's all-time top scorer and the face of the Black Stars for fifteen years. An AFCON finalist in 2010 and 2015, he also carried Ghana to the 2010 World Cup quarter-finals."
+   },
+   "palmares": {
+    "fr": [
+     "Finaliste de la CAN 2010 et 2015",
+     "Meilleur buteur de l'histoire du Ghana"
+    ],
+    "en": [
+     "AFCON finalist 2010 and 2015",
+     "Ghana's all-time top scorer"
+    ]
+   }
+  },
+  {
+   "slug": "stephen-keshi",
+   "name": "Stephen Keshi",
+   "flag": "🇳🇬",
+   "country": {
+    "fr": "Nigeria",
+    "en": "Nigeria"
+   },
+   "era": "1981–2016",
+   "why": {
+    "fr": "« Le Big Boss ». Capitaine du Nigeria champion d'Afrique en 1994, il a regagné la CAN comme sélectionneur en 2013 : un doublé joueur-entraîneur réussi par très peu d'hommes dans l'histoire.",
+    "en": "'The Big Boss'. Captain of the Nigeria side that won AFCON in 1994, he won it again as head coach in 2013: a player-coach double achieved by very few men in history."
+   },
+   "palmares": {
+    "fr": [
+     "Champion d'Afrique 1994 (capitaine)",
+     "Champion d'Afrique 2013 (sélectionneur)"
+    ],
+    "en": [
+     "African champion 1994 (captain)",
+     "African champion 2013 (head coach)"
+    ]
+   }
+  },
+  {
+   "slug": "rashidi-yekini",
+   "name": "Rashidi Yekini",
+   "flag": "🇳🇬",
+   "country": {
+    "fr": "Nigeria",
+    "en": "Nigeria"
+   },
+   "era": "1984–1998",
+   "why": {
+    "fr": "Buteur implacable, meilleur buteur de la CAN en 1992 et 1994, et champion d'Afrique en 1994. Ballon d'or africain 1993, il a marqué le premier but de l'histoire du Nigeria en Coupe du monde, avec une célébration devenue légendaire.",
+    "en": "A relentless finisher, AFCON top scorer in 1992 and 1994, and African champion in 1994. The 1993 African Player of the Year, he scored Nigeria's first ever World Cup goal, with a celebration that became legendary."
+   },
+   "palmares": {
+    "fr": [
+     "Champion d'Afrique 1994",
+     "Meilleur buteur de la CAN 1992 et 1994",
+     "Ballon d'or africain 1993"
+    ],
+    "en": [
+     "African champion 1994",
+     "AFCON top scorer 1992 and 1994",
+     "African Player of the Year 1993"
+    ]
+   }
+  },
+  {
+   "slug": "jay-jay-okocha",
+   "name": "Jay-Jay Okocha",
+   "flag": "🇳🇬",
+   "country": {
+    "fr": "Nigeria",
+    "en": "Nigeria"
+   },
+   "era": "1993–2006",
+   "why": {
+    "fr": "Le génie du dribble. Champion d'Afrique en 1994, Okocha a émerveillé l'Afrique et l'Europe par sa technique et son audace. Il est souvent cité comme le joueur le plus spectaculaire de l'histoire du football africain.",
+    "en": "The dribbling genius. African champion in 1994, Okocha dazzled Africa and Europe with his technique and audacity. He is often named the most spectacular player in African football history."
+   },
+   "palmares": {
+    "fr": [
+     "Champion d'Afrique 1994"
+    ],
+    "en": [
+     "African champion 1994"
+    ]
+   }
+  },
+  {
+   "slug": "sadio-mane-legende",
+   "name": "Sadio Mané",
+   "flag": "🇸🇳",
+   "country": {
+    "fr": "Sénégal",
+    "en": "Senegal"
+   },
+   "era": "2012–",
+   "why": {
+    "fr": "Le joueur qui a offert au Sénégal ses deux étoiles. Il a transformé le tir au but de la victoire en finale 2022, après deux finales perdues par son pays (2002, 2019), puis a remporté la CAN 2025. Meilleur buteur de l'histoire des Lions et double Ballon d'or africain.",
+    "en": "The player who gave Senegal both of their stars. He scored the winning penalty in the 2022 final, after his country had lost two finals (2002, 2019), then won AFCON 2025. Senegal's all-time top scorer and two-time African Player of the Year."
+   },
+   "palmares": {
+    "fr": [
+     "Champion d'Afrique 2021 et 2025",
+     "Ballon d'or africain 2019 et 2022"
+    ],
+    "en": [
+     "African champion 2021 and 2025",
+     "African Player of the Year 2019 and 2022"
+    ]
+   }
+  },
+  {
+   "slug": "aliou-cisse",
+   "name": "Aliou Cissé",
+   "flag": "🇸🇳",
+   "country": {
+    "fr": "Sénégal",
+    "en": "Senegal"
+   },
+   "era": "1999–2024",
+   "why": {
+    "fr": "Capitaine de la génération 2002, finaliste de la CAN cette année-là, Cissé est revenu comme sélectionneur et a offert au Sénégal son premier titre continental en 2022. Il incarne le lien entre les deux grandes générations des Lions.",
+    "en": "Captain of the 2002 generation that reached the final that year, Cissé returned as head coach and gave Senegal their first continental title in 2022. He is the link between the Lions' two great generations."
+   },
+   "palmares": {
+    "fr": [
+     "Finaliste de la CAN 2002 (capitaine)",
+     "Champion d'Afrique 2021 (sélectionneur)"
+    ],
+    "en": [
+     "AFCON 2002 finalist (captain)",
+     "African champion 2021 (head coach)"
+    ]
+   }
+  },
+  {
+   "slug": "rabah-madjer",
+   "name": "Rabah Madjer",
+   "flag": "🇩🇿",
+   "country": {
+    "fr": "Algérie",
+    "en": "Algeria"
+   },
+   "era": "1978–1992",
+   "why": {
+    "fr": "Le héros de la première CAN algérienne, gagnée à domicile en 1990. Célèbre dans le monde entier pour sa talonnade en finale de la Coupe des clubs champions 1987 avec Porto, il reste l'idole d'une génération.",
+    "en": "The hero of Algeria's first AFCON, won on home soil in 1990. World famous for his back-heel goal in the 1987 European Cup final with Porto, he remains the idol of a generation."
+   },
+   "palmares": {
+    "fr": [
+     "Champion d'Afrique 1990",
+     "Ballon d'or africain 1987"
+    ],
+    "en": [
+     "African champion 1990",
+     "African Player of the Year 1987"
+    ]
+   }
+  },
+  {
+   "slug": "riyad-mahrez",
+   "name": "Riyad Mahrez",
+   "flag": "🇩🇿",
+   "country": {
+    "fr": "Algérie",
+    "en": "Algeria"
+   },
+   "era": "2014–",
+   "why": {
+    "fr": "Le capitaine du deuxième sacre algérien, en 2019. Son coup franc en pleine lucarne dans le temps additionnel de la demi-finale contre le Nigeria reste l'un des plus beaux buts de l'histoire de la CAN.",
+    "en": "Captain of Algeria's second title, in 2019. His stoppage-time free-kick into the top corner in the semi-final against Nigeria remains one of the finest goals in AFCON history."
+   },
+   "palmares": {
+    "fr": [
+     "Champion d'Afrique 2019 (capitaine)",
+     "Ballon d'or africain 2016"
+    ],
+    "en": [
+     "African champion 2019 (captain)",
+     "African Player of the Year 2016"
+    ]
+   }
+  },
+  {
+   "slug": "ahmed-faras",
+   "name": "Ahmed Faras",
+   "flag": "🇲🇦",
+   "country": {
+    "fr": "Maroc",
+    "en": "Morocco"
+   },
+   "era": "1965–1979",
+   "why": {
+    "fr": "Capitaine du Maroc lors de son unique titre continental, en 1976 en Éthiopie. Ballon d'or africain 1975 et longtemps meilleur buteur de l'histoire du Maroc, il reste la référence absolue du football marocain.",
+    "en": "Morocco's captain for their only continental title, in Ethiopia in 1976. African Player of the Year in 1975 and long Morocco's all-time top scorer, he remains the ultimate reference in Moroccan football."
+   },
+   "palmares": {
+    "fr": [
+     "Champion d'Afrique 1976 (capitaine)",
+     "Ballon d'or africain 1975"
+    ],
+    "en": [
+     "African champion 1976 (captain)",
+     "African Player of the Year 1975"
+    ]
+   }
+  },
+  {
+   "slug": "kalusha-bwalya",
+   "name": "Kalusha Bwalya",
+   "flag": "🇿🇲",
+   "country": {
+    "fr": "Zambie",
+    "en": "Zambia"
+   },
+   "era": "1983–2004",
+   "why": {
+    "fr": "Ballon d'or africain 1988 et meilleur buteur de la CAN 1996. Il a survécu au drame de 1993, quand l'avion de l'équipe nationale s'est écrasé au large du Gabon (il voyageait séparément), puis a reconstruit la sélection. En 2012, il était président de la fédération quand la Zambie a gagné la CAN, à quelques kilomètres du lieu de l'accident.",
+    "en": "The 1988 African Player of the Year and AFCON 1996 top scorer. He survived the 1993 tragedy, when the national team's plane crashed off Gabon (he was travelling separately), then helped rebuild the team. In 2012 he was federation president when Zambia won AFCON, a few kilometres from the crash site."
+   },
+   "palmares": {
+    "fr": [
+     "Meilleur buteur de la CAN 1996",
+     "Ballon d'or africain 1988"
+    ],
+    "en": [
+     "AFCON 1996 top scorer",
+     "African Player of the Year 1988"
+    ]
+   }
+  },
+  {
+   "slug": "christopher-katongo",
+   "name": "Christopher Katongo",
+   "flag": "🇿🇲",
+   "country": {
+    "fr": "Zambie",
+    "en": "Zambia"
+   },
+   "era": "2003–2016",
+   "why": {
+    "fr": "Capitaine des Chipolopolo lors du sacre le plus émouvant de l'histoire : la CAN 2012, gagnée à Libreville contre la Côte d'Ivoire. Il a été élu meilleur joueur du tournoi.",
+    "en": "Captain of the Chipolopolo for the most emotional triumph in AFCON history: the 2012 title, won in Libreville against Ivory Coast. He was named player of the tournament."
+   },
+   "palmares": {
+    "fr": [
+     "Champion d'Afrique 2012 (capitaine)",
+     "Meilleur joueur de la CAN 2012"
+    ],
+    "en": [
+     "African champion 2012 (captain)",
+     "AFCON 2012 player of the tournament"
+    ]
+   }
+  },
+  {
+   "slug": "mulamba-ndaye",
+   "name": "Mulamba Ndaye",
+   "flag": "🇨🇩",
+   "country": {
+    "fr": "RD Congo (Zaïre)",
+    "en": "DR Congo (Zaire)"
+   },
+   "era": "1970–1976",
+   "why": {
+    "fr": "Auteur de 9 buts lors de la seule CAN 1974, un record pour une édition qui tient toujours. Grâce à lui, le Zaïre a remporté son deuxième titre continental.",
+    "en": "Scored 9 goals at the 1974 AFCON alone, a single-tournament record that still stands. Thanks to him, Zaire won their second continental title."
+   },
+   "palmares": {
+    "fr": [
+     "Champion d'Afrique 1974",
+     "9 buts en une seule CAN (record)"
+    ],
+    "en": [
+     "African champion 1974",
+     "9 goals in a single AFCON (record)"
+    ]
+   }
+  },
+  {
+   "slug": "mark-williams",
+   "name": "Mark Williams",
+   "flag": "🇿🇦",
+   "country": {
+    "fr": "Afrique du Sud",
+    "en": "South Africa"
+   },
+   "era": "1992–1997",
+   "why": {
+    "fr": "Le héros de la finale 1996 : entré en jeu, il a marqué les deux buts de la victoire contre la Tunisie (2-0). Quatre ans après le retour de l'Afrique du Sud sur la scène sportive, ce titre à domicile a été un moment fort de la nouvelle nation arc-en-ciel.",
+    "en": "The hero of the 1996 final: coming off the bench, he scored both goals in the 2-0 win over Tunisia. Four years after South Africa's return to international sport, that home title was a defining moment for the new rainbow nation."
+   },
+   "palmares": {
+    "fr": [
+     "Champion d'Afrique 1996",
+     "Doublé en finale"
+    ],
+    "en": [
+     "African champion 1996",
+     "Scored twice in the final"
+    ]
+   }
+  }
  ]
 }
