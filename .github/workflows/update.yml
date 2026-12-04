@@ -28,6 +28,8 @@ jobs:
         run: pip install -q pillow || true
       - name: Lire l'actu et générer le site
         run: python engine.py
+      - name: Prévenir Bing / IndexNow
+        run: python indexnow.py _site canfoot.live 1fe94f1133991a215979f44ef5058888 || true
       - name: Garder l'historique des articles
         run: |
           git config user.name "canfoot-bot"

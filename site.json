@@ -287,8 +287,8 @@
   }
  },
  "footer": {
-  "fr": "CanFoot · l'actu de la CAN 2027 · Titres repris des médias, chaque article renvoie vers son site d'origine. · Le foot sénégalais au quotidien : <a href=\"https://xibaarfoot.live/\">XibaarFoot</a>",
-  "en": "CanFoot · AFCON 2027 news · Headlines from the media, each article links to its original site. · Senegal football daily: <a href=\"https://xibaarfoot.live/\">XibaarFoot</a>"
+  "fr": "CanFoot · l'actu de la CAN 2027 · Titres repris des médias, chaque article renvoie vers son site d'origine. · Nos autres sites : <a href=\"https://xibaarfoot.live/\">XibaarFoot</a> (foot sénégalais) · <a href=\"https://tennisflash.live/\">TennisFlash</a> (tennis)",
+  "en": "CanFoot · AFCON 2027 news · Headlines from the media, each article links to its original site. · Our other sites: <a href=\"https://xibaarfoot.live/\">XibaarFoot</a> (Senegal football) · <a href=\"https://tennisflash.live/en/\">TennisFlash</a> (tennis)"
  },
  "countries": [
   {
