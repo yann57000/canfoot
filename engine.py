@@ -186,9 +186,30 @@ def lang_prefix(lang):
     return "" if lang == CFG["langs"][0] else f"{lang}/"
 
 
+SEARCH = {}
+UI = {"fr": {"q": "Chercher un joueur, un pays, une info…", "pages": "Fiches", "news": "Actus", "none": "Aucun résultat", "share": "Partager sur WhatsApp",
+             "install": "📲 Installer l'appli", "pref": "★ Ajouter à mes sources Google", "ago": ["à l'instant", "il y a {} min", "il y a {} h"],
+             "kind": {"stars": "Star", "legends": "Légende", "pays": "Pays", "": "Page"}, "une": "À la une", "media": "médias en parlent"},
+      "en": {"q": "Search a player, a country, a story…", "pages": "Pages", "news": "News", "none": "No results", "share": "Share on WhatsApp",
+             "install": "📲 Install the app", "pref": "★ Add to my Google sources", "ago": ["just now", "{} min ago", "{} h ago"],
+             "kind": {"stars": "Star", "legends": "Legend", "pays": "Nation", "": "Page"}, "une": "Top story", "media": "outlets covering it"},
+      "es": {"q": "Buscar un jugador, un torneo, una noticia…", "pages": "Fichas", "news": "Noticias", "none": "Sin resultados", "share": "Compartir en WhatsApp",
+             "install": "📲 Instalar la app", "pref": "★ Añadir a mis fuentes de Google", "ago": ["ahora", "hace {} min", "hace {} h"],
+             "kind": {"stars": "Estrella", "legends": "Leyenda", "pays": "País", "": "Página"}, "une": "En portada", "media": "medios lo cuentan"}}
+
+
+def ui(lang):
+    return UI.get(lang, UI["en"])
+
+
 def page(lang, rel, title, desc, body, active=""):
     """rel : chemin de la page depuis la racine de la langue (index.html, stars.html…)."""
     c = CFG["colors"]
+    if rel != "index.html":
+        kind = rel.split("/")[0] if "/" in rel else ""
+        short = re.split(r"\s+(?:·|:|\|)\s+", re.sub(r"\s*\|\s*" + re.escape(CFG["name"]) + r"$", "", title))[0]
+        rank = {"pays": 0, "stars": 1, "legends": 2}.get(kind, 3)
+        SEARCH.setdefault(lang, []).append({"t": short, "u": rel, "k": ui(lang)["kind"].get(kind, ui(lang)["kind"][""]), "r": rank})
     sub = "../" * rel.count("/")                      # pages dans un sous-dossier (stars/…, legends/…)
     depth = (0 if lang == CFG["langs"][0] else 1) + rel.count("/")
     up = "../" * depth
@@ -209,13 +230,16 @@ def page(lang, rel, title, desc, body, active=""):
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{canon}">{alts}{verif}
 <meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="{c['bg']}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:type" content="website">
-<meta property="og:image" content="{base}og.png"><link rel="icon" href="{up}icon.svg">
+<meta property="og:image" content="{base}og.png"><link rel="icon" href="{up}icon.svg"><link rel="manifest" href="{up}manifest.webmanifest"><link rel="apple-touch-icon" href="{up}icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@800&display=swap" rel="stylesheet">
 <style>{css()}</style>{ga}</head><body>
 <header><div class="in"><a class="lg" href="{sub}./">{CFG['logo_html']}</a><nav class="lang" aria-label="{T[lang]['lang']}">{langs}</nav></div>
+<div class="srch"><input id="q" type="search" placeholder="{e(ui(lang)['q'])}" aria-label="{e(ui(lang)['q'])}" autocomplete="off"><div id="sug" hidden></div></div>
 <nav class="rub">{nav}</nav></header>
-<main>{body}</main>
-<footer><div class="in">{foot}</div></footer></body></html>"""
+<main>{body}{share_bar(canon, title, lang) if "/" in rel else ""}</main>
+<footer><div class="in">{foot}<p class="fx"><button type="button" data-install hidden>{ui(lang)['install']}</button>
+<a href="https://www.google.com/preferences/source?q={CFG['site'].split('//')[1].strip('/')}" target="_blank" rel="noopener">{ui(lang)['pref']}</a></p></div></footer>
+{site_js(sub, lang, up)}</body></html>"""
 
 
 def css():
@@ -251,6 +275,16 @@ a.card{{text-decoration:none;color:#151a22;display:flex;gap:12px;align-items:cen
 .pic{{margin:14px 0 0;border-radius:18px;overflow:hidden;background:#0b2545}}.pic img{{display:block;width:100%;height:auto;max-height:560px;object-fit:cover;object-position:50% 20%}}
 .pic figcaption{{font-size:12px;color:#ffffffb3;padding:6px 12px}}a.card img.mini{{width:56px;height:56px;border-radius:16px;object-fit:cover;object-position:50% 15%;flex:none}}
 .pal{{padding-left:18px}}.pal li{{margin:4px 0}}h2.ctry{{display:flex;gap:8px;align-items:center}}
+.srch{{max-width:860px;margin:12px auto 0;position:relative}}.srch input{{width:100%;box-sizing:border-box;height:42px;border-radius:21px;border:0;padding:0 16px;font:16px Inter,sans-serif;background:#ffffff1f;color:#fff}}
+.srch input::placeholder{{color:#ffffffa6}}.srch input:focus{{outline:3px solid {c['accent']};background:#ffffff2e}}
+#sug{{position:absolute;left:0;right:0;top:48px;z-index:9;background:#fff;border-radius:14px;box-shadow:0 10px 30px #0006;overflow:hidden;max-height:70vh;overflow-y:auto}}
+#sug .h{{font-size:11px;color:#5b6472;padding:8px 14px 2px;text-transform:uppercase;letter-spacing:.05em;font-weight:700}}
+#sug a{{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-top:1px solid #eef0f3;color:#151a22;text-decoration:none}}#sug a b{{font-weight:600;font-size:15px}}#sug a span{{color:#5b6472;font-size:12px;flex:none}}#sug a:hover{{background:#f2f4f7}}
+.une{{display:block;background:#fff;border-radius:16px;padding:16px 18px;margin-top:18px;box-shadow:0 1px 2px #0000000d;border-left:5px solid {c['accent']};text-decoration:none;color:#151a22}}
+.une .kick{{display:inline-flex;align-items:center;gap:6px;color:#e31b23;text-transform:uppercase;letter-spacing:.08em;font:800 11px Inter}}.une .kick i{{width:7px;height:7px;border-radius:50%;background:#e31b23}}
+.une .un{{margin-left:10px;font-size:12px;color:#5b6472}}.une .ut{{display:block;margin-top:8px;font:700 20px/1.25 Inter,sans-serif}}.une .ub{{display:block;margin-top:8px;font-size:12px;color:#5b6472}}.une:hover .ut{{text-decoration:underline}}
+.share a{{display:inline-block;background:#25d366;color:#07361b;font-weight:700;padding:9px 15px;border-radius:99px;text-decoration:none;margin-top:16px}}
+.fx{{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0 0}}.fx a,.fx button{{color:#fff;background:#ffffff1f;border:0;border-radius:99px;padding:7px 13px;font:600 13px Inter;text-decoration:none;cursor:pointer}}.fx [hidden]{{display:none}}
 footer{{background:{c['bg']};color:#ffffffb3;font-size:13px;padding:18px 16px 26px}}footer .in{{max-width:860px;margin:0 auto}}footer a{{color:#fff}}"""
 
 
@@ -445,6 +479,88 @@ def team_pages(lang, urls, base_out, news):
     urls.append(CFG["site"] + lang_prefix(lang) + "pays.html")
 
 
+def share_bar(url, title, lang):
+    import urllib.parse as up_
+    t = re.sub(r"\s*\|.*$", "", title)
+    return (f'<p class="share"><a href="https://wa.me/?text={up_.quote(t + " " + url)}" target="_blank" rel="noopener">💬 {ui(lang)["share"]}</a></p>')
+
+
+def site_js(sub, lang, up):
+    """Recherche instantanée (fiches + actus), heure relative, appli installable."""
+    U = ui(lang)
+    return ("<script>(function(){var q=document.getElementById('q'),sg=document.getElementById('sug'),ix=null,base='" + sub + "';"
+            "function n(s){return(s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'')}"
+            "function load(){if(ix)return;ix=[];fetch(base+'search.json').then(function(r){return r.json()}).then(function(d){ix=d;go()}).catch(function(){})}"
+            "function esc(s){return String(s).replace(/[&<>\"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]})}"
+            "function go(){var v=n(q.value).trim();if(v.length<2||!ix||!ix.p){sg.hidden=true;return}var w=v.split(/\\s+/);"
+            "function ok(t){t=n(t);return w.every(function(x){return t.indexOf(x)>=0})}"
+            "var p=ix.p.filter(function(x){return ok(x.t)}).slice(0,6),a=ix.n.filter(function(x){return ok(x.t)}).slice(0,8),h='';"
+            "if(p.length)h+='<div class=h>" + U["pages"] + "</div>'+p.map(function(x){return '<a href=\"'+base+x.u+'\"><b>'+esc(x.t)+'</b><span>'+esc(x.k)+'</span></a>'}).join('');"
+            "if(a.length)h+='<div class=h>" + U["news"] + "</div>'+a.map(function(x){return '<a href=\"'+esc(x.u)+'\" target=_blank rel=noopener><b>'+esc(x.t)+'</b><span>'+esc(x.s)+'</span></a>'}).join('');"
+            "sg.innerHTML=h||'<div class=h>" + U["none"] + "</div>';sg.hidden=false}"
+            "q.addEventListener('focus',load);q.addEventListener('input',function(){load();go()});"
+            "q.addEventListener('keydown',function(ev){if(ev.key==='Enter'){var f=sg.querySelector('a');if(f)f.click()}if(ev.key==='Escape'){sg.hidden=true;q.blur()}});"
+            "document.addEventListener('click',function(ev){if(!ev.target.closest('.srch'))sg.hidden=true});"
+            "var ago=" + json.dumps(U["ago"], ensure_ascii=False) + ";document.querySelectorAll('[data-upd]').forEach(function(el){var m=Math.round((Date.now()-new Date(el.dataset.upd))/60000);"
+            "el.textContent=m<1?ago[0]:m<60?ago[1].replace('{}',m):ago[2].replace('{}',Math.round(m/60))});"
+            "if('serviceWorker'in navigator)navigator.serviceWorker.register('" + up + "sw.js').catch(function(){});var dp=null;"
+            "window.addEventListener('beforeinstallprompt',function(ev){ev.preventDefault();dp=ev;document.querySelectorAll('[data-install]').forEach(function(b){b.hidden=false})});"
+            "document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-install]');if(b&&dp){dp.prompt();dp=null;b.hidden=true}})})()</script>")
+
+
+ENT_SKIP = {"can", "afcon", "caf", "coupe", "afrique", "africa", "cup", "nations", "football", "foot", "the", "les", "des", "une", "pour", "avec", "apres",
+            "after", "with", "from", "dans", "sur", "elim", "qualifs", "qualification", "qualifications", "qualifiers", "eliminatoires", "groupe", "group",
+            "pamoja", "totalenergies", "match", "journee", "officiel", "video", "live", "news", "sport", "sports", "tennis", "atp", "wta", "open", "tour"}
+
+
+def entities(title):
+    """Mots propres d'un titre (majuscule, 4 lettres et plus), hors mots génériques."""
+    out = set()
+    for w in re.findall(r"\b[A-ZÀ-Ý][\wÀ-ÿ'’-]{3,}", title):
+        k = norm(w).strip("'’-")
+        if k not in ENT_SKIP and len(k) >= 4:
+            out.add(k)
+    return out
+
+
+def headline(news, hours=36, need=3):
+    """Le sujet le plus repris par des médias différents ces dernières heures (comme « À la une » sur XibaarFoot)."""
+    recent = [n for n in news if dt.datetime.fromisoformat(n["d"]) >= NOW - dt.timedelta(hours=hours)]
+    srcs = {}
+    for n in recent:
+        for k in entities(n["t"]):
+            srcs.setdefault(k, set()).add(n["s"])
+    if not srcs:
+        return None, 0
+    best = max(srcs, key=lambda k: len(srcs[k]))
+    if len(srcs[best]) < need:
+        return None, 0
+    hits = [n for n in recent if best in entities(n["t"])]
+    pick = sorted(hits, key=lambda n: (len(n["t"]) > 100, -dt.datetime.fromisoformat(n["d"]).timestamp()))[0]
+    return pick, len(srcs[best])
+
+
+def une_card(news, lang):
+    n, k = headline(news)
+    if not n:
+        return ""
+    U = ui(lang)
+    d = dt.datetime.fromisoformat(n["d"]).astimezone(tz())
+    return (f'<a class="une" href="{e(n["u"])}" target="_blank" rel="noopener"><span class="kick"><i></i>{U["une"]}</span>'
+            f'<span class="un">{k} {U["media"]}</span><span class="ut">{e(n["t"])}</span><span class="ub">{e(n["s"])} · {d:%H:%M}</span></a>')
+
+
+def pwa_files():
+    m = {"name": CFG["name"], "short_name": CFG["name"], "lang": CFG["langs"][0], "start_url": "/?src=app", "scope": "/", "display": "standalone",
+         "background_color": CFG["colors"]["bg"], "theme_color": CFG["colors"]["bg"],
+         "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"},
+                   {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
+    with open(os.path.join(OUT, "manifest.webmanifest"), "w", encoding="utf-8") as f:
+        json.dump(m, f, ensure_ascii=False)
+    with open(os.path.join(OUT, "sw.js"), "w") as f:
+        f.write("self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',()=>{});\n")
+
+
 def build(offline=False):
     import shutil
     if os.path.isdir(OUT):
@@ -480,7 +596,8 @@ def build(offline=False):
         body = (f'<section class="hero"><h1>{e(H["h1"])}</h1><p>{e(H["sub"])}</p>{countdown(lang)}</section>'
                 + (f'<div class="facts">{facts}</div>' if facts else "")
                 + H.get("extra_html", "")
-                + f'<h2>{L["latest"]}</h2><p class="meta">{len(news)} {L["articles"]} · {L["updated"]} {NOW.astimezone(tz()):%H:%M}</p>{tabs}'
+                + une_card(news, lang)
+                + f'<h2>{L["latest"]}</h2><p class="meta">{len(news)} {L["articles"]} · {L["updated"]} <span data-upd="{NOW.isoformat()}">{NOW.astimezone(tz()):%H:%M}</span></p>{tabs}'
                 + news_list(news, lang, 250) + f'<p class="meta" style="margin-top:14px">{L["src"]}</p>' + tabs_js())
         with open(os.path.join(base_out, "index.html"), "w", encoding="utf-8") as f:
             f.write(page(lang, "index.html", H["title"], H["desc"], body, "index.html"))
@@ -497,6 +614,8 @@ def build(offline=False):
             urls.append(CFG["site"] + lang_prefix(lang) + fn)
         people_pages(lang, offline, urls, base_out)
         team_pages(lang, urls, base_out, news)
+        with open(os.path.join(base_out, "search.json"), "w", encoding="utf-8") as f:
+            json.dump({"p": sorted(SEARCH.get(lang, []), key=lambda x: x["r"]), "n": [{"t": n["t"], "u": n["u"], "s": n["s"]} for n in news[:400]]}, f, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                 + "".join(f"<url><loc>{u}</loc><lastmod>{NOW.date().isoformat()}</lastmod></url>\n" for u in urls) + "</urlset>\n")
@@ -506,6 +625,7 @@ def build(offline=False):
         with open(os.path.join(OUT, "CNAME"), "w") as f:
             f.write(CFG["cname"] + "\n")
     open(os.path.join(OUT, ".nojekyll"), "w").close()
+    pwa_files()
     print(f"OK : {len(urls)} pages")
 
 
