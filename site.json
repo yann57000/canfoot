@@ -636,5 +636,67 @@
   "#f2c14e",
   "#d62828"
  ],
- "pattern": true
+ "pattern": true,
+ "social": {
+  "lang": "fr",
+  "tags": "#CAN2027 #AFCON2027 #FootballAfricain #CAN #Pamoja #Sénégal #Maroc #CôteDIvoire #Cameroun #Algérie #Nigeria",
+  "pages": {
+   "match": [
+    "grands-matchs.html",
+    "MATCH DE LÉGENDE",
+    "Tu l'as vu en direct ? Raconte ton souvenir 👇",
+    "🎬"
+   ],
+   "polemique": [
+    "polemiques.html",
+    "POLÉMIQUE",
+    "Scandale ou décision juste ? Ton avis 👇",
+    "⚠️"
+   ]
+  },
+  "plan": {
+   "matin": {
+    "rotate": [
+     "savez_teams",
+     "legende",
+     "quiz",
+     "savez_legend",
+     "match",
+     "star",
+     "legende"
+    ]
+   },
+   "midi": {
+    "first": [
+     "resultats",
+     "prono"
+    ],
+    "rotate": [
+     "duel",
+     "polemique",
+     "quiz",
+     "duel",
+     "match",
+     "countdown"
+    ]
+   },
+   "soir": {
+    "first": [
+     "une"
+    ],
+    "rotate": [
+     "legende",
+     "duel",
+     "star",
+     "savez_teams",
+     "polemique",
+     "match",
+     "duel"
+    ]
+   }
+  },
+  "cd_head": "Le compte à rebours de la CAN 2027",
+  "cd_body": "Kenya, Tanzanie, Ouganda : la première CAN en Afrique de l'Est commence le 19 juin 2027.",
+  "cd_cap": "avant le coup d'envoi de la CAN 2027 au Kenya, en Tanzanie et en Ouganda !"
+ }
 }
