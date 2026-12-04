@@ -199,7 +199,9 @@ UI = {"fr": {"q": "Chercher un joueur, un pays, une info…", "pages": "Fiches",
 
 
 def ui(lang):
-    return UI.get(lang, UI["en"])
+    u = dict(UI.get(lang, UI["en"]))
+    u.update(CFG.get("ui", {}).get(lang, {}))
+    return u
 
 
 SECTIONS = {"stars": "stars.html", "legends": "legends.html", "pays": "pays.html", "eliminatoires": "eliminatoires.html"}
@@ -277,14 +279,7 @@ def page(lang, rel, title, desc, body, active="", ld=None, og=None):
 
 def css():
     c = CFG["colors"]
-    st = CFG.get("stripe")
-    extra = ""
-    if st:
-        g = ",".join(f"{col} {i * 100 // len(st)}% {(i + 1) * 100 // len(st)}%" for i, col in enumerate(st))
-        extra = (f"header{{border-bottom:6px solid transparent;border-image:linear-gradient(90deg,{g}) 1}}"
-                 f".hero{{position:relative;overflow:hidden}}.hero::after{{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,{g})}}"
-                 f".lg::before{{content:'';display:inline-block;width:10px;height:22px;margin-right:8px;vertical-align:-2px;border-radius:3px;background:linear-gradient(180deg,{g})}}")
-    return extra + f"""body{{margin:0;background:{c['page']};color:#151a22;font:16px/1.55 Inter,system-ui,sans-serif}}a{{color:{c['link']}}}
+    return f"""body{{margin:0;background:{c['page']};color:#151a22;font:16px/1.55 Inter,system-ui,sans-serif}}a{{color:{c['link']}}}
 header{{background:{c['bg']};padding:14px 16px 12px;position:relative}}header .in{{max-width:860px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}}
 .lg{{color:#fff;text-decoration:none;font:800 26px 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}}.lg span{{color:{c['accent']}}}
 .lang{{display:flex;gap:4px}}.lang a{{color:#fff;opacity:.7;text-decoration:none;font:700 12px Inter;padding:4px 7px;border-radius:6px;border:1px solid #ffffff40}}.lang a.on{{opacity:1;background:#ffffff26}}
@@ -419,21 +414,25 @@ def people_pages(lang, offline, urls, base_out):
     if not os.path.exists(path):
         return
     P = json.load(open(path, encoding="utf-8"))
-    L, t = PT.get(lang, PT["en"]), T.get(lang, T["en"])
+    L, t = {**PT.get(lang, PT["en"]), **CFG.get("people_text", {}).get(lang, {})}, T.get(lang, T["en"])
     name = CFG["name"]
     stars, legends = P.get("stars", []), P.get("legends", [])
     pn = update_people_news(stars, lang, offline)
-    os.makedirs(os.path.join(base_out, "stars"), exist_ok=True)
+    if stars:
+        os.makedirs(os.path.join(base_out, "stars"), exist_ok=True)
     os.makedirs(os.path.join(base_out, "legends"), exist_ok=True)
     root0 = "../" * (0 if lang == CFG["langs"][0] else 1)
     card = lambda p, href, sub, r=root0: (f'<a class="card" href="{href}">' + (f'<img class="mini" src="{r}{p["img"]}" alt="" loading="lazy">' if p.get("img") else avatar(p, True))
                                          + f'<div><i>{e(sub)}</i><b>{e(p["name"])}</b></div></a>')
     # index stars
+    if not stars:
+        pass
     grid = "".join(card(p, f'stars/{p["slug"]}.html', f'{p["country"][lang]} · {p["role"][lang]}') for p in stars)
     body = f'<section class="hero"><h1>{L["stars"]}</h1><p>{L["stars_sub"]}</p></section><div class="grid">{grid}</div>'
-    with open(os.path.join(base_out, "stars.html"), "w", encoding="utf-8") as f:
-        f.write(page(lang, "stars.html", f'{L["stars"]} | {name}', L["stars_sub"], body, "stars.html"))
-    urls.append(CFG["site"] + lang_prefix(lang) + "stars.html")
+    if stars:
+        with open(os.path.join(base_out, "stars.html"), "w", encoding="utf-8") as f:
+            f.write(page(lang, "stars.html", f'{L["stars"]} | {name}', L["stars_sub"], body, "stars.html"))
+        urls.append(CFG["site"] + lang_prefix(lang) + "stars.html")
     for p in stars:
         news = pn.get(p["slug"], {}).get("items", [])
         others = "".join(card(q, f'{q["slug"]}.html', q["country"][lang], root0 + "../") for q in stars if q is not p)
@@ -445,7 +444,7 @@ def people_pages(lang, offline, urls, base_out):
         rel = f'stars/{p["slug"]}.html'
         desc = f'{p["name"]} ({p["country"][lang]}) : {p["bio"][lang][:140]}…'
         with open(os.path.join(base_out, rel), "w", encoding="utf-8") as f:
-            f.write(page(lang, rel, f'{p["name"]} · CAN 2027 · {p["country"][lang]} | {name}', desc, body, "stars.html",
+            f.write(page(lang, rel, L.get("star_title", "{n} · CAN 2027 · {c}").format(n=p["name"], c=p["country"][lang]) + f" | {name}", desc, body, "stars.html",
                          ld=[{"@type": "ProfilePage", "mainEntity": {"@type": "Person", "name": p["name"], "description": p["bio"][lang], "jobTitle": p["role"][lang],
                               "nationality": {"@type": "Country", "name": p["country"][lang]}}}]))
         urls.append(CFG["site"] + lang_prefix(lang) + rel)
@@ -456,7 +455,7 @@ def people_pages(lang, offline, urls, base_out):
     by = {}
     for p in legends:
         by.setdefault(p["country"][lang], []).append(p)
-    sec = "".join(f'<h2 class="ctry">{grp[0]["flag"]} {e(c)}</h2><div class="grid">'
+    sec = "".join(f'<h2 class="ctry">{CFG.get("group_icon") or grp[0]["flag"]} {e(c)}</h2><div class="grid">'
                   + "".join(card(p, f'legends/{p["slug"]}.html', p["era"]) for p in grp) + "</div>" for c, grp in by.items())
     body = f'<section class="hero"><h1>{L["legends"]}</h1><p>{L["legends_sub"]}</p></section>{sec}'
     with open(os.path.join(base_out, "legends.html"), "w", encoding="utf-8") as f:
@@ -471,7 +470,7 @@ def people_pages(lang, offline, urls, base_out):
                 f'<h2>{L["same"]}</h2><div class="grid">{more}</div><p><a href="../legends.html">{L["alllegends"]}</a></p>')
         rel = f'legends/{p["slug"]}.html'
         with open(os.path.join(base_out, rel), "w", encoding="utf-8") as f:
-            f.write(page(lang, rel, f'{p["name"]} : légende de la CAN · {p["country"][lang]} | {name}' if lang == "fr" else f'{p["name"]}: AFCON legend · {p["country"][lang]} | {name}',
+            f.write(page(lang, rel, L.get("leg_title", "{n} : légende de la CAN · {c}" if lang == "fr" else "{n}: AFCON legend · {c}").format(n=p["name"], c=p["country"][lang]) + f" | {name}",
                          p["why"][lang][:155], body, "legends.html", og=p.get("img"),
                          ld=[{"@type": "ProfilePage", "mainEntity": {"@type": "Person", "name": p["name"], "description": p["why"][lang],
                               "nationality": {"@type": "Country", "name": p["country"][lang]}, "award": p["palmares"][lang]}}]))
@@ -579,13 +578,7 @@ def og_image(lang, rel, title, desc, pic=None):
         for i in range(630):          # léger dégradé
             a = i / 630
             d.line([(0, i), (1200, i)], fill=tuple(int(int(c["bg"][k:k + 2], 16) * (1 - a) + int(c["bg2"][k:k + 2], 16) * a) for k in (1, 3, 5)))
-        st = CFG.get("stripe")
-        if st:
-            w_ = 1200 / len(st)
-            for i, col in enumerate(st):
-                d.rectangle([int(i * w_), 0, int((i + 1) * w_), 12], fill=col)
-        else:
-            d.rectangle([0, 0, 1200, 12], fill=c["accent"])
+        d.rectangle([0, 0, 1200, 12], fill=c["accent"])
         textw = 1060
         if pic and os.path.exists(os.path.join(ROOT, "static", pic)):
             ph = Image.open(os.path.join(ROOT, "static", pic)).convert("RGB")
