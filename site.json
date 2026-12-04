@@ -147,6 +147,10 @@
     "label": "Actu"
    },
    {
+    "href": "eliminatoires.html",
+    "label": "Éliminatoires"
+   },
+   {
     "href": "pays.html",
     "label": "Pays"
    },
@@ -187,6 +191,10 @@
    {
     "href": "index.html",
     "label": "News"
+   },
+   {
+    "href": "eliminatoires.html",
+    "label": "Qualifiers"
    },
    {
     "href": "pays.html",

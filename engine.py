@@ -285,6 +285,12 @@ a.card{{text-decoration:none;color:#151a22;display:flex;gap:12px;align-items:cen
 .une .un{{margin-left:10px;font-size:12px;color:#5b6472}}.une .ut{{display:block;margin-top:8px;font:700 20px/1.25 Inter,sans-serif}}.une .ub{{display:block;margin-top:8px;font-size:12px;color:#5b6472}}.une:hover .ut{{text-decoration:underline}}
 .share a{{display:inline-block;background:#25d366;color:#07361b;font-weight:700;padding:9px 15px;border-radius:99px;text-decoration:none;margin-top:16px}}
 .fx{{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0 0}}.fx a,.fx button{{color:#fff;background:#ffffff1f;border:0;border-radius:99px;padding:7px 13px;font:600 13px Inter;text-decoration:none;cursor:pointer}}.fx [hidden]{{display:none}}
+.st{{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:14px}}.st th{{font-size:11px;text-transform:uppercase;color:#5b6472;text-align:left;padding:6px 8px}}
+.st td{{padding:7px 8px;border-top:1px solid #eef0f3}}.st td a{{color:#151a22;text-decoration:none;font-weight:600}}.st tr.ok td{{background:#f1f8ec}}.qb,.hb{{font-size:10px;font-weight:700;text-transform:uppercase;padding:1px 6px;border-radius:99px;background:#2e7d32;color:#fff}}.hb{{background:{c['bg2']}}}
+.ggrid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}}.gcard{{background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 1px 2px #0000000d}}.gcard h3{{margin:4px 4px 6px;font:800 17px 'Inter Tight',Inter,sans-serif}}.gcard .st{{box-shadow:none}}.more{{display:block;margin:8px 4px 2px;font-weight:700;font-size:14px}}
+.ml{{list-style:none;margin:0;padding:0;display:grid;gap:8px}}.mt{{background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 1px 2px #0000000d}}.mh{{font-size:12px;color:#5b6472}}.gtag{{font-weight:700}}
+.mr{{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:4px}}.mr .h{{text-align:right}}.mr a{{color:#151a22;text-decoration:none;font-weight:600}}.sc{{font:800 18px 'Inter Tight',Inter,sans-serif;min-width:54px;text-align:center}}.vs{{color:#5b6472}}
+.gl{{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:12px;color:#5b6472;margin-top:4px}}.gl span:first-child{{text-align:right}}.chips{{display:flex;flex-wrap:wrap;gap:6px}}.chip{{background:#f1f8ec;border-radius:99px;padding:4px 10px;font-size:14px}}.chip a{{color:#151a22;text-decoration:none;font-weight:600}}
 footer{{background:{c['bg']};color:#ffffffb3;font-size:13px;padding:18px 16px 26px}}footer .in{{max-width:860px;margin:0 auto}}footer a{{color:#fff}}"""
 
 
@@ -435,6 +441,31 @@ TT = {"fr": {"idx": "Les sélections de la CAN", "idx_sub": "Le surnom de chaque
               "leg": "Its legends", "stars": "Its stars", "news": "Latest news", "all": "← All nations"}}
 
 
+def team_quals(key, lang):
+    """Sur la fiche pays : son groupe des éliminatoires et ses matchs."""
+    Q = QDATA.get(lang) or {}
+    try:
+        import quals
+    except ImportError:
+        return ""
+    en = next((n for n, v in quals.TEAMS.items() if v[2] == key), None)
+    for gname, g in sorted(Q.get("groups", {}).items()):
+        if any(r["team"] == en for r in g["table"]):
+            L = QT.get(lang, QT["en"])
+            pos = next(i + 1 for i, r in enumerate(g["table"]) if r["team"] == en)
+            r = g["table"][pos - 1]
+            ms = sorted([m for m in g["matches"] if en in (m["home"], m["away"]) and m["date"]], key=lambda m: m["date"])
+            nm = lambda x: (quals.TEAMS.get(x, (x, "", ""))[0] if lang == "fr" else x)
+            fl = lambda x: quals.TEAMS.get(x, ("", "", ""))[1]
+            rows = "".join(f'<tr><td>{dt.datetime.fromisoformat(m["date"]).strftime("%d/%m")}</td><td>{fl(m["home"])} {e(nm(m["home"]))}</td>'
+                           f'<td><b>{(str(m["hs"]) + " – " + str(m["as"])) if m["hs"] is not None else "–"}</b></td><td>{fl(m["away"])} {e(nm(m["away"]))}</td></tr>' for m in ms)
+            head = {"fr": "Éliminatoires CAN 2027", "en": "AFCON 2027 qualifiers"}.get(lang, "Qualifiers")
+            st = (f'{pos}{"er" if pos == 1 else "e"}' if lang == "fr" else f'{pos}{"st" if pos == 1 else "nd" if pos == 2 else "rd" if pos == 3 else "th"}')
+            return (f'<h2>{head} · <a href="../eliminatoires/groupe-{gname.lower()}.html">{L["group"]} {gname}</a></h2>'
+                    f'<p class="meta">{st} · {r["pts"]} pts · {r["w"]}-{r["d"]}-{r["l"]}{" · ✅ " + L["q"] if r["q"] else ""}</p><table class="st">{rows}</table>')
+    return ""
+
+
 def team_pages(lang, urls, base_out, news):
     path = os.path.join(ROOT, "teams.json")
     if not os.path.exists(path):
@@ -466,6 +497,7 @@ def team_pages(lang, urls, base_out, news):
                 f'<h2>{L["hist"]}</h2><p>{e(t["hist"][lang])}</p></article>'
                 + (f'<h2>{L["stars"]}</h2><div class="grid">{"".join(lk(p, "stars") for p in stars)}</div>' if stars else "")
                 + (f'<h2>{L["leg"]}</h2><div class="grid">{"".join(lk(p, "legends") for p in legs)}</div>' if legs else "")
+                + team_quals(k, lang)
                 + f'<h2>{L["news"]}</h2>{news_list(mine, lang)}<p><a href="../pays.html">{L["all"]}</a></p>')
         rel = f"pays/{k}.html"
         title = (f'{cname} à la CAN : surnom ({t["nick"][lang]}), palmarès, histoire | {name}' if lang == "fr"
@@ -561,7 +593,123 @@ def pwa_files():
         f.write("self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',()=>{});\n")
 
 
+QT = {"fr": {"title": "Éliminatoires de la CAN 2027", "sub": "Classements, résultats, calendrier et buteurs des 12 groupes, mis à jour automatiquement.",
+             "qual": "Déjà qualifiés", "hosts": "pays hôte", "groups": "Les 12 groupes", "group": "Groupe", "next": "Prochains matchs", "last": "Derniers résultats",
+             "scorers": "Meilleurs buteurs", "allscorers": "Tous les buteurs →", "see": "Fiche du groupe →", "res": "Résultats", "up": "À venir", "goals": "buts",
+             "rule": "Les 2 premiers de chaque groupe sont qualifiés. Dans les groupes du Kenya, de la Tanzanie et de l'Ouganda (qualifiés d'office), seule la meilleure équipe hors pays hôte se qualifie. Dernières journées : fin mars 2027.",
+             "cols": ["", "Équipe", "J", "G", "N", "P", "Diff", "Pts"], "src": "Source : Wikipédia (classements et résultats tenus à jour par ses contributeurs).",
+             "allg": "← Tous les groupes", "btitle": "Buteurs des éliminatoires de la CAN 2027", "nomatch": "Aucun match.", "q": "qualifié"},
+      "en": {"title": "AFCON 2027 qualifiers", "sub": "Standings, results, fixtures and scorers for all 12 groups, updated automatically.",
+             "qual": "Already qualified", "hosts": "host", "groups": "The 12 groups", "group": "Group", "next": "Upcoming matches", "last": "Latest results",
+             "scorers": "Top scorers", "allscorers": "All scorers →", "see": "Group page →", "res": "Results", "up": "Upcoming", "goals": "goals",
+             "rule": "The top 2 in each group qualify. In the groups of Kenya, Tanzania and Uganda (qualified as hosts), only the best non-host team goes through. Final matchdays: late March 2027.",
+             "cols": ["", "Team", "P", "W", "D", "L", "GD", "Pts"], "src": "Source: Wikipedia (standings and results kept up to date by its contributors).",
+             "allg": "← All groups", "btitle": "AFCON 2027 qualifiers top scorers", "nomatch": "No matches.", "q": "qualified"}}
+
+
+def quals_pages(lang, urls, base_out):
+    try:
+        import quals
+    except ImportError:
+        return {}
+    Q = quals.update(DATA, OFFLINE)
+    G = Q.get("groups", {})
+    if not G:
+        return {}
+    L, name, t = QT.get(lang, QT["en"]), CFG["name"], T.get(lang, T["en"])
+    root0 = ""
+    def tn(team, depth, link=True):
+        fr, flag, key = quals.TEAMS.get(team, (team, "", ""))
+        nm = fr if lang == "fr" else team
+        return f'<a href="{depth}pays/{key}.html">{flag} {e(nm)}</a>' if (key and link) else f'{flag} {e(nm)}'
+    def dlab(iso, withtime=True):
+        if not iso:
+            return ""
+        d = dt.datetime.fromisoformat(iso).astimezone(tz())
+        s_ = f'{t["days"][d.weekday()][:3].capitalize()}. {d.day} {t["months"][d.month - 1]}'
+        return s_ + (f" · {d:%H:%M}" if withtime and (d.hour or d.minute) else "")
+    def table(g, depth, full=True):
+        cols = L["cols"] if full else [L["cols"][0], L["cols"][1], L["cols"][2], L["cols"][6], L["cols"][7]]
+        rows = ""
+        for i, r in enumerate(g["table"]):
+            cls = ' class="ok"' if r["q"] else ""
+            badge = f' <small class="qb">{L["q"]}</small>' if r["q"] else (f' <small class="hb">{L["hosts"]}</small>' if r["h"] else "")
+            vals = [i + 1, tn(r["team"], depth) + badge, r["pld"], r["w"], r["d"], r["l"], f'{r["gd"]:+d}' if r["gd"] else "0", f'<b>{r["pts"]}</b>']
+            if not full:
+                vals = [vals[0], vals[1], vals[2], vals[6], vals[7]]
+            rows += f'<tr{cls}>' + "".join(f"<td>{v}</td>" for v in vals) + "</tr>"
+        return f'<table class="st"><tr>{"".join(f"<th>{c}</th>" for c in cols)}</tr>{rows}</table>'
+    def mrow(m, depth, goals=False, grp=None):
+        sc = f'<b class="sc">{m["hs"]} – {m["as"]}</b>' if m["hs"] is not None else '<span class="sc vs">–</span>'
+        gl = ""
+        if goals and (m["hg"] or m["ag"]):
+            gl = f'<div class="gl"><span>{e(", ".join(m["hg"]))}</span><span>{e(", ".join(m["ag"]))}</span></div>'
+        g_ = f'<a class="gtag" href="{depth}eliminatoires/groupe-{grp.lower()}.html">{L["group"]} {grp}</a> · ' if grp else ""
+        return (f'<li class="mt"><div class="mh">{g_}{dlab(m["date"])}{(" · " + e(m["venue"])) if m["hs"] is None and m["venue"] else ""}</div>'
+                f'<div class="mr"><span class="h">{tn(m["home"], depth)}</span>{sc}<span class="a">{tn(m["away"], depth)}</span></div>{gl}</li>')
+    allm = [(gname, m) for gname, g in sorted(G.items()) for m in g["matches"]]
+    past = sorted([x for x in allm if x[1]["hs"] is not None and x[1]["date"]], key=lambda x: x[1]["date"], reverse=True)
+    fut = sorted([x for x in allm if x[1]["hs"] is None and x[1]["date"]], key=lambda x: x[1]["date"])
+    sc = {}
+    for gname, g in G.items():
+        for s_ in g["scorers"]:
+            k = (s_["name"], s_["team"])
+            sc[k] = sc.get(k, 0) + s_["goals"]
+    top = sorted(sc.items(), key=lambda kv: (-kv[1], kv[0][0]))
+    def slist(items, depth, limit=None):
+        out, rank, prev = "", 0, None
+        for i, ((nm, team), n) in enumerate(items[:limit] if limit else items):
+            if n != prev:
+                rank, prev = i + 1, n
+            out += f'<tr><td>{rank}</td><td><b>{e(nm)}</b> <small>{tn(team, depth, False) if team else ""}</small></td><td><b>{n}</b></td></tr>'
+        return f'<table class="st"><tr><th></th><th></th><th>{L["goals"]}</th></tr>{out}</table>'
+    qualified = [r["team"] for g in G.values() for r in g["table"] if r["q"] or r["h"]]
+    qual_html = " ".join(f'<span class="chip">{tn(x, "")}</span>' for x in sorted(qualified, key=lambda x: quals.TEAMS.get(x, (x,))[0]))
+    cards = "".join(f'<div class="gcard"><h3>{L["group"]} {gname}</h3>{table(g, "", False)}<a class="more" href="eliminatoires/groupe-{gname.lower()}.html">{L["see"]}</a></div>'
+                    for gname, g in sorted(G.items()))
+    body = (f'<section class="hero"><h1>{L["title"]}</h1><p>{L["sub"]}</p></section>'
+            f'<article class="art"><p>{L["rule"]}</p><h2>{L["qual"]} ({len(qualified)})</h2><p class="chips">{qual_html}</p></article>'
+            + (f'<h2>{L["next"]}</h2><ul class="ml">{"".join(mrow(m, "", False, gname) for gname, m in fut[:12])}</ul>' if fut else "")
+            + f'<h2>{L["groups"]}</h2><div class="ggrid">{cards}</div>'
+            + f'<h2>{L["last"]}</h2><ul class="ml">{"".join(mrow(m, "", True, gname) for gname, m in past[:12])}</ul>'
+            + f'<h2>{L["scorers"]}</h2>{slist(top, "", 10)}<p><a href="buteurs.html">{L["allscorers"]}</a></p>'
+            + f'<p class="meta">{L["src"]}</p>')
+    with open(os.path.join(base_out, "eliminatoires.html"), "w", encoding="utf-8") as f:
+        f.write(page(lang, "eliminatoires.html", f'{L["title"]} : classements, résultats, calendrier | {name}' if lang == "fr" else f'{L["title"]}: standings, results, fixtures | {name}',
+                     L["sub"], body, "eliminatoires.html"))
+    urls.append(CFG["site"] + lang_prefix(lang) + "eliminatoires.html")
+    body = f'<section class="hero"><h1>{L["btitle"]}</h1></section>{slist(top, "")}<p class="meta">{L["src"]}</p>'
+    with open(os.path.join(base_out, "buteurs.html"), "w", encoding="utf-8") as f:
+        f.write(page(lang, "buteurs.html", f'{L["btitle"]} | {name}', L["btitle"], body, "eliminatoires.html"))
+    urls.append(CFG["site"] + lang_prefix(lang) + "buteurs.html")
+    os.makedirs(os.path.join(base_out, "eliminatoires"), exist_ok=True)
+    for gname, g in sorted(G.items()):
+        ms = sorted([m for m in g["matches"] if m["date"]], key=lambda m: m["date"])
+        res = [m for m in ms if m["hs"] is not None][::-1]
+        up_ = [m for m in ms if m["hs"] is None]
+        gsc = sorted(((x["name"], x["team"]), x["goals"]) for x in g["scorers"])
+        gsc = sorted(gsc, key=lambda kv: (-kv[1], kv[0][0]))
+        teams_ = ", ".join(quals.TEAMS.get(r["team"], (r["team"],))[0] if lang == "fr" else r["team"] for r in g["table"])
+        body = (f'<section class="hero"><h1>{L["title"]} · {L["group"]} {gname}</h1><p>{e(teams_)}</p></section>'
+                f'<div class="gcard">{table(g, "../")}</div>'
+                + (f'<h2>{L["up"]}</h2><ul class="ml">{"".join(mrow(m, "../") for m in up_)}</ul>' if up_ else "")
+                + f'<h2>{L["res"]}</h2><ul class="ml">{"".join(mrow(m, "../", True) for m in res) or L["nomatch"]}</ul>'
+                + (f'<h2>{L["scorers"]}</h2>{slist(gsc, "../")}' if gsc else "")
+                + f'<p><a href="../eliminatoires.html">{L["allg"]}</a></p><p class="meta">{L["src"]} <a href="{quals.WIKI.format(gname)}" rel="nofollow noopener" target="_blank">Wikipedia</a></p>')
+        rel = f"eliminatoires/groupe-{gname.lower()}.html"
+        with open(os.path.join(base_out, rel), "w", encoding="utf-8") as f:
+            f.write(page(lang, rel, f'{L["title"]} · {L["group"]} {gname} : {teams_} | {name}', f'{L["group"]} {gname} : {teams_}. {L["sub"]}', body, "eliminatoires.html"))
+        urls.append(CFG["site"] + lang_prefix(lang) + rel)
+    return Q
+
+
+OFFLINE = False
+QDATA = {}
+
+
 def build(offline=False):
+    global OFFLINE
+    OFFLINE = offline
     import shutil
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
@@ -612,6 +760,7 @@ def build(offline=False):
             with open(os.path.join(base_out, fn), "w", encoding="utf-8") as f:
                 f.write(page(lang, fn, title, desc, body, fn))
             urls.append(CFG["site"] + lang_prefix(lang) + fn)
+        QDATA[lang] = quals_pages(lang, urls, base_out)
         people_pages(lang, offline, urls, base_out)
         team_pages(lang, urls, base_out, news)
         with open(os.path.join(base_out, "search.json"), "w", encoding="utf-8") as f:
