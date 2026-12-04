@@ -147,6 +147,22 @@ def day_label(d, lang):
     return f'{tt["days"][d.weekday()].capitalize()} {d.day} {tt["months"][d.month - 1]}'
 
 
+_CRX = {}
+
+
+def countries_of(title):
+    """Pays cités dans un titre (mots entiers, sans accents)."""
+    t = norm(title).replace("’", "'")
+    out = []
+    for c in CFG.get("countries", []):
+        rx = _CRX.get(c["k"])
+        if rx is None:
+            rx = _CRX[c["k"]] = re.compile(r"\b(" + "|".join(re.escape(w.strip()) for w in c["w"]) + r")\b")
+        if rx.search(t):
+            out.append(c["k"])
+    return out
+
+
 def news_list(items, lang, limit=None):
     if not items:
         return f'<p class="none">{T[lang]["none"]}</p>'
@@ -159,7 +175,7 @@ def news_list(items, lang, limit=None):
                 out.append("</ul>")
             out.append(f'<h3 class="day">{e(lab)}</h3><ul class="nl">')
             last = lab
-        out.append(f'<li data-c="{e(n.get("c", ""))}"><time>{d.astimezone(tz()):%H:%M}</time><div>'
+        out.append(f'<li data-c="{e(n.get("c", ""))}" data-k=" {" ".join(countries_of(n["t"]))} "><time>{d.astimezone(tz()):%H:%M}</time><div>'
                    f'<a href="{e(n["u"])}" target="_blank" rel="noopener">{e(n["t"])}</a>'
                    f'<small>{e(n["s"])}{" · " + e(n["c"]) if n.get("c") else ""}</small></div></li>')
     out.append("</ul>")
@@ -219,7 +235,7 @@ main{{max-width:860px;margin:0 auto;padding:6px 16px 40px}}
 .facts b{{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#5b6472}}.facts span{{font-weight:700}}
 h2{{font:800 22px/1.2 'Inter Tight',Inter,sans-serif;margin:26px 0 6px}}h3.day{{font:800 15px 'Inter Tight',Inter,sans-serif;color:{c['link']};margin:18px 0 4px;text-transform:capitalize}}
 .meta{{font-size:13px;color:#5b6472;margin:0}}
-.tabs{{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}}.tabs button{{border:1px solid #d5d9e0;background:#fff;border-radius:99px;padding:5px 12px;font:600 13px Inter;cursor:pointer}}.tabs button.on{{background:{c['bg']};color:#fff;border-color:{c['bg']}}}
+.tabs{{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}}.ctab{{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}}.ctab button{{flex:none}}.tabs small{{opacity:.6;font-weight:700}}.tabs button{{border:1px solid #d5d9e0;background:#fff;border-radius:99px;padding:5px 12px;font:600 13px Inter;cursor:pointer}}.tabs button.on{{background:{c['bg']};color:#fff;border-color:{c['bg']}}}
 .nl{{list-style:none;margin:0;padding:0}}.nl li{{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #e6e8ec}}
 .nl time{{flex:none;width:44px;font:700 13px Inter;color:#5b6472;padding-top:2px}}.nl a{{color:#151a22;text-decoration:none;font-weight:600}}.nl a:hover{{color:{c['link']}}}
 .nl small{{display:block;color:#5b6472;font-size:12px;text-transform:uppercase;letter-spacing:.03em;margin-top:2px}}
@@ -251,9 +267,14 @@ def countdown(lang):
 
 
 def tabs_js():
-    return ("<script>document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove('on')});"
-            "b.classList.add('on');var c=b.dataset.c;document.querySelectorAll('.nl li').forEach(function(li){li.hidden=c&&li.dataset.c!==c});"
-            "document.querySelectorAll('h3.day').forEach(function(h){var u=h.nextElementSibling;h.hidden=u&&![].some.call(u.children,function(li){return!li.hidden})})}})</script>")
+    """Filtres combinés : rubrique (data-c) et pays (data-k), avec #pays=sn dans l'adresse pour partager."""
+    return ("<script>(function(){var f={c:'',k:''};function apply(){document.querySelectorAll('.nl li').forEach(function(li){"
+            "li.hidden=(f.c&&li.dataset.c!==f.c)||(f.k&&li.dataset.k.indexOf(' '+f.k+' ')<0)});"
+            "document.querySelectorAll('h3.day').forEach(function(h){var u=h.nextElementSibling;h.hidden=u&&![].some.call(u.children,function(li){return!li.hidden})})}"
+            "document.querySelectorAll('.tabs').forEach(function(t){t.querySelectorAll('button').forEach(function(b){b.onclick=function(){"
+            "t.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');f[t.dataset.f]=b.dataset.v;"
+            "if(t.dataset.f==='k'){try{history.replaceState(null,'',b.dataset.v?'#pays='+b.dataset.v:location.pathname)}catch(e){}}apply()}})});"
+            "var m=location.hash.match(/pays=([a-z]{2})/);if(m){var b=document.querySelector('.ctab button[data-v='+m[1]+']');if(b)b.click()}})()</script>")
 
 
 def initials(name):
@@ -388,8 +409,18 @@ def build(offline=False):
         os.makedirs(base_out, exist_ok=True)
         cats = [c["n"] for c in CFG.get("cats", {}).get(lang, [])]
         present = [c for c in cats if any(n.get("c") == c for n in news)]
-        tabs = (f'<div class="tabs"><button class="on" data-c="">{L["all"]}</button>'
-                + "".join(f'<button data-c="{e(c)}">{e(c)}</button>' for c in present) + "</div>") if present else ""
+        tabs = (f'<div class="tabs" data-f="c"><button class="on" data-v="">{L["all"]}</button>'
+                + "".join(f'<button data-v="{e(c)}">{e(c)}</button>' for c in present) + "</div>") if present else ""
+        cnt = {}
+        for n in news:
+            for k in countries_of(n["t"]):
+                cnt[k] = cnt.get(k, 0) + 1
+        cmap = {c["k"]: c for c in CFG.get("countries", [])}
+        order = [k for k in CFG.get("country_order", {}).get(lang, cmap) if cnt.get(k)]
+        if order:
+            lab = {"fr": "Tous les pays", "en": "All countries", "es": "Todos"}.get(lang, "All")
+            tabs += (f'<div class="tabs ctab" data-f="k"><button class="on" data-v="">🌍 {lab}</button>'
+                     + "".join(f'<button data-v="{k}">{cmap[k]["flag"]} {e(cmap[k].get(lang, cmap[k]["en"]))} <small>{cnt[k]}</small></button>' for k in order) + "</div>")
         facts = "".join(f'<div><b>{e(k)}</b><span>{v}</span></div>' for k, v in H.get("facts", []))
         body = (f'<section class="hero"><h1>{e(H["h1"])}</h1><p>{e(H["sub"])}</p>{countdown(lang)}</section>'
                 + (f'<div class="facts">{facts}</div>' if facts else "")

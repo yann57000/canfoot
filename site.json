@@ -286,5 +286,342 @@
  "footer": {
   "fr": "CanFoot · l'actu de la CAN 2027 · Titres repris des médias, chaque article renvoie vers son site d'origine. · Le foot sénégalais au quotidien : <a href=\"https://xibaarfoot.live/\">XibaarFoot</a>",
   "en": "CanFoot · AFCON 2027 news · Headlines from the media, each article links to its original site. · Senegal football daily: <a href=\"https://xibaarfoot.live/\">XibaarFoot</a>"
+ },
+ "countries": [
+  {
+   "k": "sn",
+   "flag": "🇸🇳",
+   "fr": "Sénégal",
+   "en": "Senegal",
+   "w": [
+    "senegal",
+    "lions de la teranga",
+    "teranga lions",
+    "mane",
+    "pape thiaw",
+    "senegalais",
+    "senegalese"
+   ]
+  },
+  {
+   "k": "ma",
+   "flag": "🇲🇦",
+   "fr": "Maroc",
+   "en": "Morocco",
+   "w": [
+    "maroc",
+    "morocco",
+    "marocain",
+    "moroccan",
+    "lions de l'atlas",
+    "atlas lions",
+    "hakimi",
+    "regragui",
+    "ouahbi",
+    "marocains"
+   ]
+  },
+  {
+   "k": "ci",
+   "flag": "🇨🇮",
+   "fr": "Côte d'Ivoire",
+   "en": "Ivory Coast",
+   "w": [
+    "cote d'ivoire",
+    "ivory coast",
+    "ivoirien",
+    "ivorian",
+    "elephants",
+    "emerse fae"
+   ]
+  },
+  {
+   "k": "dz",
+   "flag": "🇩🇿",
+   "fr": "Algérie",
+   "en": "Algeria",
+   "w": [
+    "algerie",
+    "algeria",
+    "algerien",
+    "algerian",
+    "fennecs",
+    "desert foxes"
+   ]
+  },
+  {
+   "k": "cm",
+   "flag": "🇨🇲",
+   "fr": "Cameroun",
+   "en": "Cameroon",
+   "w": [
+    "cameroun",
+    "cameroon",
+    "camerounais",
+    "cameroonian",
+    "lions indomptables",
+    "indomitable lions"
+   ]
+  },
+  {
+   "k": "tn",
+   "flag": "🇹🇳",
+   "fr": "Tunisie",
+   "en": "Tunisia",
+   "w": [
+    "tunisie",
+    "tunisia",
+    "tunisien",
+    "tunisian",
+    "aigles de carthage",
+    "carthage eagles"
+   ]
+  },
+  {
+   "k": "cd",
+   "flag": "🇨🇩",
+   "fr": "RD Congo",
+   "en": "DR Congo",
+   "w": [
+    "rd congo",
+    "rdc",
+    "dr congo",
+    "leopards",
+    "congolais"
+   ]
+  },
+  {
+   "k": "ml",
+   "flag": "🇲🇱",
+   "fr": "Mali",
+   "en": "Mali",
+   "w": [
+    "mali",
+    "malien",
+    "malian",
+    "aigles du mali"
+   ]
+  },
+  {
+   "k": "gn",
+   "flag": "🇬🇳",
+   "fr": "Guinée",
+   "en": "Guinea",
+   "w": [
+    "guinee",
+    "guinea",
+    "syli national",
+    "guineen",
+    "guinean"
+   ]
+  },
+  {
+   "k": "bf",
+   "flag": "🇧🇫",
+   "fr": "Burkina Faso",
+   "en": "Burkina Faso",
+   "w": [
+    "burkina",
+    "etalons",
+    "stallions"
+   ]
+  },
+  {
+   "k": "eg",
+   "flag": "🇪🇬",
+   "fr": "Égypte",
+   "en": "Egypt",
+   "w": [
+    "egypte",
+    "egypt",
+    "pharaons",
+    "pharaohs",
+    "salah",
+    "egyptien",
+    "egyptian"
+   ]
+  },
+  {
+   "k": "ng",
+   "flag": "🇳🇬",
+   "fr": "Nigeria",
+   "en": "Nigeria",
+   "w": [
+    "nigeria",
+    "super eagles",
+    "osimhen",
+    "nigerian"
+   ]
+  },
+  {
+   "k": "gh",
+   "flag": "🇬🇭",
+   "fr": "Ghana",
+   "en": "Ghana",
+   "w": [
+    "ghana",
+    "black stars",
+    "ghanaian",
+    "ghaneen"
+   ]
+  },
+  {
+   "k": "za",
+   "flag": "🇿🇦",
+   "fr": "Afrique du Sud",
+   "en": "South Africa",
+   "w": [
+    "afrique du sud",
+    "south africa",
+    "bafana"
+   ]
+  },
+  {
+   "k": "ke",
+   "flag": "🇰🇪",
+   "fr": "Kenya",
+   "en": "Kenya",
+   "w": [
+    "kenya",
+    "harambee stars",
+    "nairobi",
+    "kenyan"
+   ]
+  },
+  {
+   "k": "ug",
+   "flag": "🇺🇬",
+   "fr": "Ouganda",
+   "en": "Uganda",
+   "w": [
+    "ouganda",
+    "uganda",
+    "cranes",
+    "kampala",
+    "ugandan"
+   ]
+  },
+  {
+   "k": "tz",
+   "flag": "🇹🇿",
+   "fr": "Tanzanie",
+   "en": "Tanzania",
+   "w": [
+    "tanzanie",
+    "tanzania",
+    "taifa stars",
+    "dar es salaam",
+    "tanzanian",
+    "zanzibar"
+   ]
+  },
+  {
+   "k": "zm",
+   "flag": "🇿🇲",
+   "fr": "Zambie",
+   "en": "Zambia",
+   "w": [
+    "zambie",
+    "zambia",
+    "chipolopolo",
+    "zambian",
+    "zambien"
+   ]
+  },
+  {
+   "k": "cv",
+   "flag": "🇨🇻",
+   "fr": "Cap-Vert",
+   "en": "Cape Verde",
+   "w": [
+    "cap-vert",
+    "cap vert",
+    "cape verde",
+    "requins bleus",
+    "blue sharks"
+   ]
+  },
+  {
+   "k": "ga",
+   "flag": "🇬🇦",
+   "fr": "Gabon",
+   "en": "Gabon",
+   "w": [
+    "gabon",
+    "pantheres",
+    "panthers"
+   ]
+  },
+  {
+   "k": "bj",
+   "flag": "🇧🇯",
+   "fr": "Bénin",
+   "en": "Benin",
+   "w": [
+    "benin",
+    "guepards",
+    "cheetahs"
+   ]
+  },
+  {
+   "k": "ao",
+   "flag": "🇦🇴",
+   "fr": "Angola",
+   "en": "Angola",
+   "w": [
+    "angola",
+    "palancas"
+   ]
+  }
+ ],
+ "country_order": {
+  "fr": [
+   "sn",
+   "ma",
+   "ci",
+   "dz",
+   "cm",
+   "tn",
+   "cd",
+   "ml",
+   "gn",
+   "bf",
+   "eg",
+   "ng",
+   "gh",
+   "za",
+   "ke",
+   "ug",
+   "tz",
+   "zm",
+   "cv",
+   "ga",
+   "bj",
+   "ao"
+  ],
+  "en": [
+   "ng",
+   "gh",
+   "eg",
+   "za",
+   "ke",
+   "ug",
+   "tz",
+   "zm",
+   "ma",
+   "sn",
+   "ci",
+   "dz",
+   "cm",
+   "tn",
+   "cd",
+   "ml",
+   "gn",
+   "bf",
+   "cv",
+   "ga",
+   "bj",
+   "ao"
+  ]
  }
 }
