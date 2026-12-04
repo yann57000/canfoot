@@ -173,12 +173,13 @@ def lang_prefix(lang):
 def page(lang, rel, title, desc, body, active=""):
     """rel : chemin de la page depuis la racine de la langue (index.html, stars.html…)."""
     c = CFG["colors"]
-    depth = 0 if lang == CFG["langs"][0] else 1
+    sub = "../" * rel.count("/")                      # pages dans un sous-dossier (stars/…, legends/…)
+    depth = (0 if lang == CFG["langs"][0] else 1) + rel.count("/")
     up = "../" * depth
     base = CFG["site"]
     canon = base + lang_prefix(lang) + ("" if rel == "index.html" else rel)
     alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{base}{lang_prefix(l)}{"" if rel == "index.html" else rel}">' for l in CFG["langs"])
-    nav = "".join(f'<a{" class=on" if it["href"] == active else ""} href="{it["href"] if it["href"] != "index.html" else "./"}">{e(it["label"])}</a>'
+    nav = "".join(f'<a{" class=on" if it["href"] == active else ""} href="{it["href"] if it["href"].startswith("http") else sub + (it["href"] if it["href"] != "index.html" else "./")}">{e(it["label"])}</a>'
                   for it in CFG["nav"][lang])
     langs = "".join(f'<a{" class=on" if l == lang else ""} href="{up}{lang_prefix(l)}{"" if rel == "index.html" else rel}" hreflang="{l}">{l.upper()}</a>'
                     for l in CFG["langs"])
@@ -195,7 +196,7 @@ def page(lang, rel, title, desc, body, active=""):
 <meta property="og:image" content="{base}og.png"><link rel="icon" href="{up}icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@800&display=swap" rel="stylesheet">
 <style>{css()}</style>{ga}</head><body>
-<header><div class="in"><a class="lg" href="{up}{lang_prefix(lang) or './'}">{CFG['logo_html']}</a><nav class="lang" aria-label="{T[lang]['lang']}">{langs}</nav></div>
+<header><div class="in"><a class="lg" href="{sub}./">{CFG['logo_html']}</a><nav class="lang" aria-label="{T[lang]['lang']}">{langs}</nav></div>
 <nav class="rub">{nav}</nav></header>
 <main>{body}</main>
 <footer><div class="in">{foot}</div></footer></body></html>"""
@@ -227,6 +228,11 @@ h2{{font:800 22px/1.2 'Inter Tight',Inter,sans-serif;margin:26px 0 6px}}h3.day{{
 .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:12px}}.card{{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px #0000000d}}
 .card b{{display:block;font:800 18px 'Inter Tight',Inter,sans-serif}}.card i{{font-style:normal;font-size:12px;font-weight:700;color:{c['link']};text-transform:uppercase;letter-spacing:.04em}}.card p{{margin:6px 0 0;font-size:15px}}
 .none{{color:#5b6472}}.cta{{display:inline-block;margin-top:12px;background:{c['accent']};color:{c['bg']};font-weight:800;padding:9px 16px;border-radius:99px;text-decoration:none}}
+.av{{width:84px;height:84px;border-radius:22px;background:linear-gradient(135deg,{c['bg2']},{c['bg']});display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;flex:none;position:relative}}
+.av b{{font:800 30px 'Inter Tight',Inter,sans-serif;color:{c['accent']}}}.av i{{position:absolute;top:-6px;right:-6px;font-style:normal;font-size:24px}}.av small{{font:700 11px Inter;opacity:.8}}
+.ph{{display:flex;gap:16px;align-items:center}}.ph h1{{margin:0}}.keys{{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}}.keys li{{background:#ffffff1f;border-radius:99px;padding:4px 10px;font-size:13px;font-weight:600}}
+a.card{{text-decoration:none;color:#151a22;display:flex;gap:12px;align-items:center}}a.card:hover{{outline:2px solid {c['link']}}}a.card .av{{width:56px;height:56px;border-radius:16px}}a.card .av b{{font-size:20px}}a.card .av i{{font-size:18px}}
+.pal{{padding-left:18px}}.pal li{{margin:4px 0}}h2.ctry{{display:flex;gap:8px;align-items:center}}
 footer{{background:{c['bg']};color:#ffffffb3;font-size:13px;padding:18px 16px 26px}}footer .in{{max-width:860px;margin:0 auto}}footer a{{color:#fff}}"""
 
 
@@ -246,6 +252,109 @@ def tabs_js():
     return ("<script>document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove('on')});"
             "b.classList.add('on');var c=b.dataset.c;document.querySelectorAll('.nl li').forEach(function(li){li.hidden=c&&li.dataset.c!==c});"
             "document.querySelectorAll('h3.day').forEach(function(h){var u=h.nextElementSibling;h.hidden=u&&![].some.call(u.children,function(li){return!li.hidden})})}})</script>")
+
+
+def initials(name):
+    parts = [p for p in re.split(r"[\s-]+", name.replace("'", "")) if p]
+    return (parts[0][0] + parts[-1][0]).upper() if len(parts) > 1 else name[:2].upper()
+
+
+def avatar(p, small=False):
+    return f'<div class="av"><i>{p["flag"]}</i><b>{e(initials(p["name"]))}</b>{"" if small or not p.get("num") else f"<small>#{e(p[chr(110)+chr(117)+chr(109)])}</small>"}</div>'
+
+
+def update_people_news(people, lang, offline, per_run=4):
+    """Actu de chaque star (Google Actualités, quelques joueurs par passage, à tour de rôle)."""
+    path = os.path.join(DATA, f"people_{lang}.json")
+    try:
+        store = json.load(open(path, encoding="utf-8"))
+    except (OSError, ValueError):
+        store = {}
+    if not offline:
+        todo = sorted(people, key=lambda p: store.get(p["slug"], {}).get("ts", ""))[:per_run]
+        for p in todo:
+            ent = store.setdefault(p["slug"], {"items": []})
+            ent["ts"] = NOW.isoformat()
+            url = f"https://news.google.com/rss/search?q={urllib.parse.quote(chr(34) + p['name'] + chr(34))}+when:30d&{GN.get(lang, GN['en'])}"
+            try:
+                items = parse_feed(fetch(url))
+            except Exception as ex:
+                print("   joueur", p["name"], ex)
+                continue
+            seen = {n["u"] for n in ent["items"]}
+            ent["items"] += [n for n in items if n["u"] not in seen]
+    keep = NOW - dt.timedelta(days=45)
+    for ent in store.values():
+        ent["items"] = sorted((n for n in ent["items"] if dt.datetime.fromisoformat(n["d"]) >= keep), key=lambda n: n["d"], reverse=True)[:40]
+    os.makedirs(DATA, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(store, f, ensure_ascii=False, separators=(",", ":"))
+    return store
+
+
+PT = {"fr": {"stars": "Les stars de la CAN 2027", "stars_sub": "Les joueurs à suivre, sous réserve de la qualification de leur pays. Clique pour la fiche complète et l'actu du joueur.",
+             "legends": "Les légendes de la CAN", "legends_sub": "Les joueurs qui ont écrit l'histoire de la Coupe d'Afrique, pays par pays. Clique pour savoir pourquoi ils sont entrés dans la légende.",
+             "news": "Son actu", "why": "Pourquoi c'est une légende", "pal": "Palmarès et records", "allstars": "← Toutes les stars", "alllegends": "← Toutes les légendes",
+             "others": "Les autres stars", "same": "Autres légendes"},
+      "en": {"stars": "AFCON 2027 stars", "stars_sub": "The players to watch, subject to their country qualifying. Tap for the full profile and the player's latest news.",
+             "legends": "AFCON legends", "legends_sub": "The players who wrote Africa Cup of Nations history, country by country. Tap to find out why they became legends.",
+             "news": "Latest news", "why": "Why he is a legend", "pal": "Honours and records", "allstars": "← All stars", "alllegends": "← All legends",
+             "others": "Other stars", "same": "More legends"}}
+
+
+def people_pages(lang, offline, urls, base_out):
+    path = os.path.join(ROOT, "people.json")
+    if not os.path.exists(path):
+        return
+    P = json.load(open(path, encoding="utf-8"))
+    L, t = PT.get(lang, PT["en"]), T.get(lang, T["en"])
+    name = CFG["name"]
+    stars, legends = P.get("stars", []), P.get("legends", [])
+    pn = update_people_news(stars, lang, offline)
+    os.makedirs(os.path.join(base_out, "stars"), exist_ok=True)
+    os.makedirs(os.path.join(base_out, "legends"), exist_ok=True)
+    card = lambda p, href, sub: f'<a class="card" href="{href}">{avatar(p, True)}<div><i>{e(sub)}</i><b>{e(p["name"])}</b></div></a>'
+    # index stars
+    grid = "".join(card(p, f'stars/{p["slug"]}.html', f'{p["country"][lang]} · {p["role"][lang]}') for p in stars)
+    body = f'<section class="hero"><h1>{L["stars"]}</h1><p>{L["stars_sub"]}</p></section><div class="grid">{grid}</div>'
+    with open(os.path.join(base_out, "stars.html"), "w", encoding="utf-8") as f:
+        f.write(page(lang, "stars.html", f'{L["stars"]} | {name}', L["stars_sub"], body, "stars.html"))
+    urls.append(CFG["site"] + lang_prefix(lang) + "stars.html")
+    for p in stars:
+        news = pn.get(p["slug"], {}).get("items", [])
+        others = "".join(card(q, f'{q["slug"]}.html', q["country"][lang]) for q in stars if q is not p)
+        keys = "".join(f"<li>{e(k)}</li>" for k in p["keys"][lang])
+        body = (f'<section class="hero"><div class="ph">{avatar(p)}<div><h1>{e(p["name"])}</h1><p>{p["flag"]} {e(p["country"][lang])} · {e(p["role"][lang])}</p></div></div>'
+                f'<ul class="keys">{keys}</ul></section><article class="art"><p>{e(p["bio"][lang])}</p></article>'
+                f'<h2>{L["news"]}</h2>{news_list(news, lang, 25)}<h2>{L["others"]}</h2><div class="grid">{others}</div>'
+                f'<p><a href="../stars.html">{L["allstars"]}</a></p>')
+        rel = f'stars/{p["slug"]}.html'
+        desc = f'{p["name"]} ({p["country"][lang]}) : {p["bio"][lang][:140]}…'
+        with open(os.path.join(base_out, rel), "w", encoding="utf-8") as f:
+            f.write(page(lang, rel, f'{p["name"]} · CAN 2027 · {p["country"][lang]} | {name}', desc, body.replace('href="../stars.html"', 'href="../stars.html"'), "stars.html"))
+        urls.append(CFG["site"] + lang_prefix(lang) + rel)
+    # index légendes, par pays
+    by = {}
+    for p in legends:
+        by.setdefault(p["country"][lang], []).append(p)
+    sec = "".join(f'<h2 class="ctry">{grp[0]["flag"]} {e(c)}</h2><div class="grid">'
+                  + "".join(card(p, f'legends/{p["slug"]}.html', p["era"]) for p in grp) + "</div>" for c, grp in by.items())
+    body = f'<section class="hero"><h1>{L["legends"]}</h1><p>{L["legends_sub"]}</p></section>{sec}'
+    with open(os.path.join(base_out, "legends.html"), "w", encoding="utf-8") as f:
+        f.write(page(lang, "legends.html", f'{L["legends"]} | {name}', L["legends_sub"], body, "legends.html"))
+    urls.append(CFG["site"] + lang_prefix(lang) + "legends.html")
+    for p in legends:
+        pal = "".join(f"<li>{e(k)}</li>" for k in p["palmares"][lang])
+        same = [q for q in legends if q is not p and q["country"][lang] == p["country"][lang]] + [q for q in legends if q["country"][lang] != p["country"][lang]]
+        more = "".join(card(q, f'{q["slug"]}.html', q["country"][lang]) for q in same[:6])
+        body = (f'<section class="hero"><div class="ph">{avatar(p)}<div><h1>{e(p["name"])}</h1><p>{p["flag"]} {e(p["country"][lang])} · {e(p["era"])}</p></div></div></section>'
+                f'<article class="art"><h2>{L["why"]}</h2><p>{e(p["why"][lang])}</p><h2>{L["pal"]}</h2><ul class="pal">{pal}</ul></article>'
+                f'<h2>{L["same"]}</h2><div class="grid">{more}</div><p><a href="../legends.html">{L["alllegends"]}</a></p>')
+        rel = f'legends/{p["slug"]}.html'
+        with open(os.path.join(base_out, rel), "w", encoding="utf-8") as f:
+            f.write(page(lang, rel, f'{p["name"]} : légende de la CAN · {p["country"][lang]} | {name}' if lang == "fr" else f'{p["name"]}: AFCON legend · {p["country"][lang]} | {name}',
+                         p["why"][lang][:155], body, "legends.html"))
+        urls.append(CFG["site"] + lang_prefix(lang) + rel)
 
 
 def build(offline=False):
@@ -286,6 +395,7 @@ def build(offline=False):
             with open(os.path.join(base_out, fn), "w", encoding="utf-8") as f:
                 f.write(page(lang, fn, title, desc, body, fn))
             urls.append(CFG["site"] + lang_prefix(lang) + fn)
+        people_pages(lang, offline, urls, base_out)
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                 + "".join(f"<url><loc>{u}</loc><lastmod>{NOW.date().isoformat()}</lastmod></url>\n" for u in urls) + "</urlset>\n")

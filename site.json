@@ -2,44 +2,286 @@
  "name": "CanFoot",
  "site": "https://canfoot.live/",
  "cname": "canfoot.live",
- "langs": ["fr", "en"],
+ "langs": [
+  "fr",
+  "en"
+ ],
  "utc_offset_h": 0,
  "keep_days": 30,
  "max_items": 700,
  "logo_html": "Can<span>Foot</span>",
- "colors": {"bg": "#0b2545", "bg2": "#1d4e89", "accent": "#f2c14e", "link": "#0b5cad", "page": "#f5f6f8"},
- "countdown": {"date": "2027-06-19T19:00:00+03:00", "labels": {"fr": ["jours", "heures", "min"], "en": ["days", "hours", "min"]}},
- "queries": {
-  "fr": [{"q": "CAN 2027"}, {"q": "éliminatoires CAN 2027", "cat": "Éliminatoires"}, {"q": "CAN Pamoja"},
-         {"q": "Coupe d'Afrique des nations 2027"}, {"q": "CAN 2027 Kenya Tanzanie Ouganda", "cat": "Organisation"}],
-  "en": [{"q": "AFCON 2027"}, {"q": "AFCON 2027 qualifiers", "cat": "Qualifiers"}, {"q": "Africa Cup of Nations 2027"},
-         {"q": "AFCON Pamoja 2027"}, {"q": "AFCON 2027 Kenya Uganda Tanzania", "cat": "Hosts"}]
+ "colors": {
+  "bg": "#0b2545",
+  "bg2": "#1d4e89",
+  "accent": "#f2c14e",
+  "link": "#0b5cad",
+  "page": "#f5f6f8"
  },
- "must": {"fr": ["CAN", "Coupe d'Afrique", "Pamoja", "éliminatoires"], "en": ["AFCON", "Africa Cup", "Pamoja", "CAF"]},
- "block": ["CAN 2026 handball", "handball", "basket", "Afrobasket", "WAFCON", "féminine", "women"],
+ "countdown": {
+  "date": "2027-06-19T19:00:00+03:00",
+  "labels": {
+   "fr": [
+    "jours",
+    "heures",
+    "min"
+   ],
+   "en": [
+    "days",
+    "hours",
+    "min"
+   ]
+  }
+ },
+ "queries": {
+  "fr": [
+   {
+    "q": "CAN 2027"
+   },
+   {
+    "q": "éliminatoires CAN 2027",
+    "cat": "Éliminatoires"
+   },
+   {
+    "q": "CAN Pamoja"
+   },
+   {
+    "q": "Coupe d'Afrique des nations 2027"
+   },
+   {
+    "q": "CAN 2027 Kenya Tanzanie Ouganda",
+    "cat": "Organisation"
+   }
+  ],
+  "en": [
+   {
+    "q": "AFCON 2027"
+   },
+   {
+    "q": "AFCON 2027 qualifiers",
+    "cat": "Qualifiers"
+   },
+   {
+    "q": "Africa Cup of Nations 2027"
+   },
+   {
+    "q": "AFCON Pamoja 2027"
+   },
+   {
+    "q": "AFCON 2027 Kenya Uganda Tanzania",
+    "cat": "Hosts"
+   }
+  ]
+ },
+ "must": {
+  "fr": [
+   "CAN",
+   "Coupe d'Afrique",
+   "Pamoja",
+   "éliminatoires"
+  ],
+  "en": [
+   "AFCON",
+   "Africa Cup",
+   "Pamoja",
+   "CAF"
+  ]
+ },
+ "block": [
+  "CAN 2026 handball",
+  "handball",
+  "basket",
+  "Afrobasket",
+  "WAFCON",
+  "féminine",
+  "women"
+ ],
  "cats": {
-  "fr": [{"n": "Éliminatoires", "w": ["elimin", "qualif", "groupe"]}, {"n": "Organisation", "w": ["stade", "kenya", "tanzanie", "ouganda", "pamoja", "billet", "tirage"]},
-         {"n": "Sénégal", "w": ["senegal", "lions de la teranga"]}],
-  "en": [{"n": "Qualifiers", "w": ["qualif", "group"]}, {"n": "Hosts", "w": ["stadium", "kenya", "tanzania", "uganda", "pamoja", "ticket", "draw"]},
-         {"n": "Senegal", "w": ["senegal"]}]
+  "fr": [
+   {
+    "n": "Éliminatoires",
+    "w": [
+     "elimin",
+     "qualif",
+     "groupe"
+    ]
+   },
+   {
+    "n": "Organisation",
+    "w": [
+     "stade",
+     "kenya",
+     "tanzanie",
+     "ouganda",
+     "pamoja",
+     "billet",
+     "tirage"
+    ]
+   },
+   {
+    "n": "Sénégal",
+    "w": [
+     "senegal",
+     "lions de la teranga"
+    ]
+   }
+  ],
+  "en": [
+   {
+    "n": "Qualifiers",
+    "w": [
+     "qualif",
+     "group"
+    ]
+   },
+   {
+    "n": "Hosts",
+    "w": [
+     "stadium",
+     "kenya",
+     "tanzania",
+     "uganda",
+     "pamoja",
+     "ticket",
+     "draw"
+    ]
+   },
+   {
+    "n": "Senegal",
+    "w": [
+     "senegal"
+    ]
+   }
+  ]
  },
  "nav": {
-  "fr": [{"href": "index.html", "label": "Actu"}, {"href": "guide.html", "label": "Tout savoir"}, {"href": "stars.html", "label": "Les stars"},
-         {"href": "legends.html", "label": "Les légendes"}, {"href": "https://xibaarfoot.live/", "label": "Foot sénégalais ↗"}],
-  "en": [{"href": "index.html", "label": "News"}, {"href": "guide.html", "label": "Guide"}, {"href": "stars.html", "label": "Stars"},
-         {"href": "legends.html", "label": "Legends"}, {"href": "https://xibaarfoot.live/", "label": "Senegal football ↗"}]
+  "fr": [
+   {
+    "href": "index.html",
+    "label": "Actu"
+   },
+   {
+    "href": "guide.html",
+    "label": "Tout savoir"
+   },
+   {
+    "href": "calendrier.html",
+    "label": "Calendrier"
+   },
+   {
+    "href": "stades.html",
+    "label": "Stades"
+   },
+   {
+    "href": "stars.html",
+    "label": "Les stars"
+   },
+   {
+    "href": "legends.html",
+    "label": "Les légendes"
+   },
+   {
+    "href": "grands-matchs.html",
+    "label": "Grands matchs"
+   },
+   {
+    "href": "polemiques.html",
+    "label": "Polémiques"
+   },
+   {
+    "href": "https://xibaarfoot.live/",
+    "label": "Foot sénégalais ↗"
+   }
+  ],
+  "en": [
+   {
+    "href": "index.html",
+    "label": "News"
+   },
+   {
+    "href": "guide.html",
+    "label": "Guide"
+   },
+   {
+    "href": "calendrier.html",
+    "label": "Schedule"
+   },
+   {
+    "href": "stades.html",
+    "label": "Stadiums"
+   },
+   {
+    "href": "stars.html",
+    "label": "Stars"
+   },
+   {
+    "href": "legends.html",
+    "label": "Legends"
+   },
+   {
+    "href": "grands-matchs.html",
+    "label": "Greatest matches"
+   },
+   {
+    "href": "polemiques.html",
+    "label": "Controversies"
+   },
+   {
+    "href": "https://xibaarfoot.live/",
+    "label": "Senegal football ↗"
+   }
+  ]
  },
  "home": {
-  "fr": {"title": "CAN 2027 : actu, éliminatoires, stars | CanFoot",
-         "desc": "Toute l'actu de la CAN 2027 au Kenya, en Tanzanie et en Ouganda : éliminatoires, équipes, stars, stades. Mis à jour automatiquement.",
-         "h1": "CAN 2027 · Pamoja", "sub": "Kenya · Tanzanie · Ouganda — toute l'actu de la Coupe d'Afrique, mise à jour en continu.",
-         "facts": [["Dates", "19 juin – 17 juillet 2027"], ["Pays hôtes", "Kenya, Tanzanie, Ouganda"], ["Équipes", "24 sélections"], ["Tenant du titre", "Sénégal 🇸🇳"]],
-         "extra_html": "<p style=\"margin:12px 0 0\"><a class=\"cta\" href=\"guide.html\">Tout savoir sur la CAN 2027 →</a></p>"},
-  "en": {"title": "AFCON 2027: news, qualifiers, stars | CanFoot",
-         "desc": "All the latest on AFCON 2027 in Kenya, Tanzania and Uganda: qualifiers, teams, stars, stadiums. Updated automatically.",
-         "h1": "AFCON 2027 · Pamoja", "sub": "Kenya · Tanzania · Uganda — all the Africa Cup of Nations news, updated around the clock.",
-         "facts": [["Dates", "19 June – 17 July 2027"], ["Hosts", "Kenya, Tanzania, Uganda"], ["Teams", "24 nations"], ["Holders", "Senegal 🇸🇳"]],
-         "extra_html": "<p style=\"margin:12px 0 0\"><a class=\"cta\" href=\"guide.html\">AFCON 2027 guide →</a></p>"}
+  "fr": {
+   "title": "CAN 2027 : actu, éliminatoires, stars | CanFoot",
+   "desc": "Toute l'actu de la CAN 2027 au Kenya, en Tanzanie et en Ouganda : éliminatoires, équipes, stars, stades. Mis à jour automatiquement.",
+   "h1": "CAN 2027 · Pamoja",
+   "sub": "Kenya · Tanzanie · Ouganda — toute l'actu de la Coupe d'Afrique, mise à jour en continu.",
+   "facts": [
+    [
+     "Dates",
+     "19 juin – 17 juillet 2027"
+    ],
+    [
+     "Pays hôtes",
+     "Kenya, Tanzanie, Ouganda"
+    ],
+    [
+     "Équipes",
+     "24 sélections"
+    ],
+    [
+     "Tenant du titre",
+     "Sénégal 🇸🇳"
+    ]
+   ],
+   "extra_html": "<p style=\"margin:12px 0 0\"><a class=\"cta\" href=\"guide.html\">Tout savoir sur la CAN 2027 →</a></p>"
+  },
+  "en": {
+   "title": "AFCON 2027: news, qualifiers, stars | CanFoot",
+   "desc": "All the latest on AFCON 2027 in Kenya, Tanzania and Uganda: qualifiers, teams, stars, stadiums. Updated automatically.",
+   "h1": "AFCON 2027 · Pamoja",
+   "sub": "Kenya · Tanzania · Uganda — all the Africa Cup of Nations news, updated around the clock.",
+   "facts": [
+    [
+     "Dates",
+     "19 June – 17 July 2027"
+    ],
+    [
+     "Hosts",
+     "Kenya, Tanzania, Uganda"
+    ],
+    [
+     "Teams",
+     "24 nations"
+    ],
+    [
+     "Holders",
+     "Senegal 🇸🇳"
+    ]
+   ],
+   "extra_html": "<p style=\"margin:12px 0 0\"><a class=\"cta\" href=\"guide.html\">AFCON 2027 guide →</a></p>"
+  }
  },
  "footer": {
   "fr": "CanFoot · l'actu de la CAN 2027 · Titres repris des médias, chaque article renvoie vers son site d'origine. · Le foot sénégalais au quotidien : <a href=\"https://xibaarfoot.live/\">XibaarFoot</a>",
