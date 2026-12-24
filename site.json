@@ -2,6 +2,7 @@
  "name": "CanFoot",
  "site": "https://canfoot.live/",
  "cname": "canfoot.live",
+ "goatcounter": "canfoot",
  "langs": [
   "fr",
   "en"
