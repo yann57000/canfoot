@@ -87,7 +87,13 @@
    "CAF"
   ]
  },
+ "must_re": {"fr": "(?i:coupe d.afrique|pamoja|[ée]liminatoires?|\\bcan[ -]?20(?!26 handball)\\d\\d\\b(?!-am))|\\bCAN\\b", "en": "(?i:afcon|africa cup|pamoja)|\\bCAF\\b"},
+ "block_src": ["Vietnam.vn", "懂球帝", "TradingView", "Unidivers"],
  "block": [
+  "mini football",
+  "beach soccer",
+  "flag football",
+  "CAN-Am",
   "CAN 2026 handball",
   "handball",
   "basket",
@@ -152,6 +158,10 @@
     "label": "Éliminatoires"
    },
    {
+    "href": "pays-qualifies.html",
+    "label": "Pays qualifiés"
+   },
+   {
     "href": "pays.html",
     "label": "Pays"
    },
@@ -196,6 +206,10 @@
    {
     "href": "eliminatoires.html",
     "label": "Qualifiers"
+   },
+   {
+    "href": "pays-qualifies.html",
+    "label": "Qualified teams"
    },
    {
     "href": "pays.html",
