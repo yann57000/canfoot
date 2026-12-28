@@ -294,7 +294,7 @@ def page(lang, rel, title, desc, body, active="", ld=None, og=None):
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{canon}">{alts}{verif}
 <meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="{c['bg']}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:type" content="website">
-<meta property="og:image" content="{ogimg}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="{CFG['name']}"><meta property="og:locale" content="{ {'fr': 'fr_FR', 'en': 'en_GB', 'es': 'es_ES'}.get(lang, 'en_GB') }">
+<meta property="og:image" content="{ogimg}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="{CFG['name']}"><meta property="og:locale" content="{ {'fr': 'fr_FR', 'en': 'en_GB', 'es': 'es_ES', 'sw': 'sw_KE'}.get(lang, 'en_GB') }">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{ogimg}">{ldtag}<link rel="icon" href="{up}icon.svg"><link rel="manifest" href="{up}manifest.webmanifest"><link rel="apple-touch-icon" href="{up}icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@800&display=swap" rel="stylesheet">
 <style>{css()}</style>{ga}</head><body>
@@ -561,14 +561,16 @@ def team_quals(key, lang):
             pos = next(i + 1 for i, r in enumerate(g["table"]) if r["team"] == en)
             r = g["table"][pos - 1]
             ms = sorted([m for m in g["matches"] if en in (m["home"], m["away"]) and m["date"]], key=lambda m: m["date"])
-            nm = lambda x: (quals.TEAMS.get(x, (x, "", ""))[0] if lang == "fr" else x)
+            nm = lambda x: quals.name(x, lang)
             fl = lambda x: quals.TEAMS.get(x, ("", "", ""))[1]
             rows = "".join(f'<tr><td>{dt.datetime.fromisoformat(m["date"]).strftime("%d/%m")}</td><td>{fl(m["home"])} {e(nm(m["home"]))}</td>'
                            f'<td><b>{(str(m["hs"]) + " – " + str(m["as"])) if m["hs"] is not None else "–"}</b></td><td>{fl(m["away"])} {e(nm(m["away"]))}</td></tr>' for m in ms)
-            head = {"fr": "Éliminatoires CAN 2027", "en": "AFCON 2027 qualifiers"}.get(lang, "Qualifiers")
+            head = {"fr": "Éliminatoires CAN 2027", "en": "AFCON 2027 qualifiers", "sw": "Kufuzu AFCON 2027"}.get(lang, "Qualifiers")
             st = (f'{pos}{"er" if pos == 1 else "e"}' if lang == "fr" else f'{pos}{"st" if pos == 1 else "nd" if pos == 2 else "rd" if pos == 3 else "th"}')
+            if lang == "sw":
+                st = f"Nafasi ya {pos}"
             return (f'<h2>{head} · <a href="../eliminatoires/groupe-{gname.lower()}.html">{L["group"]} {gname}</a></h2>'
-                    f'<p class="meta">{st} · {r["pts"]} pts · {r["w"]}-{r["d"]}-{r["l"]}{" · ✅ " + L["q"] if r["q"] else ""}</p><table class="st">{rows}</table>')
+                    f'<p class="meta">{st} · {r["pts"]} {"pointi" if lang == "sw" else "pts"} · {r["w"]}-{r["d"]}-{r["l"]}{" · ✅ " + L["q"] if r["q"] else ""}</p><table class="st">{rows}</table>')
     return ""
 
 
@@ -607,6 +609,7 @@ def team_pages(lang, urls, base_out, news):
                 + f'<h2>{L["news"]}</h2>{news_list(mine, lang)}<p><a href="../pays.html">{L["all"]}</a></p>')
         rel = f"pays/{k}.html"
         title = (f'{cname} à la CAN : surnom ({t["nick"][lang]}), palmarès, histoire | {name}' if lang == "fr"
+                 else f'{cname} AFCON: jina la utani ({t["nick"][lang]}), rekodi, historia | {name}' if lang == "sw"
                  else f'{cname} at AFCON: nickname ({t["nick"][lang]}), record, history | {name}')
         with open(os.path.join(base_out, rel), "w", encoding="utf-8") as f:
             f.write(page(lang, rel, title, f'{t["nick"][lang]} — {t["nick_why"][lang][:120]}', body, "pays.html",
@@ -799,7 +802,7 @@ def quals_pages(lang, urls, base_out):
     root0 = ""
     def tn(team, depth, link=True):
         fr, flag, key = quals.TEAMS.get(team, (team, "", ""))
-        nm = fr if lang == "fr" else team
+        nm = quals.name(team, lang)
         return f'<a href="{depth}pays/{key}.html">{flag} {e(nm)}</a>' if (key and link) else f'{flag} {e(nm)}'
     def dlab(iso, withtime=True):
         if not iso:
@@ -826,7 +829,7 @@ def quals_pages(lang, urls, base_out):
         g_ = f'<a class="gtag" href="{depth}eliminatoires/groupe-{grp.lower()}.html">{L["group"]} {grp}</a> · ' if grp else ""
         return (f'<li class="mt"><div class="mh">{g_}{dlab(m["date"])}{(" · " + e(m["venue"])) if m["hs"] is None and m["venue"] else ""}</div>'
                 f'<div class="mr"><span class="h">{tn(m["home"], depth)}</span>{sc}<span class="a">{tn(m["away"], depth)}</span></div>{gl}</li>')
-    nm_ = lambda x: quals.TEAMS.get(x, (x,))[0] if lang == "fr" else x
+    nm_ = lambda x: quals.name(x, lang)
     allm = [(gname, m) for gname, g in sorted(G.items()) for m in g["matches"]]
     past = sorted([x for x in allm if x[1]["hs"] is not None and x[1]["date"]], key=lambda x: x[1]["date"], reverse=True)
     fut = sorted([x for x in allm if x[1]["hs"] is None and x[1]["date"]], key=lambda x: x[1]["date"])
@@ -855,7 +858,7 @@ def quals_pages(lang, urls, base_out):
             + f'<h2>{L["scorers"]}</h2>{slist(top, "", 10)}<p><a href="buteurs.html">{L["allscorers"]}</a></p>'
             + f'<p class="meta">{L["src"]}</p>')
     with open(os.path.join(base_out, "eliminatoires.html"), "w", encoding="utf-8") as f:
-        f.write(page(lang, "eliminatoires.html", f'{L["title"]} : classements, résultats, calendrier | {name}' if lang == "fr" else f'{L["title"]}: standings, results, fixtures | {name}',
+        f.write(page(lang, "eliminatoires.html", f'{L["title"]} : classements, résultats, calendrier | {name}' if lang == "fr" else f'{L["title"]}: {"msimamo, matokeo, ratiba" if lang == "sw" else "standings, results, fixtures"} | {name}',
                      L["sub"], body, "eliminatoires.html"))
     urls.append(CFG["site"] + lang_prefix(lang) + "eliminatoires.html")
     body = f'<section class="hero"><h1>{L["btitle"]}</h1></section>{slist(top, "")}<p class="meta">{L["src"]}</p>'
@@ -869,7 +872,7 @@ def quals_pages(lang, urls, base_out):
         up_ = [m for m in ms if m["hs"] is None]
         gsc = sorted(((x["name"], x["team"]), x["goals"]) for x in g["scorers"])
         gsc = sorted(gsc, key=lambda kv: (-kv[1], kv[0][0]))
-        teams_ = ", ".join(quals.TEAMS.get(r["team"], (r["team"],))[0] if lang == "fr" else r["team"] for r in g["table"])
+        teams_ = ", ".join(quals.name(r["team"], lang) for r in g["table"])
         body = (f'<section class="hero"><h1>{L["title"]} · {L["group"]} {gname}</h1><p>{e(teams_)}</p></section>'
                 f'<div class="gcard">{table(g, "../")}</div>'
                 + (f'<h2>{L["up"]}</h2><ul class="ml">{"".join(mrow(m, "../") for m in up_)}</ul>' if up_ else "")
@@ -892,6 +895,9 @@ MAIN_NEWS = []
 
 
 def build(offline=False):
+    if "sw" in CFG["langs"]:
+        import swahili
+        swahili.install(sys.modules[__name__])
     global OFFLINE
     OFFLINE = offline
     import shutil
@@ -921,10 +927,10 @@ def build(offline=False):
         cmap = {c["k"]: c for c in CFG.get("countries", [])}
         order = [k for k in CFG.get("country_order", {}).get(lang, cmap) if cnt.get(k)]
         if order:
-            lab = {"fr": "Tous les pays", "en": "All countries", "es": "Todos"}.get(lang, "All")
+            lab = {"fr": "Tous les pays", "en": "All countries", "es": "Todos", "sw": "Nchi zote"}.get(lang, "All")
             tabs += (f'<div class="tabs ctab" data-f="k"><button class="on" data-v="">🌍 {lab}</button>'
                      + "".join(f'<button data-v="{k}" data-n="{cmap[k]["flag"]} {e(cmap[k].get(lang, cmap[k]["en"]))}">{cmap[k]["flag"]} {e(cmap[k].get(lang, cmap[k]["en"]))} <small>{cnt[k]}</small></button>' for k in order) + "</div>")
-            see = {"fr": "Voir la fiche", "en": "See the team page", "es": "Ver la ficha"}.get(lang, "See")
+            see = {"fr": "Voir la fiche", "en": "See the team page", "es": "Ver la ficha", "sw": "Fungua ukurasa wa"}.get(lang, "See")
             tabs += f'<a class="pfiche" id="pfiche" href="#" hidden data-l="{see}"></a>'
         facts = "".join(f'<div><b>{e(k)}</b><span>{v}</span></div>' for k, v in H.get("facts", []))
         body = (f'<section class="hero"><h1>{e(H["h1"])}</h1><p>{e(H["sub"])}</p>{countdown(lang)}</section>'

@@ -2,11 +2,13 @@
  "sn": {
   "nick": {
    "fr": "Les Lions de la Teranga",
-   "en": "The Lions of Teranga"
+   "en": "The Lions of Teranga",
+   "sw": "Simba wa Teranga"
   },
   "nick_why": {
    "fr": "Le lion est l'animal emblème du Sénégal, présent sur ses armoiries. « Teranga » est un mot wolof qui désigne l'hospitalité, une valeur centrale de la culture sénégalaise.",
-   "en": "The lion is Senegal's national animal and appears on its coat of arms. 'Teranga' is a Wolof word meaning hospitality, a core value of Senegalese culture."
+   "en": "The lion is Senegal's national animal and appears on its coat of arms. 'Teranga' is a Wolof word meaning hospitality, a core value of Senegalese culture.",
+   "sw": "Simba ni mnyama wa taifa wa Senegal na yuko kwenye nembo yake. «Teranga» ni neno la Kiwolofu lenye maana ya ukarimu, thamani kuu ya utamaduni wa Senegal."
   },
   "titles": [
    2021,
@@ -18,17 +20,20 @@
   ],
   "hist": {
    "fr": "Longtemps surnommé « la meilleure équipe d'Afrique sans trophée », le Sénégal a perdu deux finales (2002 contre le Cameroun aux tirs au but, 2019 contre l'Algérie) avant de tout changer : premier titre en 2022 contre l'Égypte, puis deuxième étoile lors de la CAN 2025 contre le Maroc, un titre confirmé par le TAS. Le Sénégal arrive en 2027 en tenant du titre.",
-   "en": "Long known as 'the best team in Africa without a trophy', Senegal lost two finals (2002 to Cameroon on penalties, 2019 to Algeria) before everything changed: a first title in 2022 against Egypt, then a second star at AFCON 2025 against Morocco, upheld by CAS. Senegal arrive in 2027 as holders."
+   "en": "Long known as 'the best team in Africa without a trophy', Senegal lost two finals (2002 to Cameroon on penalties, 2019 to Algeria) before everything changed: a first title in 2022 against Egypt, then a second star at AFCON 2025 against Morocco, upheld by CAS. Senegal arrive in 2027 as holders.",
+   "sw": "Kwa muda mrefu iliitwa «timu bora ya Afrika isiyo na kombe». Senegal ilipoteza fainali mbili (2002 kwa Kameruni kwa penalti, 2019 kwa Algeria) kabla ya kila kitu kubadilika: taji la kwanza mwaka 2022 dhidi ya Misri, kisha la pili katika AFCON 2025 dhidi ya Moroko, lililothibitishwa na CAS. Senegal inafika 2027 ikiwa bingwa mtetezi."
   }
  },
  "ma": {
   "nick": {
    "fr": "Les Lions de l'Atlas",
-   "en": "The Atlas Lions"
+   "en": "The Atlas Lions",
+   "sw": "Simba wa Atlas"
   },
   "nick_why": {
    "fr": "En référence au lion de l'Atlas, le lion de Barbarie qui vivait autrefois dans les montagnes de l'Atlas, symbole du royaume.",
-   "en": "A reference to the Atlas lion, the Barbary lion that once roamed the Atlas Mountains and is a symbol of the kingdom."
+   "en": "A reference to the Atlas lion, the Barbary lion that once roamed the Atlas Mountains and is a symbol of the kingdom.",
+   "sw": "Jina linatokana na simba wa Atlas aliyewahi kuishi katika Milima ya Atlas, ishara ya ufalme huo."
   },
   "titles": [
    1976
@@ -39,17 +44,20 @@
   ],
   "hist": {
    "fr": "Le Maroc n'a gagné qu'une CAN, en 1976 en Éthiopie, malgré des générations très talentueuses. Finaliste en 2004, il a organisé la CAN 2025 et perdu la finale contre le Sénégal sur le terrain. Demi-finaliste de la Coupe du monde 2022, une première pour l'Afrique, il fait partie des grands favoris de chaque édition.",
-   "en": "Morocco have won AFCON only once, in Ethiopia in 1976, despite hugely talented generations. Finalists in 2004, they hosted AFCON 2025 and lost the final to Senegal on the pitch. Semi-finalists at the 2022 World Cup, a first for Africa, they are among the favourites at every edition."
+   "en": "Morocco have won AFCON only once, in Ethiopia in 1976, despite hugely talented generations. Finalists in 2004, they hosted AFCON 2025 and lost the final to Senegal on the pitch. Semi-finalists at the 2022 World Cup, a first for Africa, they are among the favourites at every edition.",
+   "sw": "Moroko imetwaa AFCON mara moja tu, Ethiopia mwaka 1976, licha ya vizazi vyenye vipaji vikubwa. Ilifika fainali 2004, ikaandaa AFCON 2025 na kupoteza fainali kwa Senegal uwanjani. Ilifika nusu fainali ya Kombe la Dunia 2022, ya kwanza kwa Afrika, na huwa miongoni mwa timu zinazopewa nafasi kubwa."
   }
  },
  "ci": {
   "nick": {
    "fr": "Les Éléphants",
-   "en": "The Elephants"
+   "en": "The Elephants",
+   "sw": "Tembo"
   },
   "nick_why": {
    "fr": "L'éléphant est l'emblème de la Côte d'Ivoire et figure sur ses armoiries. Le nom même du pays vient du commerce de l'ivoire.",
-   "en": "The elephant is Ivory Coast's emblem and appears on its coat of arms. The country's very name comes from the ivory trade."
+   "en": "The elephant is Ivory Coast's emblem and appears on its coat of arms. The country's very name comes from the ivory trade.",
+   "sw": "Tembo ni nembo ya Ivory Coast. Hata jina la nchi linatokana na biashara ya pembe za ndovu."
   },
   "titles": [
    1992,
@@ -62,17 +70,20 @@
   ],
   "hist": {
    "fr": "Trois titres, tous gagnés aux tirs au but ou au bout du suspense : 1992 (11-10 aux tirs au but contre le Ghana), 2015 (9-8 contre le Ghana) et 2023 à domicile, après le parcours le plus fou de l'histoire. La génération Drogba a perdu deux finales, en 2006 et 2012.",
-   "en": "Three titles, all won through drama: 1992 (11-10 on penalties against Ghana), 2015 (9-8 against Ghana) and 2023 on home soil, after the craziest run in history. The Drogba generation lost two finals, in 2006 and 2012."
+   "en": "Three titles, all won through drama: 1992 (11-10 on penalties against Ghana), 2015 (9-8 against Ghana) and 2023 on home soil, after the craziest run in history. The Drogba generation lost two finals, in 2006 and 2012.",
+   "sw": "Mataji matatu, yote kwa msisimko mkubwa: 1992 (penalti 11-10 dhidi ya Ghana), 2015 (9-8 dhidi ya Ghana) na 2023 nyumbani, baada ya safari ya ajabu kuliko zote. Kizazi cha Drogba kilipoteza fainali mbili, 2006 na 2012."
   }
  },
  "dz": {
   "nick": {
    "fr": "Les Fennecs (ou les Verts)",
-   "en": "The Desert Foxes (or the Greens)"
+   "en": "The Desert Foxes (or the Greens)",
+   "sw": "Mbweha wa Jangwani (au Kijani)"
   },
   "nick_why": {
    "fr": "Le fennec, petit renard du désert aux grandes oreilles, est l'animal national de l'Algérie. « Les Verts » vient de la couleur du maillot.",
-   "en": "The fennec, a small big-eared desert fox, is Algeria's national animal. 'The Greens' comes from the shirt colour."
+   "en": "The fennec, a small big-eared desert fox, is Algeria's national animal. 'The Greens' comes from the shirt colour.",
+   "sw": "Fenek, mbweha mdogo wa jangwani mwenye masikio makubwa, ni mnyama wa taifa wa Algeria. «Kijani» linatokana na rangi ya jezi."
   },
   "titles": [
    1990,
@@ -83,17 +94,20 @@
   ],
   "hist": {
    "fr": "L'Algérie a gagné sa première CAN à domicile en 1990, avec Rabah Madjer, puis une deuxième en 2019 en Égypte, avec Riyad Mahrez et le sélectionneur Djamel Belmadi. Elle avait déjà atteint la finale en 1980.",
-   "en": "Algeria won their first AFCON at home in 1990, with Rabah Madjer, then a second in Egypt in 2019 with Riyad Mahrez and coach Djamel Belmadi. They had already reached the final in 1980."
+   "en": "Algeria won their first AFCON at home in 1990, with Rabah Madjer, then a second in Egypt in 2019 with Riyad Mahrez and coach Djamel Belmadi. They had already reached the final in 1980.",
+   "sw": "Algeria ilitwaa AFCON yake ya kwanza nyumbani mwaka 1990, ikiwa na Rabah Madjer, kisha ya pili nchini Misri mwaka 2019, ikiwa na Riyad Mahrez na kocha Djamel Belmadi. Ilikuwa imefika fainali pia mwaka 1980."
   }
  },
  "cm": {
   "nick": {
    "fr": "Les Lions indomptables",
-   "en": "The Indomitable Lions"
+   "en": "The Indomitable Lions",
+   "sw": "Simba Wasioshindika"
   },
   "nick_why": {
    "fr": "Un surnom qui dit tout de la réputation du Cameroun : une équipe qui ne lâche jamais rien. Il a pris une dimension mondiale lors du Mondial 1990, quand le Cameroun est devenu le premier pays africain en quart de finale.",
-   "en": "A nickname that sums up Cameroon's reputation: a team that never gives in. It went global at the 1990 World Cup, when Cameroon became the first African side to reach the quarter-finals."
+   "en": "A nickname that sums up Cameroon's reputation: a team that never gives in. It went global at the 1990 World Cup, when Cameroon became the first African side to reach the quarter-finals.",
+   "sw": "Jina linaloeleza sifa ya Kameruni: timu isiyokata tamaa. Lilijulikana duniani kote katika Kombe la Dunia 1990, Kameruni ilipokuwa timu ya kwanza ya Afrika kufika robo fainali."
   },
   "titles": [
    1984,
@@ -108,17 +122,20 @@
   ],
   "hist": {
    "fr": "Deuxième nation la plus titrée avec cinq CAN : 1984 et 1988 avec Roger Milla, 2000 et 2002 avec la génération Eto'o-Song, et 2017, gagnée en finale contre l'Égypte. Le Cameroun a organisé la CAN 1972 et la CAN 2021.",
-   "en": "The second most successful nation with five titles: 1984 and 1988 with Roger Milla, 2000 and 2002 with the Eto'o-Song generation, and 2017, won in the final against Egypt. Cameroon hosted AFCON 1972 and AFCON 2021."
+   "en": "The second most successful nation with five titles: 1984 and 1988 with Roger Milla, 2000 and 2002 with the Eto'o-Song generation, and 2017, won in the final against Egypt. Cameroon hosted AFCON 1972 and AFCON 2021.",
+   "sw": "Taifa la pili kwa mataji, matano: 1984 na 1988 pamoja na Roger Milla, 2000 na 2002 na kizazi cha Eto'o na Song, na 2017 dhidi ya Misri. Kameruni iliandaa AFCON 1972 na AFCON 2021."
   }
  },
  "tn": {
   "nick": {
    "fr": "Les Aigles de Carthage",
-   "en": "The Carthage Eagles"
+   "en": "The Carthage Eagles",
+   "sw": "Tai wa Carthage"
   },
   "nick_why": {
    "fr": "Carthage, la grande cité antique, est le symbole historique de la Tunisie. L'aigle évoque la force et la hauteur.",
-   "en": "Carthage, the great ancient city, is Tunisia's historic symbol. The eagle stands for strength and ambition."
+   "en": "Carthage, the great ancient city, is Tunisia's historic symbol. The eagle stands for strength and ambition.",
+   "sw": "Carthage, mji mkubwa wa kale, ni ishara ya kihistoria ya Tunisia. Tai anawakilisha nguvu na hamu ya kufanikiwa."
   },
   "titles": [
    2004
@@ -129,17 +146,20 @@
   ],
   "hist": {
    "fr": "La Tunisie a gagné sa CAN à domicile en 2004, en battant le Maroc en finale (2-1). Elle avait perdu les finales de 1965 et 1996. Régulièrement qualifiée, elle a été en 1978 la première sélection africaine à gagner un match de Coupe du monde.",
-   "en": "Tunisia won AFCON on home soil in 2004, beating Morocco 2-1 in the final. They had lost the 1965 and 1996 finals. Regular qualifiers, in 1978 they became the first African side to win a World Cup match."
+   "en": "Tunisia won AFCON on home soil in 2004, beating Morocco 2-1 in the final. They had lost the 1965 and 1996 finals. Regular qualifiers, in 1978 they became the first African side to win a World Cup match.",
+   "sw": "Tunisia ilitwaa AFCON nyumbani mwaka 2004, ikiifunga Moroko 2-1 kwenye fainali. Ilikuwa imepoteza fainali za 1965 na 1996. Mwaka 1978 ilikuwa timu ya kwanza ya Afrika kushinda mechi ya Kombe la Dunia."
   }
  },
  "cd": {
   "nick": {
    "fr": "Les Léopards",
-   "en": "The Leopards"
+   "en": "The Leopards",
+   "sw": "Chui"
   },
   "nick_why": {
    "fr": "Le léopard est l'animal emblème du Congo et figure sur ses armoiries. Le surnom date de l'époque du Zaïre.",
-   "en": "The leopard is Congo's emblematic animal and appears on its coat of arms. The nickname dates back to the Zaire era."
+   "en": "The leopard is Congo's emblematic animal and appears on its coat of arms. The nickname dates back to the Zaire era.",
+   "sw": "Chui ni mnyama wa nembo ya Kongo. Jina hilo limekuwepo tangu enzi za Zaire."
   },
   "titles": [
    1968,
@@ -148,17 +168,20 @@
   "finals": [],
   "hist": {
    "fr": "Double champion d'Afrique, en 1968 puis en 1974 sous le nom de Zaïre, avec un Mulamba Ndaye auteur de 9 buts, un record pour une seule édition. Le Zaïre a été la première sélection d'Afrique subsaharienne à disputer une Coupe du monde, en 1974. Plus récemment, les Léopards ont terminé troisièmes en 2015.",
-   "en": "Two-time African champions, in 1968 and in 1974 as Zaire, when Mulamba Ndaye scored 9 goals, a single-tournament record. Zaire were the first sub-Saharan African side at a World Cup, in 1974. More recently, the Leopards finished third in 2015."
+   "en": "Two-time African champions, in 1968 and in 1974 as Zaire, when Mulamba Ndaye scored 9 goals, a single-tournament record. Zaire were the first sub-Saharan African side at a World Cup, in 1974. More recently, the Leopards finished third in 2015.",
+   "sw": "Bingwa wa Afrika mara mbili, 1968 na 1974 ikiitwa Zaire, Mulamba Ndaye alipofunga mabao 9, rekodi ya mashindano mamoja. Zaire ilikuwa timu ya kwanza kutoka kusini mwa Sahara kucheza Kombe la Dunia, mwaka 1974. Hivi karibuni, Chui walimaliza nafasi ya tatu mwaka 2015."
   }
  },
  "ml": {
   "nick": {
    "fr": "Les Aigles",
-   "en": "The Eagles"
+   "en": "The Eagles",
+   "sw": "Tai"
   },
   "nick_why": {
    "fr": "L'aigle symbolise la puissance et la fierté nationale malienne.",
-   "en": "The eagle symbolises Malian strength and national pride."
+   "en": "The eagle symbolises Malian strength and national pride.",
+   "sw": "Tai anaashiria nguvu na fahari ya taifa la Mali."
   },
   "titles": [],
   "finals": [
@@ -166,17 +189,20 @@
   ],
   "hist": {
    "fr": "Le Mali court toujours après son premier titre. Finaliste en 1972 contre le Congo, il a terminé troisième en 2012 et 2013 avec la génération de Seydou Keita, et reste un habitué des phases finales.",
-   "en": "Mali are still chasing a first title. Finalists in 1972 against Congo, they finished third in 2012 and 2013 with Seydou Keita's generation and remain regulars at the finals."
+   "en": "Mali are still chasing a first title. Finalists in 1972 against Congo, they finished third in 2012 and 2013 with Seydou Keita's generation and remain regulars at the finals.",
+   "sw": "Mali bado inasaka taji la kwanza. Ilifika fainali 1972 dhidi ya Kongo, ikamaliza ya tatu 2012 na 2013 na kizazi cha Seydou Keita, na hufuzu mara kwa mara."
   }
  },
  "gn": {
   "nick": {
    "fr": "Le Syli national",
-   "en": "Syli National"
+   "en": "Syli National",
+   "sw": "Syli National"
   },
   "nick_why": {
    "fr": "« Syli » veut dire « éléphant » en soussou, l'une des langues de Guinée. L'éléphant est l'animal emblème du pays.",
-   "en": "'Syli' means 'elephant' in Susu, one of Guinea's languages. The elephant is the country's emblematic animal."
+   "en": "'Syli' means 'elephant' in Susu, one of Guinea's languages. The elephant is the country's emblematic animal.",
+   "sw": "«Syli» maana yake ni «tembo» kwa Kisusu, moja ya lugha za Guinea. Tembo ni mnyama wa nembo ya nchi hiyo."
   },
   "titles": [],
   "finals": [
@@ -184,17 +210,20 @@
   ],
   "hist": {
    "fr": "La Guinée a terminé deuxième de la CAN 1976, disputée cette année-là sous forme de poule finale. Depuis, elle se qualifie régulièrement, et compte aujourd'hui sur Serhou Guirassy pour viser plus haut.",
-   "en": "Guinea finished second at AFCON 1976, played that year as a final group. Since then they have qualified regularly, and now rely on Serhou Guirassy to aim higher."
+   "en": "Guinea finished second at AFCON 1976, played that year as a final group. Since then they have qualified regularly, and now rely on Serhou Guirassy to aim higher.",
+   "sw": "Guinea ilimaliza ya pili AFCON 1976, iliyochezwa kwa kundi la mwisho. Tangu hapo hufuzu mara kwa mara, na sasa inamtegemea Serhou Guirassy kufika mbali zaidi."
   }
  },
  "bf": {
   "nick": {
    "fr": "Les Étalons",
-   "en": "The Stallions"
+   "en": "The Stallions",
+   "sw": "Farasi"
   },
   "nick_why": {
    "fr": "En hommage au cheval de la princesse Yennenga, figure fondatrice du peuple mossi. L'étalon est aussi le trophée du Fespaco, le grand festival de cinéma de Ouagadougou.",
-   "en": "A tribute to the horse of Princess Yennenga, founding figure of the Mossi people. The stallion is also the trophy of Fespaco, Ouagadougou's great film festival."
+   "en": "A tribute to the horse of Princess Yennenga, founding figure of the Mossi people. The stallion is also the trophy of Fespaco, Ouagadougou's great film festival.",
+   "sw": "Heshima kwa farasi wa Binti Mfalme Yennenga, mama mwanzilishi wa Wamossi. Farasi pia ni tuzo ya Fespaco, tamasha kubwa la filamu la Ouagadougou."
   },
   "titles": [],
   "finals": [
@@ -202,17 +231,20 @@
   ],
   "hist": {
    "fr": "Finaliste en 2013, battu par le Nigeria, le Burkina Faso a aussi atteint la demi-finale à domicile en 1998 et en 2017. Une sélection régulière et solide.",
-   "en": "Finalists in 2013, beaten by Nigeria, Burkina Faso also reached the semi-finals at home in 1998 and in 2017. A regular, solid side."
+   "en": "Finalists in 2013, beaten by Nigeria, Burkina Faso also reached the semi-finals at home in 1998 and in 2017. A regular, solid side.",
+   "sw": "Ilifika fainali 2013 na kufungwa na Nigeria. Burkina Faso ilifika pia nusu fainali nyumbani mwaka 1998 na tena 2017. Ni timu imara na ya kudumu."
   }
  },
  "eg": {
   "nick": {
    "fr": "Les Pharaons",
-   "en": "The Pharaohs"
+   "en": "The Pharaohs",
+   "sw": "Mafarao"
   },
   "nick_why": {
    "fr": "En référence aux souverains de l'Égypte antique, symbole de la grandeur historique du pays.",
-   "en": "A reference to the rulers of ancient Egypt, a symbol of the country's historic greatness."
+   "en": "A reference to the rulers of ancient Egypt, a symbol of the country's historic greatness.",
+   "sw": "Jina linatokana na watawala wa Misri ya kale, ishara ya ukuu wa kihistoria wa nchi hiyo."
   },
   "titles": [
    1957,
@@ -230,17 +262,20 @@
   ],
   "hist": {
    "fr": "Le pays le plus titré de l'histoire, avec sept CAN, dont la première édition en 1957 et un triplé unique en 2006, 2008 et 2010 sous Hassan Shehata. Depuis, l'Égypte de Mohamed Salah a perdu deux finales, en 2017 et 2022.",
-   "en": "The most successful nation in history, with seven titles, including the very first edition in 1957 and a unique hat-trick in 2006, 2008 and 2010 under Hassan Shehata. Since then, Mohamed Salah's Egypt have lost two finals, in 2017 and 2022."
+   "en": "The most successful nation in history, with seven titles, including the very first edition in 1957 and a unique hat-trick in 2006, 2008 and 2010 under Hassan Shehata. Since then, Mohamed Salah's Egypt have lost two finals, in 2017 and 2022.",
+   "sw": "Taifa lenye mataji mengi zaidi katika historia, saba, likiwemo la kwanza kabisa mwaka 1957 na matatu mfululizo ya 2006, 2008 na 2010 chini ya Hassan Shehata. Tangu hapo, Misri ya Mohamed Salah imepoteza fainali mbili, 2017 na 2022."
   }
  },
  "ng": {
   "nick": {
    "fr": "Les Super Eagles",
-   "en": "The Super Eagles"
+   "en": "The Super Eagles",
+   "sw": "Super Eagles (Tai Wakuu)"
   },
   "nick_why": {
    "fr": "L'aigle figure sur les armoiries du Nigeria. L'équipe s'appelait autrefois les « Green Eagles », avant de devenir les « Super Eagles » pour marquer son nouveau statut.",
-   "en": "The eagle appears on Nigeria's coat of arms. The team were once the 'Green Eagles' before becoming the 'Super Eagles' to mark a new status."
+   "en": "The eagle appears on Nigeria's coat of arms. The team were once the 'Green Eagles' before becoming the 'Super Eagles' to mark a new status.",
+   "sw": "Tai yuko kwenye nembo ya Nigeria. Timu iliitwa «Green Eagles» kabla ya kuwa «Super Eagles»."
   },
   "titles": [
    1980,
@@ -256,17 +291,20 @@
   ],
   "hist": {
    "fr": "Trois titres (1980 à domicile, 1994 avec Keshi, Yekini et Okocha, 2013 avec Keshi sélectionneur) et cinq finales perdues : le Nigeria est l'une des sélections les plus régulières de l'histoire. Il a aussi été champion olympique en 1996.",
-   "en": "Three titles (1980 at home, 1994 with Keshi, Yekini and Okocha, 2013 with Keshi as coach) and five lost finals: Nigeria are one of the most consistent sides in history. They were also Olympic champions in 1996."
+   "en": "Three titles (1980 at home, 1994 with Keshi, Yekini and Okocha, 2013 with Keshi as coach) and five lost finals: Nigeria are one of the most consistent sides in history. They were also Olympic champions in 1996.",
+   "sw": "Mataji matatu (1980 nyumbani, 1994 na Keshi, Yekini na Okocha, 2013 na Keshi kama kocha) na fainali tano ilizopoteza: Nigeria ni moja ya timu thabiti zaidi katika historia. Ilitwaa pia dhahabu ya Olimpiki 1996."
   }
  },
  "gh": {
   "nick": {
    "fr": "Les Black Stars",
-   "en": "The Black Stars"
+   "en": "The Black Stars",
+   "sw": "Black Stars (Nyota Weusi)"
   },
   "nick_why": {
    "fr": "D'après l'étoile noire du drapeau ghanéen, symbole de la liberté africaine, elle-même inspirée de la Black Star Line de Marcus Garvey.",
-   "en": "After the black star on Ghana's flag, a symbol of African freedom inspired by Marcus Garvey's Black Star Line."
+   "en": "After the black star on Ghana's flag, a symbol of African freedom inspired by Marcus Garvey's Black Star Line.",
+   "sw": "Jina linatokana na nyota nyeusi ya bendera ya Ghana, ishara ya uhuru wa Afrika iliyochochewa na Black Star Line ya Marcus Garvey."
   },
   "titles": [
    1963,
@@ -283,17 +321,20 @@
   ],
   "hist": {
    "fr": "Quatre titres, dont trois sous Charles Gyamfi, et neuf finales au total : le Ghana a dominé l'Afrique des années 1960 aux années 1980. Mais il n'a plus gagné depuis 1982, malgré des finales perdues en 1992, 2010 et 2015.",
-   "en": "Four titles, three of them under Charles Gyamfi, and nine finals in total: Ghana dominated Africa from the 1960s to the 1980s. But they have not won since 1982, despite lost finals in 1992, 2010 and 2015."
+   "en": "Four titles, three of them under Charles Gyamfi, and nine finals in total: Ghana dominated Africa from the 1960s to the 1980s. But they have not won since 1982, despite lost finals in 1992, 2010 and 2015.",
+   "sw": "Mataji manne, matatu chini ya Charles Gyamfi, na fainali tisa kwa jumla: Ghana ilitawala Afrika kuanzia miaka ya 1960 hadi 1980. Lakini haijashinda tangu 1982, licha ya kufika fainali 1992, 2010 na 2015."
   }
  },
  "za": {
   "nick": {
    "fr": "Bafana Bafana",
-   "en": "Bafana Bafana"
+   "en": "Bafana Bafana",
+   "sw": "Bafana Bafana"
   },
   "nick_why": {
    "fr": "« Les garçons, les garçons » en zoulou : un surnom affectueux donné par les supporters.",
-   "en": "'The boys, the boys' in Zulu: an affectionate nickname from the fans."
+   "en": "'The boys, the boys' in Zulu: an affectionate nickname from the fans.",
+   "sw": "«Vijana, vijana» kwa Kizulu: jina la upendo kutoka kwa mashabiki."
   },
   "titles": [
    1996
@@ -303,33 +344,39 @@
   ],
   "hist": {
    "fr": "De retour sur la scène internationale après la fin de l'apartheid, l'Afrique du Sud a gagné la CAN à domicile dès 1996, puis atteint la finale en 1998. Elle a organisé la Coupe du monde 2010.",
-   "en": "Back on the international stage after the end of apartheid, South Africa won AFCON on home soil in 1996, then reached the final again in 1998. They hosted the 2010 World Cup."
+   "en": "Back on the international stage after the end of apartheid, South Africa won AFCON on home soil in 1996, then reached the final again in 1998. They hosted the 2010 World Cup.",
+   "sw": "Baada ya kurudi katika michezo ya kimataifa baada ya ubaguzi wa rangi, Afrika Kusini ilitwaa AFCON nyumbani mwaka 1996, kisha ikafika fainali tena 1998. Iliandaa Kombe la Dunia 2010."
   }
  },
  "ke": {
   "nick": {
    "fr": "Les Harambee Stars",
-   "en": "The Harambee Stars"
+   "en": "The Harambee Stars",
+   "sw": "Harambee Stars"
   },
   "nick_why": {
    "fr": "« Harambee » veut dire « tirons ensemble » en swahili : c'est la devise nationale du Kenya, un appel à l'effort collectif.",
-   "en": "'Harambee' means 'all pull together' in Swahili: it is Kenya's national motto, a call to collective effort."
+   "en": "'Harambee' means 'all pull together' in Swahili: it is Kenya's national motto, a call to collective effort.",
+   "sw": "«Harambee» ni kaulimbiu ya taifa la Kenya: wito wa kuvuta pamoja na kushirikiana."
   },
   "titles": [],
   "finals": [],
   "hist": {
    "fr": "Le Kenya n'a jamais dépassé le premier tour de la CAN. Coorganisateur en 2027, il est qualifié d'office et jouera à domicile, à Nairobi.",
-   "en": "Kenya have never gone beyond the group stage at AFCON. As co-hosts in 2027 they qualify automatically and will play at home in Nairobi."
+   "en": "Kenya have never gone beyond the group stage at AFCON. As co-hosts in 2027 they qualify automatically and will play at home in Nairobi.",
+   "sw": "Kenya haijawahi kuvuka hatua ya makundi AFCON. Kama mwenyeji mwenza wa 2027 imefuzu moja kwa moja na itacheza nyumbani Nairobi."
   }
  },
  "ug": {
   "nick": {
    "fr": "Les Cranes",
-   "en": "The Cranes"
+   "en": "The Cranes",
+   "sw": "Korongo (The Cranes)"
   },
   "nick_why": {
    "fr": "La grue royale, oiseau national de l'Ouganda, figure au centre de son drapeau.",
-   "en": "The grey crowned crane, Uganda's national bird, sits at the centre of its flag."
+   "en": "The grey crowned crane, Uganda's national bird, sits at the centre of its flag.",
+   "sw": "Korongo mwenye taji, ndege wa taifa wa Uganda, yuko katikati ya bendera yake."
   },
   "titles": [],
   "finals": [
@@ -337,33 +384,39 @@
   ],
   "hist": {
    "fr": "Finaliste en 1978, battu par le Ghana, l'Ouganda a ensuite connu une très longue absence avant de revenir en phase finale à partir de 2017. Coorganisateur en 2027, il est qualifié d'office.",
-   "en": "Finalists in 1978, beaten by Ghana, Uganda then had a very long absence before returning to the finals from 2017. As co-hosts in 2027 they qualify automatically."
+   "en": "Finalists in 1978, beaten by Ghana, Uganda then had a very long absence before returning to the finals from 2017. As co-hosts in 2027 they qualify automatically.",
+   "sw": "Ilifika fainali 1978 na kufungwa na Ghana. Uganda ilikosekana kwa muda mrefu sana kabla ya kurudi mwaka 2017. Kama mwenyeji mwenza wa 2027 imefuzu moja kwa moja."
   }
  },
  "tz": {
   "nick": {
    "fr": "Les Taifa Stars",
-   "en": "The Taifa Stars"
+   "en": "The Taifa Stars",
+   "sw": "Taifa Stars"
   },
   "nick_why": {
    "fr": "« Taifa » veut dire « la nation » en swahili : les étoiles de la nation.",
-   "en": "'Taifa' means 'the nation' in Swahili: the stars of the nation."
+   "en": "'Taifa' means 'the nation' in Swahili: the stars of the nation.",
+   "sw": "Nyota wa taifa: jina linalowaunganisha Watanzania wote."
   },
   "titles": [],
   "finals": [],
   "hist": {
    "fr": "La Tanzanie a disputé sa première CAN en 1980 et cherche encore à franchir le premier tour. Coorganisatrice en 2027, avec le plus de villes hôtes (Dar es Salaam, Arusha, Zanzibar), elle est qualifiée d'office.",
-   "en": "Tanzania played their first AFCON in 1980 and are still trying to get past the group stage. As co-hosts in 2027, with the most host cities (Dar es Salaam, Arusha, Zanzibar), they qualify automatically."
+   "en": "Tanzania played their first AFCON in 1980 and are still trying to get past the group stage. As co-hosts in 2027, with the most host cities (Dar es Salaam, Arusha, Zanzibar), they qualify automatically.",
+   "sw": "Tanzania ilicheza AFCON yake ya kwanza mwaka 1980. Kama mwenyeji mwenza wa 2027, ikiwa na miji mingi zaidi wenyeji (Dar es Salaam, Arusha, Zanzibar), imefuzu moja kwa moja."
   }
  },
  "zm": {
   "nick": {
    "fr": "Les Chipolopolo",
-   "en": "Chipolopolo"
+   "en": "Chipolopolo",
+   "sw": "Chipolopolo"
   },
   "nick_why": {
    "fr": "« Chipolopolo » veut dire « les balles de cuivre » en bemba, en référence au cuivre, grande richesse du pays.",
-   "en": "'Chipolopolo' means 'the copper bullets' in Bemba, a reference to copper, the country's great resource."
+   "en": "'Chipolopolo' means 'the copper bullets' in Bemba, a reference to copper, the country's great resource.",
+   "sw": "«Chipolopolo» maana yake ni «risasi za shaba» kwa Kibemba, ikirejelea shaba, utajiri mkubwa wa nchi hiyo."
   },
   "titles": [
    2012
@@ -374,71 +427,84 @@
   ],
   "hist": {
    "fr": "Finaliste en 1974 et en 1994, un an seulement après le crash de l'avion de la sélection en 1993, la Zambie a enfin gagné en 2012 à Libreville, près du lieu du drame. Le titre le plus émouvant de l'histoire de la CAN.",
-   "en": "Finalists in 1974 and in 1994, just a year after the 1993 team plane crash, Zambia finally won in Libreville in 2012, near the site of the tragedy. The most emotional title in AFCON history."
+   "en": "Finalists in 1974 and in 1994, just a year after the 1993 team plane crash, Zambia finally won in Libreville in 2012, near the site of the tragedy. The most emotional title in AFCON history.",
+   "sw": "Ilifika fainali 1974 na 1994, mwaka mmoja tu baada ya ajali ya ndege ya timu mwaka 1993. Hatimaye Zambia ilishinda Libreville mwaka 2012, karibu na mahali pa msiba huo. Ni taji lenye hisia nyingi zaidi katika historia ya AFCON."
   }
  },
  "cv": {
   "nick": {
    "fr": "Les Requins bleus",
-   "en": "The Blue Sharks"
+   "en": "The Blue Sharks",
+   "sw": "Papa wa Bluu"
   },
   "nick_why": {
    "fr": "Un clin d'œil à l'océan qui entoure l'archipel et aux requins qui peuplent ses eaux.",
-   "en": "A nod to the ocean around the archipelago and the sharks in its waters."
+   "en": "A nod to the ocean around the archipelago and the sharks in its waters.",
+   "sw": "Jina linarejelea bahari inayozunguka visiwa hivyo na papa wa maji yake."
   },
   "titles": [],
   "finals": [],
   "hist": {
    "fr": "Petit pays par la population, grand par les résultats : quart de finaliste en 2013 dès sa première participation, puis de nouveau en 2023. Le Cap-Vert a aussi disputé la Coupe du monde 2026.",
-   "en": "Small in population, big in results: quarter-finalists in 2013 on their debut, and again in 2023. Cape Verde also played at the 2026 World Cup."
+   "en": "Small in population, big in results: quarter-finalists in 2013 on their debut, and again in 2023. Cape Verde also played at the 2026 World Cup.",
+   "sw": "Nchi ndogo kwa idadi ya watu, kubwa kwa matokeo: robo fainali mwaka 2013 katika mashindano yake ya kwanza, na tena 2023. Cape Verde ilicheza pia Kombe la Dunia 2026."
   }
  },
  "ga": {
   "nick": {
    "fr": "Les Panthères",
-   "en": "The Panthers"
+   "en": "The Panthers",
+   "sw": "Chui Weusi"
   },
   "nick_why": {
    "fr": "La panthère est l'animal emblème du Gabon et figure sur ses armoiries.",
-   "en": "The panther is Gabon's emblematic animal and appears on its coat of arms."
+   "en": "The panther is Gabon's emblematic animal and appears on its coat of arms.",
+   "sw": "Chui mweusi ni mnyama wa nembo ya Gabon."
   },
   "titles": [],
   "finals": [],
   "hist": {
    "fr": "Quart de finaliste en 1996 et en 2012, lors de la CAN qu'il coorganisait avec la Guinée équatoriale.",
-   "en": "Quarter-finalists in 1996 and in 2012, when they co-hosted with Equatorial Guinea."
+   "en": "Quarter-finalists in 1996 and in 2012, when they co-hosted with Equatorial Guinea.",
+   "sw": "Ilifika robo fainali 1996 na 2012, ilipokuwa mwenyeji pamoja na Guinea ya Ikweta."
   }
  },
  "bj": {
   "nick": {
    "fr": "Les Guépards",
-   "en": "The Cheetahs"
+   "en": "The Cheetahs",
+   "sw": "Duma"
   },
   "nick_why": {
    "fr": "Longtemps appelés « les Écureuils », les Béninois sont devenus « les Guépards » en 2020, un nom jugé plus conquérant.",
-   "en": "Long known as 'the Squirrels', Benin became 'the Cheetahs' in 2020, a name considered more combative."
+   "en": "Long known as 'the Squirrels', Benin became 'the Cheetahs' in 2020, a name considered more combative.",
+   "sw": "Benin iliitwa kwa muda mrefu «Kindi», kisha ikawa «Duma», jina linaloonekana kuwa la kupambana zaidi."
   },
   "titles": [],
   "finals": [],
   "hist": {
    "fr": "Le Bénin a réalisé son meilleur parcours en 2019 : quart de finale, après avoir éliminé le Maroc aux tirs au but en huitième.",
-   "en": "Benin's best run came in 2019: a quarter-final, after knocking out Morocco on penalties in the round of 16."
+   "en": "Benin's best run came in 2019: a quarter-final, after knocking out Morocco on penalties in the round of 16.",
+   "sw": "Safari bora ya Benin ilikuwa 2019: robo fainali, baada ya kuitoa Moroko kwa penalti katika hatua ya 16 bora."
   }
  },
  "ao": {
   "nick": {
    "fr": "Les Palancas Negras",
-   "en": "Palancas Negras"
+   "en": "Palancas Negras",
+   "sw": "Palancas Negras"
   },
   "nick_why": {
    "fr": "Le « palanca negra », ou hippotrague noir géant, est une antilope rare qui ne vit qu'en Angola, symbole national.",
-   "en": "The 'palanca negra', or giant sable antelope, is a rare antelope found only in Angola, a national symbol."
+   "en": "The 'palanca negra', or giant sable antelope, is a rare antelope found only in Angola, a national symbol.",
+   "sw": "«Palanca negra» ni swala mkubwa mweusi anayepatikana Angola pekee, ishara ya taifa."
   },
   "titles": [],
   "finals": [],
   "hist": {
    "fr": "Pays organisateur en 2010, l'Angola a atteint les quarts de finale à plusieurs reprises (2008, 2010, 2023).",
-   "en": "Hosts in 2010, Angola have reached the quarter-finals several times (2008, 2010, 2023)."
+   "en": "Hosts in 2010, Angola have reached the quarter-finals several times (2008, 2010, 2023).",
+   "sw": "Mwenyeji wa 2010, Angola imefika robo fainali mara kadhaa (2008, 2010, 2023)."
   }
  }
 }

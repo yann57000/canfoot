@@ -29,11 +29,11 @@ def build(E, lang, urls, base_out):
 
     def nm(t, link=True):
         fr, flag, key = quals.TEAMS.get(t, (t, "", ""))
-        s = f'{flag} {E.e(fr if lang == "fr" else t)}'
+        s = f'{flag} {E.e(quals.name(t, lang))}'
         return f'<a href="pays/{key}.html">{s}</a>' if key else s
     rows = [(g, r) for g, v in sorted(G.items()) for r in v["table"]]
     ok = lambda r: r["q"] or r["h"]
-    qual = sorted(((g, r) for g, r in rows if ok(r)), key=lambda y: quals.TEAMS.get(y[1]["team"], (y[1]["team"],))[0] if lang == "fr" else y[1]["team"])
+    qual = sorted(((g, r) for g, r in rows if ok(r)), key=lambda y: quals.name(y[1]["team"], lang))
     n = len(qual)
     ql = "".join(f'<li>{nm(r["team"])} <small>({x["host"] if r["h"] else x["grp"] + " " + g})</small></li>' for g, r in qual)
     race = ""

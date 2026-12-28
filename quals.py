@@ -35,6 +35,18 @@ TEAMS = {
     "Tunisia": ("Tunisie", "🇹🇳", "tn"), "Uganda": ("Ouganda", "🇺🇬", "ug"), "Zambia": ("Zambie", "🇿🇲", "zm"),
     "Zimbabwe": ("Zimbabwe", "🇿🇼", ""),
 }
+
+
+def name(t, lang):
+    """nom du pays dans la langue de la page"""
+    if lang == "fr":
+        return TEAMS.get(t, (t,))[0]
+    if lang == "sw":
+        import swahili
+        return swahili.NAMES.get(t, t)
+    return t
+
+
 HOSTS = {"Kenya", "Tanzania", "Uganda"}
 
 

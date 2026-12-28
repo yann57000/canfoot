@@ -29,7 +29,7 @@ def _dump(o):
 
 def nm(t, lang, flag=True):
     fr, fl, _ = quals.TEAMS.get(t, (t, "", ""))
-    return (fl + " " if flag and fl else "") + (fr if lang == "fr" else t)
+    return (fl + " " if flag and fl else "") + quals.name(t, lang)
 
 
 def _write(E, lang, urls, base_out, rel, title, desc, body, ld=None):
@@ -80,7 +80,7 @@ def live_page(E, lang, urls, base_out):
         for iso, g, m in fut:
             if iso[:10] == d:
                 hour = f'<span data-u="{iso}"></span>' if iso[11:16] not in ("", "00:00") else "<span></span>"
-                up += f'<div class="lm"><div class="h"><span><a href="eliminatoires/groupe-{g.lower()}.html">{"Groupe" if lang == "fr" else "Group"} {g}</a></span>{hour}</div><div class="r"><span>{E.e(nm(m["home"], lang))} – {E.e(nm(m["away"], lang))}</span></div></div>'
+                up += f'<div class="lm"><div class="h"><span><a href="eliminatoires/groupe-{g.lower()}.html">{ {"fr": "Groupe", "sw": "Kundi"}.get(lang, "Group") } {g}</a></span>{hour}</div><div class="r"><span>{E.e(nm(m["home"], lang))} – {E.e(nm(m["away"], lang))}</span></div></div>'
     js = ("<script>(function(){var X=" + _dump({k: x[k] for k in ("live", "next", "done", "ht", "err")}) + ",N=" + _dump(names) + ",G=" + json.dumps(lang) + ";" + FETCH +
           "function h(s){return String(s==null?'':s).replace(/[&<>\"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}"
           "function card(m){var t=m.s==='in'?'<span class=\"lv\">● '+h(m.ht?X.ht:(m.k||X.live))+'</span>':'<span>'+h(m.d.toLocaleDateString(G,{weekday:'short',day:'numeric',month:'short'}))+(m.s==='pre'?' · '+m.d.toLocaleTimeString(G,{hour:'2-digit',minute:'2-digit'}):'')+'</span>';"
@@ -130,7 +130,7 @@ CITY = {"fr": [("Nairobi, Dar es Salaam, Kampala", "Africa/Nairobi"), ("Paris, B
 def tv_page(E, lang, urls, base_out):
     x = TV[lang if lang in TV else "en"]
     K = [dt.datetime(2027, 6, 20, h, 0, tzinfo=ZoneInfo("Africa/Nairobi")) for h in (16, 20)]
-    hm = lambda t, z: (lambda l: f"{l.hour} h" if lang == "fr" else l.strftime("%-I%p").lower())(t.astimezone(ZoneInfo(z)))
+    hm = lambda t, z: (lambda l: f"{l.hour} h" if lang == "fr" else l.strftime("%H:%M") if lang == "sw" else l.strftime("%-I%p").lower())(t.astimezone(ZoneInfo(z)))
     rows = "".join(f'<tr><td>{f} {E.e(c)}</td><td><b>{E.e(t)}</b><br><small class="{"ok" if ok else "no"}">{"✓ " + x["conf"] if ok else x["wait"]}</small></td></tr>' for f, c, t, ok in x["rows"])
     ci = "".join(f"<tr><td>{E.e(n)}</td><td>{hm(K[0], z)}</td><td>{hm(K[1], z)}</td></tr>" for n, z in CITY.get(lang, CITY["en"]))
     fh, ld = _faq(E, x["q"])

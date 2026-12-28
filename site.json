@@ -5,7 +5,8 @@
  "goatcounter": "canfoot",
  "langs": [
   "fr",
-  "en"
+  "en",
+  "sw"
  ],
  "utc_offset_h": 0,
  "keep_days": 30,
@@ -30,6 +31,11 @@
     "days",
     "hours",
     "min"
+   ],
+   "sw": [
+    "siku",
+    "saa",
+    "dakika"
    ]
   }
  },
@@ -71,6 +77,28 @@
     "q": "AFCON 2027 Kenya Uganda Tanzania",
     "cat": "Hosts"
    }
+  ],
+  "sw": [
+   {
+    "q": "AFCON 2027 Taifa Stars"
+   },
+   {
+    "q": "timu ya taifa AFCON 2027 uwanja",
+    "cat": "Maandalizi"
+   },
+   {
+    "q": "Harambee Stars kocha kufuzu AFCON"
+   },
+   {
+    "q": "Kombe la Mataifa ya Afrika AFCON"
+   },
+   {
+    "q": "AFCON 2027 CAF Tanzania Kenya Uganda maandalizi",
+    "cat": "Maandalizi"
+   },
+   {
+    "q": "Taifa Stars kocha wachezaji"
+   }
   ]
  },
  "must": {
@@ -85,11 +113,21 @@
    "Africa Cup",
    "Pamoja",
    "CAF"
+  ],
+  "sw": [
+   "afcon",
+   "mataifa ya afrika",
+   "caf",
+   "pamoja",
+   "taifa stars",
+   "harambee stars",
+   "cranes"
   ]
  },
  "must_re": {
   "fr": "(?i:coupe d.afrique|pamoja|[ée]liminatoires?|\\bcan[ -]?20(?!26 handball)\\d\\d\\b(?!-am))|\\bCAN\\b",
-  "en": "(?i:afcon|africa cup|pamoja)|\\bCAF\\b"
+  "en": "(?i:afcon|africa cup|pamoja)|\\bCAF\\b",
+  "sw": "(?i)\\b(kwa|katika|dhidi|baada|kabla|timu|mechi|kocha|uwanja|viwanja|kufuzu|michuano|wachezaji|mashindano|fainali|yatoa|yatangaza|ya|wa|za|na|ni|kuwa|mpya|serikali|rais)\\b"
  },
  "block_src": [
   "Vietnam.vn",
@@ -151,6 +189,25 @@
      "pamoja",
      "ticket",
      "draw"
+    ]
+   }
+  ],
+  "sw": [
+   {
+    "n": "Kufuzu",
+    "w": [
+     "kufuzu",
+     "kundi"
+    ]
+   },
+   {
+    "n": "Maandalizi",
+    "w": [
+     "uwanja",
+     "viwanja",
+     "maandalizi",
+     "tiketi",
+     "droo"
     ]
    }
   ]
@@ -287,6 +344,72 @@
     "href": "https://xibaarfoot.live/",
     "label": "Senegal football ↗"
    }
+  ],
+  "sw": [
+   {
+    "href": "index.html",
+    "label": "Habari"
+   },
+   {
+    "href": "direct.html",
+    "label": "Mubashara"
+   },
+   {
+    "href": "eliminatoires.html",
+    "label": "Kufuzu"
+   },
+   {
+    "href": "pays-qualifies.html",
+    "label": "Zilizofuzu"
+   },
+   {
+    "href": "can-tv.html",
+    "label": "Kituo cha TV"
+   },
+   {
+    "href": "billets-visa.html",
+    "label": "Tiketi na viza"
+   },
+   {
+    "href": "pays.html",
+    "label": "Mataifa"
+   },
+   {
+    "href": "guide.html",
+    "label": "Mwongozo"
+   },
+   {
+    "href": "calendrier.html",
+    "label": "Ratiba"
+   },
+   {
+    "href": "stades.html",
+    "label": "Viwanja"
+   },
+   {
+    "href": "stars.html",
+    "label": "Nyota"
+   },
+   {
+    "href": "legends.html",
+    "label": "Magwiji"
+   },
+   {
+    "href": "palmares.html",
+    "label": "Mabingwa"
+   },
+   {
+    "href": "grands-matchs.html",
+    "label": "Mechi bora"
+   },
+   {
+    "href": "polemiques.html",
+    "label": "Mizozo"
+   },
+   {
+    "href": "https://xibaarfoot.live/",
+    "label": "Soka la Senegal ↗"
+   }
   ]
  },
  "home": {
@@ -339,11 +462,37 @@
     ]
    ],
    "extra_html": "<p style=\"margin:12px 0 0\"><a class=\"cta\" href=\"guide.html\">AFCON 2027 guide →</a></p>"
+  },
+  "sw": {
+   "title": "AFCON 2027: habari, kufuzu, nyota, viwanja | CanFoot",
+   "desc": "Habari zote za AFCON 2027 nchini Kenya, Tanzania na Uganda: mechi za kufuzu, timu, nyota, viwanja, tiketi. Husasishwa moja kwa moja.",
+   "h1": "AFCON 2027 · Pamoja",
+   "sub": "Kenya · Tanzania · Uganda — habari zote za Kombe la Mataifa ya Afrika, saa zote.",
+   "facts": [
+    [
+     "Tarehe",
+     "19 Juni – 17 Julai 2027"
+    ],
+    [
+     "Wenyeji",
+     "Kenya, Tanzania, Uganda"
+    ],
+    [
+     "Timu",
+     "Mataifa 24"
+    ],
+    [
+     "Bingwa mtetezi",
+     "Senegal 🇸🇳"
+    ]
+   ],
+   "extra_html": "<p style=\"margin:12px 0 0\"><a class=\"cta\" href=\"guide.html\">Mwongozo wa AFCON 2027 →</a></p>"
   }
  },
  "footer": {
   "fr": "CanFoot · l'actu de la CAN 2027 · Titres repris des médias, chaque article renvoie vers son site d'origine. · Nos autres sites : <a href=\"https://xibaarfoot.live/\">XibaarFoot</a> (foot sénégalais) · <a href=\"https://tennisflash.live/\">TennisFlash</a> (tennis)",
-  "en": "CanFoot · AFCON 2027 news · Headlines from the media, each article links to its original site. · Our other sites: <a href=\"https://xibaarfoot.live/\">XibaarFoot</a> (Senegal football) · <a href=\"https://tennisflash.live/en/\">TennisFlash</a> (tennis)"
+  "en": "CanFoot · AFCON 2027 news · Headlines from the media, each article links to its original site. · Our other sites: <a href=\"https://xibaarfoot.live/\">XibaarFoot</a> (Senegal football) · <a href=\"https://tennisflash.live/en/\">TennisFlash</a> (tennis)",
+  "sw": "CanFoot · habari za AFCON 2027 · Vichwa vya habari kutoka vyombo vya habari, kila makala inaelekeza kwenye tovuti yake ya asili. · Tovuti zetu nyingine: <a href=\"https://xibaarfoot.live/\">XibaarFoot</a> (soka la Senegal) · <a href=\"https://tennisflash.live/en/\">TennisFlash</a> (tenisi)"
  },
  "countries": [
   {
@@ -359,7 +508,8 @@
     "pape thiaw",
     "senegalais",
     "senegalese"
-   ]
+   ],
+   "sw": "Senegal"
   },
   {
    "k": "ma",
@@ -376,8 +526,10 @@
     "hakimi",
     "regragui",
     "ouahbi",
-    "marocains"
-   ]
+    "marocains",
+    "moroko"
+   ],
+   "sw": "Moroko"
   },
   {
    "k": "ci",
@@ -391,7 +543,8 @@
     "ivorian",
     "elephants",
     "emerse fae"
-   ]
+   ],
+   "sw": "Ivory Coast"
   },
   {
    "k": "dz",
@@ -405,7 +558,8 @@
     "algerian",
     "fennecs",
     "desert foxes"
-   ]
+   ],
+   "sw": "Algeria"
   },
   {
    "k": "cm",
@@ -418,8 +572,10 @@
     "camerounais",
     "cameroonian",
     "lions indomptables",
-    "indomitable lions"
-   ]
+    "indomitable lions",
+    "kameruni"
+   ],
+   "sw": "Kameruni"
   },
   {
    "k": "tn",
@@ -433,7 +589,8 @@
     "tunisian",
     "aigles de carthage",
     "carthage eagles"
-   ]
+   ],
+   "sw": "Tunisia"
   },
   {
    "k": "cd",
@@ -446,7 +603,8 @@
     "dr congo",
     "leopards",
     "congolais"
-   ]
+   ],
+   "sw": "DR Kongo"
   },
   {
    "k": "ml",
@@ -458,7 +616,8 @@
     "malien",
     "malian",
     "aigles du mali"
-   ]
+   ],
+   "sw": "Mali"
   },
   {
    "k": "gn",
@@ -471,7 +630,8 @@
     "syli national",
     "guineen",
     "guinean"
-   ]
+   ],
+   "sw": "Guinea"
   },
   {
    "k": "bf",
@@ -482,7 +642,8 @@
     "burkina",
     "etalons",
     "stallions"
-   ]
+   ],
+   "sw": "Burkina Faso"
   },
   {
    "k": "eg",
@@ -496,8 +657,10 @@
     "pharaohs",
     "salah",
     "egyptien",
-    "egyptian"
-   ]
+    "egyptian",
+    "misri"
+   ],
+   "sw": "Misri"
   },
   {
    "k": "ng",
@@ -509,7 +672,8 @@
     "super eagles",
     "osimhen",
     "nigerian"
-   ]
+   ],
+   "sw": "Nigeria"
   },
   {
    "k": "gh",
@@ -521,7 +685,8 @@
     "black stars",
     "ghanaian",
     "ghaneen"
-   ]
+   ],
+   "sw": "Ghana"
   },
   {
    "k": "za",
@@ -531,8 +696,10 @@
    "w": [
     "afrique du sud",
     "south africa",
-    "bafana"
-   ]
+    "bafana",
+    "afrika kusini"
+   ],
+   "sw": "Afrika Kusini"
   },
   {
    "k": "ke",
@@ -544,7 +711,8 @@
     "harambee stars",
     "nairobi",
     "kenyan"
-   ]
+   ],
+   "sw": "Kenya"
   },
   {
    "k": "ug",
@@ -556,8 +724,10 @@
     "uganda",
     "cranes",
     "kampala",
-    "ugandan"
-   ]
+    "ugandan",
+    "uganda cranes"
+   ],
+   "sw": "Uganda"
   },
   {
    "k": "tz",
@@ -571,7 +741,8 @@
     "dar es salaam",
     "tanzanian",
     "zanzibar"
-   ]
+   ],
+   "sw": "Tanzania"
   },
   {
    "k": "zm",
@@ -584,7 +755,8 @@
     "chipolopolo",
     "zambian",
     "zambien"
-   ]
+   ],
+   "sw": "Zambia"
   },
   {
    "k": "cv",
@@ -597,7 +769,8 @@
     "cape verde",
     "requins bleus",
     "blue sharks"
-   ]
+   ],
+   "sw": "Cape Verde"
   },
   {
    "k": "ga",
@@ -608,7 +781,8 @@
     "gabon",
     "pantheres",
     "panthers"
-   ]
+   ],
+   "sw": "Gabon"
   },
   {
    "k": "bj",
@@ -619,7 +793,8 @@
     "benin",
     "guepards",
     "cheetahs"
-   ]
+   ],
+   "sw": "Benin"
   },
   {
    "k": "ao",
@@ -629,7 +804,8 @@
    "w": [
     "angola",
     "palancas"
-   ]
+   ],
+   "sw": "Angola"
   }
  ],
  "country_order": {
@@ -673,6 +849,30 @@
    "cm",
    "tn",
    "cd",
+   "ml",
+   "gn",
+   "bf",
+   "cv",
+   "ga",
+   "bj",
+   "ao"
+  ],
+  "sw": [
+   "tz",
+   "ke",
+   "ug",
+   "cd",
+   "zm",
+   "za",
+   "ng",
+   "eg",
+   "ma",
+   "sn",
+   "gh",
+   "cm",
+   "ci",
+   "dz",
+   "tn",
    "ml",
    "gn",
    "bf",
