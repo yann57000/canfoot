@@ -87,8 +87,16 @@
    "CAF"
   ]
  },
- "must_re": {"fr": "(?i:coupe d.afrique|pamoja|[ée]liminatoires?|\\bcan[ -]?20(?!26 handball)\\d\\d\\b(?!-am))|\\bCAN\\b", "en": "(?i:afcon|africa cup|pamoja)|\\bCAF\\b"},
- "block_src": ["Vietnam.vn", "懂球帝", "TradingView", "Unidivers"],
+ "must_re": {
+  "fr": "(?i:coupe d.afrique|pamoja|[ée]liminatoires?|\\bcan[ -]?20(?!26 handball)\\d\\d\\b(?!-am))|\\bCAN\\b",
+  "en": "(?i:afcon|africa cup|pamoja)|\\bCAF\\b"
+ },
+ "block_src": [
+  "Vietnam.vn",
+  "懂球帝",
+  "TradingView",
+  "Unidivers"
+ ],
  "block": [
   "mini football",
   "beach soccer",
@@ -154,12 +162,24 @@
     "label": "Actu"
    },
    {
+    "href": "direct.html",
+    "label": "Direct"
+   },
+   {
     "href": "eliminatoires.html",
     "label": "Éliminatoires"
    },
    {
     "href": "pays-qualifies.html",
     "label": "Pays qualifiés"
+   },
+   {
+    "href": "can-tv.html",
+    "label": "Chaîne TV"
+   },
+   {
+    "href": "billets-visa.html",
+    "label": "Billets & visa"
    },
    {
     "href": "pays.html",
@@ -186,6 +206,10 @@
     "label": "Les légendes"
    },
    {
+    "href": "palmares.html",
+    "label": "Palmarès"
+   },
+   {
     "href": "grands-matchs.html",
     "label": "Grands matchs"
    },
@@ -204,12 +228,24 @@
     "label": "News"
    },
    {
+    "href": "direct.html",
+    "label": "Live"
+   },
+   {
     "href": "eliminatoires.html",
     "label": "Qualifiers"
    },
    {
     "href": "pays-qualifies.html",
     "label": "Qualified teams"
+   },
+   {
+    "href": "can-tv.html",
+    "label": "TV channel"
+   },
+   {
+    "href": "billets-visa.html",
+    "label": "Tickets & visas"
    },
    {
     "href": "pays.html",
@@ -234,6 +270,10 @@
    {
     "href": "legends.html",
     "label": "Legends"
+   },
+   {
+    "href": "palmares.html",
+    "label": "Winners"
    },
    {
     "href": "grands-matchs.html",

@@ -18,6 +18,8 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
+import demand
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CFG = json.load(open(os.path.join(ROOT, "site.json"), encoding="utf-8"))
 OUT = os.path.join(ROOT, "_site")
@@ -928,6 +930,7 @@ def build(offline=False):
         body = (f'<section class="hero"><h1>{e(H["h1"])}</h1><p>{e(H["sub"])}</p>{countdown(lang)}</section>'
                 + (f'<div class="facts">{facts}</div>' if facts else "")
                 + H.get("extra_html", "")
+                + demand.home(sys.modules[__name__], news, lang)
                 + une_card(news, lang)
                 + f'<h2>{L["latest"]}</h2><p class="meta">{len(news)} {L["articles"]} · {L["updated"]} <span data-upd="{NOW.isoformat()}">{NOW.astimezone(tz()):%H:%M}</span></p>{tabs}'
                 + news_list(news, lang, 250) + f'<p class="meta" style="margin-top:14px">{L["src"]}</p>' + tabs_js())
@@ -952,6 +955,7 @@ def build(offline=False):
             qualifies.build(sys.modules[__name__], lang, urls, base_out)
         except Exception as ex:
             print("   qualifiés :", ex)
+        demand.build(sys.modules[__name__], lang, urls, base_out)
         people_pages(lang, offline, urls, base_out)
         team_pages(lang, urls, base_out, news)
         with open(os.path.join(base_out, "search.json"), "w", encoding="utf-8") as f:
