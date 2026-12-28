@@ -467,7 +467,7 @@ PT = {"fr": {"stars": "Les stars de la CAN 2027", "stars_sub": "Les joueurs à s
              "others": "Les autres stars", "same": "Autres légendes"},
       "en": {"stars": "AFCON 2027 stars", "stars_sub": "The players to watch, subject to their country qualifying. Tap for the full profile and the player's latest news.",
              "legends": "AFCON legends", "legends_sub": "The players who wrote Africa Cup of Nations history, country by country. Tap to find out why they became legends.",
-             "news": "Latest news", "why": "Why he is a legend", "pal": "Honours and records", "allstars": "← All stars", "alllegends": "← All legends",
+             "news": "Latest news", "why": "Why he is a legend", "pal": "Honours and records", "star_title": "{n} · AFCON 2027 · {c}", "allstars": "← All stars", "alllegends": "← All legends",
              "others": "Other stars", "same": "More legends"}}
 
 
@@ -861,9 +861,15 @@ def quals_pages(lang, urls, base_out):
         f.write(page(lang, "eliminatoires.html", f'{L["title"]} : classements, résultats, calendrier | {name}' if lang == "fr" else f'{L["title"]}: {"msimamo, matokeo, ratiba" if lang == "sw" else "standings, results, fixtures"} | {name}',
                      L["sub"], body, "eliminatoires.html"))
     urls.append(CFG["site"] + lang_prefix(lang) + "eliminatoires.html")
-    body = f'<section class="hero"><h1>{L["btitle"]}</h1></section>{slist(top, "")}<p class="meta">{L["src"]}</p>'
+    best = [k for k, n in top if n == top[0][1]] if top else []
+    who = ", ".join(nm_ + (f" ({quals.name(tm_, lang)})" if tm_ else "") for nm_, tm_ in best[:4])
+    lead = {"fr": "{w} : meilleur{s} buteur{s} des éliminatoires de la CAN 2027 avec {g} buts. Le classement complet, mis à jour automatiquement.",
+            "sw": "{w} anaongoza kwa mabao {g} katika mechi za kufuzu AFCON 2027. Orodha kamili, inasasishwa moja kwa moja."}.get(
+                lang, "{w} top{x} the AFCON 2027 qualifiers scoring chart with {g} goals. Full list, updated automatically.").format(
+                w=who, g=top[0][1], s="s" if len(best) > 1 else "", x="" if len(best) > 1 else "s") if best else L["btitle"]
+    body = f'<section class="hero"><h1>{L["btitle"]}</h1><p>{e(lead)}</p></section>{slist(top, "")}<p class="meta">{L["src"]}</p>'
     with open(os.path.join(base_out, "buteurs.html"), "w", encoding="utf-8") as f:
-        f.write(page(lang, "buteurs.html", f'{L["btitle"]} | {name}', L["btitle"], body, "eliminatoires.html"))
+        f.write(page(lang, "buteurs.html", f'{L["btitle"]} | {name}', lead, body, "eliminatoires.html"))
     urls.append(CFG["site"] + lang_prefix(lang) + "buteurs.html")
     os.makedirs(os.path.join(base_out, "eliminatoires"), exist_ok=True)
     for gname, g in sorted(G.items()):
@@ -982,6 +988,11 @@ def build(offline=False):
             f.write(CFG["cname"] + "\n")
     open(os.path.join(OUT, ".nojekyll"), "w").close()
     pwa_files()
+    try:
+        import seo
+        seo.finish(OUT, CFG["site"], CFG["name"], DATA, NOW, CFG["langs"][0])
+    except Exception as ex:
+        print("   seo :", ex)
     if CFG.get("social") and not offline:
         try:
             sys.path.insert(0, ROOT)

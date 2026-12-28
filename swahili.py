@@ -10,7 +10,7 @@ UI = {"q": "Tafuta mchezaji, nchi, habari…", "pages": "Kurasa", "news": "Habar
       "ago": ["sasa hivi", "dakika {} zilizopita", "saa {} zilizopita"], "kind": {"stars": "Nyota", "legends": "Gwiji", "pays": "Nchi", "": "Ukurasa"}, "une": "Habari kuu", "media": "vyombo vya habari vinaizungumzia"}
 PT = {"stars": "Nyota wa AFCON 2027", "stars_sub": "Wachezaji wa kutazama, iwapo nchi zao zitafuzu. Gusa uone wasifu kamili na habari mpya za mchezaji.", "legends": "Magwiji wa AFCON",
       "legends_sub": "Wachezaji walioandika historia ya Kombe la Mataifa ya Afrika, nchi kwa nchi. Gusa ujue kwa nini ni magwiji.", "news": "Habari mpya", "why": "Kwa nini ni gwiji", "pal": "Mafanikio na rekodi",
-      "allstars": "← Nyota wote", "alllegends": "← Magwiji wote", "others": "Nyota wengine", "same": "Magwiji zaidi", "leg_title": "{n}: gwiji wa AFCON · {c}"}
+      "star_title": "{n}: nyota wa AFCON 2027 · {c}", "allstars": "← Nyota wote", "alllegends": "← Magwiji wote", "others": "Nyota wengine", "same": "Magwiji zaidi", "leg_title": "{n}: gwiji wa AFCON · {c}"}
 QT = {"title": "Mechi za kufuzu AFCON 2027", "sub": "Msimamo, matokeo, ratiba na wafungaji wa makundi yote 12, vinasasishwa moja kwa moja.", "qual": "Zilizofuzu tayari", "hosts": "mwenyeji", "groups": "Makundi 12", "group": "Kundi",
       "next": "Mechi zijazo", "last": "Matokeo ya karibuni", "scorers": "Wafungaji bora", "allscorers": "Wafungaji wote →", "see": "Ukurasa wa kundi →", "res": "Matokeo", "up": "Zijazo", "goals": "mabao",
       "rule": "Timu 2 za juu za kila kundi zinafuzu. Katika makundi ya Kenya, Tanzania na Uganda (zimefuzu kama wenyeji), ni timu moja tu bora isiyo mwenyeji inayofuzu. Raundi za mwisho: mwishoni mwa Machi 2027.",
