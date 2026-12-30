@@ -501,6 +501,7 @@ def people_pages(lang, offline, urls, base_out):
         keys = "".join(f"<li>{e(k)}</li>" for k in p["keys"][lang])
         body = (f'<section class="hero"><div class="ph">{avatar(p)}<div><h1>{e(p["name"])}</h1><p>{p["flag"]} {e(p["country"][lang])} · {e(p["role"][lang])}</p></div></div>'
                 f'<ul class="keys">{keys}</ul></section><article class="art"><p>{e(p["bio"][lang])}</p></article>'
+                + (_xb(lang, "star") if p["flag"] == "🇸🇳" else "") +
                 f'<h2>{L["news"]}</h2>{news_list(news, lang, 25)}<h2>{L["others"]}</h2><div class="grid">{others}</div>'
                 f'<p><a href="../stars.html">{L["allstars"]}</a></p>')
         rel = f'stars/{p["slug"]}.html'
@@ -529,6 +530,7 @@ def people_pages(lang, offline, urls, base_out):
         more = "".join(card(q, f'{q["slug"]}.html', q["country"][lang], root0 + "../") for q in same[:6])
         body = (f'<section class="hero"><div class="ph">{avatar(p)}<div><h1>{e(p["name"])}</h1><p>{p["flag"]} {e(p["country"][lang])} · {e(p["era"])}</p></div></div>{picture(p, root0 + "../", lang)}</section>'
                 f'<article class="art"><h2>{L["why"]}</h2><p>{e(p["why"][lang])}</p>{video(p, lang)}<h2>{L["pal"]}</h2><ul class="pal">{pal}</ul></article>'
+                + (_xb(lang, "legende") if p["flag"] == "🇸🇳" else "") +
                 f'<h2>{L["same"]}</h2><div class="grid">{more}</div><p><a href="../legends.html">{L["alllegends"]}</a></p>')
         rel = f'legends/{p["slug"]}.html'
         with open(os.path.join(base_out, rel), "w", encoding="utf-8") as f:
@@ -625,6 +627,7 @@ def team_pages(lang, urls, base_out, news):
                 + (f'<h2>{L["stars"]}</h2><div class="grid">{"".join(lk(p, "stars") for p in stars)}</div>' if stars else "")
                 + (f'<h2>{L["leg"]}</h2><div class="grid">{"".join(lk(p, "legends") for p in legs)}</div>' if legs else "")
                 + team_quals(k, lang)
+                + (_xb(lang, "senegal") if k == "sn" else "")
                 + f'<h2>{L["news"]}</h2>{news_list(mine, lang)}<p><a href="../pays.html">{L["all"]}</a></p>')
         rel = f"pays/{k}.html"
         title = (f'{cname} à la CAN : surnom ({t["nick"][lang]}), palmarès, histoire | {name}' if lang == "fr"
@@ -781,6 +784,16 @@ def une_card(news, lang):
     d = dt.datetime.fromisoformat(n["d"]).astimezone(tz())
     return (f'<a class="une" href="{e(n["u"])}" target="_blank" rel="noopener"><span class="kick"><i></i>{U["une"]}</span>'
             f'<span class="un">{k} {U["media"]}</span><span class="ut">{e(n["t"])}</span><span class="ub">{e(n["s"])} · {d:%H:%M}</span></a>')
+
+
+def _xb(lang, place):
+    """encadré XibaarFoot (foot sénégalais et gambien)"""
+    try:
+        import xibaar
+        return xibaar.block(lang, place)
+    except Exception as ex:
+        print("   xibaar (encadré) :", repr(ex)[:160])
+        return ""
 
 
 def _home_extra(lang):
@@ -951,6 +964,11 @@ def build(offline=False):
         swahili.install(sys.modules[__name__])
     global OFFLINE
     OFFLINE = offline
+    try:                                               # derniers articles de XibaarFoot pour l'encadré (xibaar.py)
+        import xibaar
+        xibaar.update(DATA, offline, UA)
+    except Exception as ex:
+        print("   xibaar :", repr(ex)[:160])
     import shutil
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
@@ -990,6 +1008,7 @@ def build(offline=False):
                 + demand.home(sys.modules[__name__], news, lang)
                 + _home_extra(lang)
                 + une_card(news, lang)
+                + _xb(lang, "accueil")
                 + f'<h2>{L["latest"]}</h2><p class="meta">{len(news)} {L["articles"]} · {L["updated"]} <span data-upd="{NOW.isoformat()}">{NOW.astimezone(tz()):%H:%M}</span></p>{tabs}'
                 + news_list(news, lang, 250) + f'<p class="meta" style="margin-top:14px">{L["src"]}</p>' + tabs_js())
         with open(os.path.join(base_out, "index.html"), "w", encoding="utf-8") as f:
