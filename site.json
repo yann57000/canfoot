@@ -223,12 +223,20 @@
     "label": "Direct"
    },
    {
+    "href": "buzz.html",
+    "label": "Buzz-o-mètre"
+   },
+   {
     "href": "eliminatoires.html",
     "label": "Éliminatoires"
    },
    {
     "href": "pays-qualifies.html",
     "label": "Pays qualifiés"
+   },
+   {
+    "href": "chances-qualification-can-2027.html",
+    "label": "Qui ira à la CAN ?"
    },
    {
     "href": "can-tv.html",
@@ -289,12 +297,20 @@
     "label": "Live"
    },
    {
+    "href": "buzz.html",
+    "label": "Buzz-o-meter"
+   },
+   {
     "href": "eliminatoires.html",
     "label": "Qualifiers"
    },
    {
     "href": "pays-qualifies.html",
     "label": "Qualified teams"
+   },
+   {
+    "href": "chances-qualification-can-2027.html",
+    "label": "Who will qualify?"
    },
    {
     "href": "can-tv.html",
@@ -355,12 +371,20 @@
     "label": "Mubashara"
    },
    {
+    "href": "buzz.html",
+    "label": "Buzz-o-meter"
+   },
+   {
     "href": "eliminatoires.html",
     "label": "Kufuzu"
    },
    {
     "href": "pays-qualifies.html",
     "label": "Zilizofuzu"
+   },
+   {
+    "href": "chances-qualification-can-2027.html",
+    "label": "Nani atafuzu?"
    },
    {
     "href": "can-tv.html",

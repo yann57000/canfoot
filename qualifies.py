@@ -37,17 +37,23 @@ def build(E, lang, urls, base_out):
     n = len(qual)
     ql = "".join(f'<li>{nm(r["team"])} <small>({x["host"] if r["h"] else x["grp"] + " " + g})</small></li>' for g, r in qual)
     race = ""
+    S = E._qsim(G) if hasattr(E, "_qsim") else None
     for g, v in sorted(G.items()):
         alive = [r for r in v["table"] if not ok(r) and not r["e"]]
         if alive:
             li = ""
             for r in alive:
                 left = sum(1 for m in v["matches"] if m["hs"] is None and r["team"] in (m["home"], m["away"]))
-                li += f'<li><b>{nm(r["team"])}</b> · {x["pts"].format(p=r["pts"], m=r["pts"] + 3 * left)} · {x["left"].format(n=left)}</li>'
+                ch = ""
+                if S and r["team"] in S["teams"]:
+                    import qualsim
+                    ch = f' · <a href="{qualsim.PAGE}">🔮 {qualsim.pct_txt(S["teams"][r["team"]]["pct"])}</a>'
+                li += f'<li><b>{nm(r["team"])}</b> · {x["pts"].format(p=r["pts"], m=r["pts"] + 3 * left)} · {x["left"].format(n=left)}{ch}</li>'
             race += f'<h3><a href="eliminatoires/groupe-{g.lower()}.html">{x["grp"]} {g}</a></h3><ul>{li}</ul>'
     out = " ".join(f'<span class="chip">{nm(r["team"])}</span>' for g, r in rows if r["e"] and not ok(r))
     body = (f'<section class="hero"><h1>{x["h1"]}</h1><p>{x["lead"].format(n=n, r=24 - n)}</p></section>'
-            f'<article class="art"><h2>{x["q"]} ({n}/24)</h2><ol>{ql}</ol>'
+            + (E._qsim_teaser(lang, G, "") if hasattr(E, "_qsim_teaser") else "")
+            + f'<article class="art"><h2>{x["q"]} ({n}/24)</h2><ol>{ql}</ol>'
             + (f'<h2>{x["race"]}</h2>{race}' if race else "") + (f'<h2>{x["out"]}</h2><p class="chips">{out}</p>' if out else "")
             + f'<p><a href="eliminatoires.html"><b>{x["full"]}</b></a></p><p class="meta">{x["note"]}</p></article>')
     with open(os.path.join(base_out, FN), "w", encoding="utf-8") as f:

@@ -242,7 +242,7 @@ def crumbs(lang, rel):
         sec = SECTIONS.get(rel.split("/")[0])
         if sec:
             out.append((nav.get(sec, sec), sec))
-    elif rel in ("buteurs.html",):
+    elif rel in ("buteurs.html", "chances-qualification-can-2027.html"):
         out.append((nav.get("eliminatoires.html", ""), "eliminatoires.html"))
     return out
 
@@ -570,8 +570,27 @@ def team_quals(key, lang):
             if lang == "sw":
                 st = f"Nafasi ya {pos}"
             return (f'<h2>{head} · <a href="../eliminatoires/groupe-{gname.lower()}.html">{L["group"]} {gname}</a></h2>'
-                    f'<p class="meta">{st} · {r["pts"]} {"pointi" if lang == "sw" else "pts"} · {r["w"]}-{r["d"]}-{r["l"]}{" · ✅ " + L["q"] if r["q"] else ""}</p><table class="st">{rows}</table>')
+                    f'<p class="meta">{st} · {r["pts"]} {"pointi" if lang == "sw" else "pts"} · {r["w"]}-{r["d"]}-{r["l"]}{" · ✅ " + L["q"] if r["q"] else ""}</p><table class="st">{rows}</table>'
+                    + _qsim_line(lang, Q, en))
     return ""
+
+
+def _qsim(G):
+    """Simulation « Qui ira à la CAN ? » (qualsim.py), calculée une fois par passage ; None si indisponible."""
+    try:
+        import qualsim
+        return qualsim.simulate(G) if G else None
+    except Exception as ex:
+        print("   qui ira à la CAN :", repr(ex)[:200])
+        return None
+
+
+def _qsim_line(lang, Q, team):
+    try:
+        import qualsim
+        return qualsim.team_line(lang, _qsim(Q.get("groups")), team)
+    except Exception:
+        return ""
 
 
 def team_pages(lang, urls, base_out, news):
@@ -764,6 +783,22 @@ def une_card(news, lang):
             f'<span class="un">{k} {U["media"]}</span><span class="ut">{e(n["t"])}</span><span class="ub">{e(n["s"])} · {d:%H:%M}</span></a>')
 
 
+def _home_extra(lang):
+    """Accueil : encadrés « Qui ira à la CAN ? » et Buzz-o-mètre (calculés sur les données du passage précédent si besoin)."""
+    out = ""
+    try:
+        G = json.load(open(os.path.join(DATA, "quals.json"), encoding="utf-8")).get("groups")
+        out += _qsim_teaser(lang, G, "")
+    except (OSError, ValueError):
+        pass
+    try:
+        import buzz
+        out += buzz.teaser(lang)
+    except Exception:
+        pass
+    return out
+
+
 def pwa_files():
     m = {"name": CFG["name"], "short_name": CFG["name"], "lang": CFG["langs"][0], "start_url": "/?src=app", "scope": "/", "display": "standalone",
          "background_color": CFG["colors"]["bg"], "theme_color": CFG["colors"]["bg"],
@@ -852,6 +887,7 @@ def quals_pages(lang, urls, base_out):
                     for gname, g in sorted(G.items()))
     body = (f'<section class="hero"><h1>{L["title"]}</h1><p>{L["sub"]}</p></section>'
             f'<article class="art"><p>{L["rule"]}</p><h2>{L["qual"]} ({len(qualified)})</h2><p class="chips">{qual_html}</p></article>'
+            + _qsim_teaser(lang, G, "")
             + (f'<h2>{L["next"]}</h2><ul class="ml">{"".join(mrow(m, "", False, gname) for gname, m in fut[:12])}</ul>' if fut else "")
             + f'<h2>{L["groups"]}</h2><div class="ggrid">{cards}</div>'
             + f'<h2>{L["last"]}</h2><ul class="ml">{"".join(mrow(m, "", True, gname) for gname, m in past[:12])}</ul>'
@@ -880,7 +916,7 @@ def quals_pages(lang, urls, base_out):
         gsc = sorted(gsc, key=lambda kv: (-kv[1], kv[0][0]))
         teams_ = ", ".join(quals.name(r["team"], lang) for r in g["table"])
         body = (f'<section class="hero"><h1>{L["title"]} · {L["group"]} {gname}</h1><p>{e(teams_)}</p></section>'
-                f'<div class="gcard">{table(g, "../")}</div>'
+                f'<div class="gcard">{table(g, "../")}</div>' + _qsim_teaser(lang, G, "../")
                 + (f'<h2>{L["up"]}</h2><ul class="ml">{"".join(mrow(m, "../") for m in up_)}</ul>' if up_ else "")
                 + f'<h2>{L["res"]}</h2><ul class="ml">{"".join(mrow(m, "../", True) for m in res) or L["nomatch"]}</ul>'
                 + (f'<h2>{L["scorers"]}</h2>{slist(gsc, "../")}' if gsc else "")
@@ -893,6 +929,15 @@ def quals_pages(lang, urls, base_out):
             f.write(page(lang, rel, f'{L["title"]} · {L["group"]} {gname} : {teams_} | {name}', f'{L["group"]} {gname} : {teams_}. {L["sub"]}', body, "eliminatoires.html", ld=ev))
         urls.append(CFG["site"] + lang_prefix(lang) + rel)
     return Q
+
+
+def _qsim_teaser(lang, G, depth):
+    try:
+        import qualsim
+        h = qualsim.teaser(lang, _qsim(G))
+        return h.replace('href="', f'href="{depth}', 1) if h else ""
+    except Exception:
+        return ""
 
 
 OFFLINE = False
@@ -943,6 +988,7 @@ def build(offline=False):
                 + (f'<div class="facts">{facts}</div>' if facts else "")
                 + H.get("extra_html", "")
                 + demand.home(sys.modules[__name__], news, lang)
+                + _home_extra(lang)
                 + une_card(news, lang)
                 + f'<h2>{L["latest"]}</h2><p class="meta">{len(news)} {L["articles"]} · {L["updated"]} <span data-upd="{NOW.isoformat()}">{NOW.astimezone(tz()):%H:%M}</span></p>{tabs}'
                 + news_list(news, lang, 250) + f'<p class="meta" style="margin-top:14px">{L["src"]}</p>' + tabs_js())
@@ -967,6 +1013,19 @@ def build(offline=False):
             qualifies.build(sys.modules[__name__], lang, urls, base_out)
         except Exception as ex:
             print("   qualifiés :", ex)
+        G = (QDATA[lang] or {}).get("groups")
+        try:
+            import qualsim
+            if lang == CFG["langs"][0] and G:   # chances 1-N-2 gardées AVANT chaque match (jamais recalculées après coup)
+                qualsim.track_predictions(G, _qsim(G), DATA)
+            qualsim.build_page(sys.modules[__name__], lang, urls, base_out, G)
+        except Exception as ex:
+            print("   qui ira à la CAN :", repr(ex)[:300])
+        try:
+            import buzz
+            buzz.build_page(sys.modules[__name__], lang, urls, base_out)
+        except Exception as ex:
+            print("   buzz-o-mètre :", repr(ex)[:300])
         demand.build(sys.modules[__name__], lang, urls, base_out)
         people_pages(lang, offline, urls, base_out)
         team_pages(lang, urls, base_out, news)
@@ -988,6 +1047,20 @@ def build(offline=False):
             f.write(CFG["cname"] + "\n")
     open(os.path.join(OUT, ".nojekyll"), "w").close()
     pwa_files()
+    try:                                      # réseaux : « Qui ira à la CAN ? » après chaque journée, Buzz-o-mètre le lundi midi
+        import qualsim
+        G = (QDATA.get(CFG["langs"][0]) or {}).get("groups")
+        if G:
+            qualsim.auto(sys.modules[__name__], G)
+        import buzz
+        buzz.auto(sys.modules[__name__])
+    except Exception as ex:
+        print("   publications programmées :", repr(ex)[:300])
+    try:
+        import qualsim
+        qualsim.copy_cards(sys.modules[__name__])
+    except Exception as ex:
+        print("   visuels réseaux :", ex)
     try:
         import seo
         seo.finish(OUT, CFG["site"], CFG["name"], DATA, NOW, CFG["langs"][0])
