@@ -1,0 +1,64 @@
+{
+ "ts": "2027-01-01T22:49:28+00:00",
+ "site": {
+  "erreur": "GOATCOUNTER_TOKEN ou SITE_GC absent"
+ },
+ "meta": {
+  "instagram_abonnes": 0,
+  "instagram_posts": 4,
+  "instagram_posts_recents": [
+   {
+    "date": "2027-01-01T20:31:51+0000",
+    "type": "REELS",
+    "texte": "🔥 SÉNÉGAL 🇸🇳 – MAROC 🇲🇦 : LA FINALE QUI A DURÉ DIX MOIS\n\n⏱️ 90e+8 : penalty pour le Maroc ",
+    "likes": 0,
+    "commentaires": 0,
+    "lien": "https://www.instagram.com/reel/DhqqpJ0icbA/",
+    "insights_erreur": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtr"
+   },
+   {
+    "date": "2027-01-01T19:35:38+0000",
+    "type": "REELS",
+    "texte": "🎬 Cameroun – Sénégal, finale 2002 : 0-0 (3-2 tab)\n\nLe choc des deux meilleures générations",
+    "likes": 0,
+    "commentaires": 0,
+    "lien": "https://www.instagram.com/reel/DhqkNY-vRwR/",
+    "insights_erreur": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtr"
+   },
+   {
+    "date": "2027-01-01T19:34:15+0000",
+    "type": "FEED",
+    "texte": "🔥 SÉNÉGAL 🇸🇳 – MAROC 🇲🇦 : LA FINALE QUI A DURÉ DIX MOIS\n\n⏱️ 90e+8 : penalty pour le Maroc ",
+    "likes": 0,
+    "commentaires": 0,
+    "lien": "https://www.instagram.com/p/DhqkF9Ij6M7/",
+    "insights_erreur": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtr"
+   },
+   {
+    "date": "2027-01-01T12:07:21+0000",
+    "type": "REELS",
+    "texte": "🧠 QUIZ — Combien de CAN a gagné : Côte d'Ivoire ?\n\nA. 2\nB. 3\nC. 4\n\nLa réponse est sur la f",
+    "likes": 0,
+    "commentaires": 0,
+    "lien": "https://www.instagram.com/reel/Dhpw6DBpO4j/",
+    "insights_erreur": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtr"
+   }
+  ],
+  "facebook_abonnes": 0,
+  "facebook_erreur": "{\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https:\\/\\/developers.facebook.com\\/docs\\/apps\\/review\\/login-permissions#manage-pages and https:\\/\\/developers.facebook.com\\/docs\\/apps\\/review\\/feature#re"
+ },
+ "tiktok": {
+  "compte_erreur": "{\"error\":{\"code\":\"scope_not_authorized\",\"message\":\"The user did not authorize the scope required for completing this request.\",\"log_id\":\"20270101224931B02C2E0486BEFFECAA30\"},\"data\":{}} (autorisation user.info.stats nécessaire)",
+  "videos_erreur": "HTTP 401 video/list/?fields=id,title,create_time,view_count,like_count,comment_count,share_count,duration,share_url : {\"data\":{},\"error\":{\"code\":\"scope_not_authorized\",\"message\":\"The user did not authorize the scope required for completing this request.\",\"log_id\":\"202701012249317C352527D72715045D99\" (autorisation video.list nécessaire)"
+ },
+ "history": [
+  {
+   "jour": "2027-01-01",
+   "visites_24h": null,
+   "instagram_abonnes": 0,
+   "facebook_abonnes": 0,
+   "tiktok_abonnes": null,
+   "tiktok_likes": null
+  }
+ ]
+}
