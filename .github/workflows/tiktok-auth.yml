@@ -46,7 +46,7 @@ jobs:
       - name: Enregistrer les jetons chiffrés
         run: |
           git config user.name "canfoot-bot"
-          git config user.email "robot@canfoot.live.live"
+          git config user.email "canfoot-bot@users.noreply.github.com"
           [ -f data/tiktok_auth.json ] || exit 0
           git add data/tiktok_auth.json
           git diff --cached --quiet && exit 0
