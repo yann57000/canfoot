@@ -34,7 +34,7 @@ BG, W, GOLD = (11, 37, 69), (255, 255, 255), (242, 193, 78)
 
 # nation : (nom, prénom elle, prénom lui, couleurs du maillot)
 NATIONS = {
-    "senegal": ("Sénégal", "Ndèye", "Pape", [(0, 133, 63), (253, 239, 66), (227, 27, 35)]),
+    "senegal": ("Sénégal", "Ndèye", "Alioune", [(0, 133, 63), (253, 239, 66), (227, 27, 35)]),
     "maroc": ("Maroc", "Salma", "Youssef", [(193, 39, 45), (0, 98, 51)]),
     "egypte": ("Égypte", "Nour", "Karim", [(206, 17, 38), (255, 255, 255), (20, 20, 20)]),
     "nigeria": ("Nigeria", "Chioma", "Tunde", [(0, 135, 81), (255, 255, 255)]),
