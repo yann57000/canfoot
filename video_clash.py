@@ -12,7 +12,7 @@ script.json : {"a": "senegal-f", "b": "maroc-h",          # les deux supporters 
                "moods": {"a": "moqueur", "b": "depite"},  # facultatif : UNE expression par supporter pour toute la vidéo
                "episode": "SÉNÉGAL–MAROC" (facultatif),
                "scenes": [{"slide": 1, "who": "a", "text": "…"}, {"slide": 2, "who": "b", "text": "…"}, …]}
-"slide" = diapo static/social_special/<slug>-0N.jpg (ou <slug>-r0N.jpg avec "slide_prefix": "r" : diapos reel au texte plus gros, conseillé) ; "who" = "a" ou "b" ; "sec" facultatif (5 s par défaut, 4,5 s minimum).
+"slide" = diapo static/social_special/<slug>-0N.jpg (ou, conseillé, <slug>-r0N.jpg avec "slide_prefix": "r" : diapos reel 1080x900, texte très gros, sans zone vide) ; "who" = "a" ou "b" ; "sec" facultatif (5 s par défaut, 4,5 s minimum).
 Bulles : personnages/bulles/<nation>-<f|h>[_<mood>].png (carrés, visage centré). Si l'image manque : pastille aux couleurs du pays.
 Texte des bulles : une réplique parlée qui COMPLÈTE la diapo, jamais la copie du texte de la diapo.
 Sortie : static/social_special/<slug>-reel.mp4 (30 i/s, H.264, sans son), fondu enchaîné de 0,6 s entre les scènes.
@@ -33,10 +33,11 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 FD = os.path.join(ROOT, "fonts")
 W0, H0 = 1080, 1920
 BG, W, GOLD = (11, 37, 69), (255, 255, 255), (242, 193, 78)
-# zone sûre : diapo 770x962 en haut, les deux supporters de part et d'autre de la bulle juste dessous
-SX, SY, SW, SH = 115, 150, 770, 962
-D, CY = 140, 1240
-AX, BX = 190, 800            # centres des deux cercles (a à gauche, b à droite)
+# zone sûre : diapo reel 1080x900 affichée en 960x800 pleine largeur en haut (les boutons TikTok ne couvrent que la moitié basse à droite),
+# les deux supporters de part et d'autre de la bulle juste dessous, rien d'important sous y=1345
+SX, SY, SW, SH = 60, 220, 960, 800
+D, CY = 160, 1175
+AX, BX = 145, 795            # centres des deux cercles (a à gauche, b à droite)
 
 # nation : (nom, prénom elle, prénom lui, couleurs du maillot)
 NATIONS = {
@@ -123,10 +124,10 @@ def main(slug, script_path):
         text = s["text"].replace(" :", "\u00a0:").replace(" ?", "\u00a0?").replace(" !", "\u00a0!")
         tmpd = ImageDraw.Draw(Image.new("RGB", (10, 10)))
         BW = (BX - D // 2 - 24) - (AX + D // 2 + 24) - 52       # largeur utile du texte dans la bulle
-        ft = font("b", 32)
+        ft = font("b", 36)
         lines = wrap(tmpd, text, ft, BW)
         if len(lines) > 4:
-            ft = font("b", 28)
+            ft = font("b", 31)
             lines = wrap(tmpd, text, ft, BW)
         lh = int(ft.size * 1.28)
         N = int(max(float(s.get("sec", 5)), 4.5) * 30)
