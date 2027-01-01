@@ -1,0 +1,4 @@
+{
+ "_aide": "Publications réseaux des articles maison de CanFoot (rédaction automatique). Chaque post : id, not_before (ISO), wait_url, et carousel [{image}], story, reel (chemins sous static/), ig, fb, first_comment. done: true = ignoré par Instagram/Facebook (envoi TikTok seulement). Les visuels sont dans static/social_special/.",
+ "posts": []
+}

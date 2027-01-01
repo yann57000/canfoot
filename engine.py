@@ -979,6 +979,14 @@ def build(offline=False):
     urls = []
     for lang in CFG["langs"]:
         news = update_news(lang, offline)
+        try:                                           # articles maison (articles.py) en tête du fil, sujets qui buzzent (trends.py)
+            import articles
+            if lang == "fr":
+                import trends
+                trends.write(news, NOW, DATA)
+            news = articles.merge(sys.modules[__name__], news, lang)
+        except Exception as ex:
+            print("   articles :", repr(ex)[:200])
         if lang == CFG.get("social", {}).get("lang", CFG["langs"][0]):
             MAIN_NEWS[:] = news
         L = T.get(lang, T["en"])
@@ -1046,6 +1054,11 @@ def build(offline=False):
         except Exception as ex:
             print("   buzz-o-mètre :", repr(ex)[:300])
         demand.build(sys.modules[__name__], lang, urls, base_out)
+        try:
+            import articles
+            articles.build(sys.modules[__name__], lang, urls, base_out)
+        except Exception as ex:
+            print("   pages articles :", repr(ex)[:300])
         people_pages(lang, offline, urls, base_out)
         team_pages(lang, urls, base_out, news)
         with open(os.path.join(base_out, "search.json"), "w", encoding="utf-8") as f:

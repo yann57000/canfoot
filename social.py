@@ -723,13 +723,15 @@ def _err(ex):
 
 
 def publish_special():
-    """Publications préparées par le robot (data/social_auto.json : « Qui ira à la CAN ? », Buzz-o-mètre),
+    """Publications préparées par le robot (data/social_auto.json : « Qui ira à la CAN ? », Buzz-o-mètre)
+    et par la rédaction automatique (social_special.json : articles maison, vidéos clash),
     chacune à partir de son heure (not_before) et seulement quand la page et les visuels sont en ligne (wait_url).
     Chaque étape (Facebook, carrousel, commentaire, story, reel) n'est faite qu'une fois : suivi dans data/social.json."""
     tok, page, ig = (os.environ.get(k, "").strip() for k in ("FB_PAGE_TOKEN", "FB_PAGE_ID", "IG_USER_ID"))
     if not tok or not page:
         return
-    posts = load(os.path.join(ROOT, "data", "social_auto.json"), {}).get("posts", [])
+    posts = (load(os.path.join(ROOT, "data", "social_auto.json"), {}).get("posts", [])
+             + load(os.path.join(ROOT, "social_special.json"), {}).get("posts", []))   # + publications des articles maison (tâche programmée)
     if not posts:
         return
     st = load(STATE, {})

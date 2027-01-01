@@ -1,0 +1,89 @@
+"""Sujets qui buzzent sur CanFoot : un même pays / joueur / sujet repris par plusieurs médias différents en peu de temps.
+
+Utilisé par la rédaction automatique (tâche programmée) pour choisir le sujet de l'article maison.
+engine.py écrit data/trends.json à chaque passage (actu en français, 12 dernières heures).
+Seuls des comptages et des titres de presse : aucune affirmation inventée."""
+import datetime as dt
+import json
+import os
+import re
+import unicodedata
+from collections import defaultdict
+
+STOP = set("""le la les un une des du de d l au aux et ou en sur pour par avec sans dans chez son sa ses leur leurs ce cet cette ces qui que quoi
+dont il elle ils elles on nous vous je tu est sont a ont fait faire va vont plus moins tres pas ne n se s y mais car donc or ni comme apres avant
+contre entre lors face fin debut deja encore toujours tout tous toute toutes nouveau nouvelle grand grande gros premier premiere derniere dernier
+officiel officielle video photos photo exclusif urgent direct live breaking mercato football foot match matchs equipe club clubs saison but buts
+victoire defaite nul coupe journee can cdm caf fifa afrique africain africaine africaines africains nations eliminatoires qualifications
+janvier fevrier mars avril mai juin juillet aout septembre octobre novembre decembre lundi mardi mercredi jeudi vendredi samedi dimanche
+voici quand comment pourquoi selon annonce reaction reagit sort sortie retour arrivee depart joueur joueurs entraineur coach selectionneur
+pamoja the and of for with total""".split())
+
+
+def _n(s):
+    return unicodedata.normalize("NFD", s).encode("ascii", "ignore").decode()
+
+
+def _cands(title):
+    """Noms propres probables : suites de mots à majuscule (1 à 3 mots)."""
+    words = re.findall(r"[A-ZÀ-Ý][\wÀ-ÿ'’-]+(?:\s+(?:[A-ZÀ-Ý][\wÀ-ÿ'’-]+))*", title)
+    out = set()
+    for w in words:
+        parts = [p for p in w.split() if _n(p).lower().strip("'’") not in STOP and len(p) > 2]
+        for k in range(len(parts)):
+            for L in (1, 2, 3):
+                g = " ".join(parts[k:k + L])
+                if len(g) >= 4 and len(g.split()) == L:
+                    out.add(g)
+    return out
+
+
+def detect(store, now, hours=12, min_src=3, top=6):
+    """store : actus du site (t = titre, u = lien, s = média, d = date ISO)."""
+    since = now - dt.timedelta(hours=hours)
+    agg = defaultdict(lambda: {"src": set(), "items": []})
+    for n in store:
+        if n.get("s") == "CanFoot":
+            continue
+        try:
+            d = dt.datetime.fromisoformat(n["d"])
+        except Exception:
+            continue
+        if d < since:
+            continue
+        for c in _cands(n["t"]):
+            k = _n(c).lower()
+            agg[k]["src"].add(n["s"])
+            agg[k]["items"].append(n)
+            agg[k].setdefault("label", c)
+    res = []
+    for k, v in agg.items():
+        ns = len(v["src"])
+        if ns < min_src:
+            continue
+        rec = sum(1 for n in v["items"] if dt.datetime.fromisoformat(n["d"]) > now - dt.timedelta(hours=3))
+        score = ns * 2 + rec + len(v["items"]) * 0.5 + len(k.split()) * 0.8
+        res.append({"key": k, "label": v["label"], "sources": ns, "count": len(v["items"]), "recent": rec, "score": round(score, 1),
+                    "items": sorted(v["items"], key=lambda x: x["d"], reverse=True)[:6]})
+    res.sort(key=lambda x: -x["score"])
+    out, used = [], []
+    for r in res:                      # pas de doublon (« Salah » et « Mohamed Salah »)
+        if any(r["key"] in u or u in r["key"] for u in used):
+            continue
+        if any(set(i["u"] for i in r["items"]) <= set(i["u"] for i in o["items"]) for o in out):
+            continue
+        used.append(r["key"])
+        out.append(r)
+        if len(out) >= top:
+            break
+    return out
+
+
+def write(store, now, data_dir):
+    rows = detect(store, now)
+    out = [{"key": r["key"], "label": r["label"], "sources": r["sources"], "count": r["count"], "recent": r["recent"], "score": r["score"],
+            "titles": [i["t"] for i in r["items"]], "medias": sorted({i["s"] for i in r["items"]}), "urls": [i["u"] for i in r["items"]]}
+           for r in rows]
+    with open(os.path.join(data_dir, "trends.json"), "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    return out
