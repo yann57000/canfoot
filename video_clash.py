@@ -11,6 +11,7 @@ script.json : {"a": "senegal-f", "b": "maroc-h",          # les deux supporters 
                "scenes": [{"slide": 1, "who": "a", "text": "…"}, {"slide": 2, "who": "b", "text": "…"}, …]}
 "slide" = diapo static/social_special/<slug>-0N.jpg ; "who" = "a" ou "b" ; "sec" facultatif (5 s par défaut, 4,5 s minimum).
 Bulles : personnages/bulles/<nation>-<f|h>[_<mood>].png (carrés, visage centré). Si l'image manque : pastille aux couleurs du pays.
+Texte des bulles : une réplique parlée qui COMPLÈTE la diapo, jamais la copie du texte de la diapo.
 Sortie : static/social_special/<slug>-reel.mp4 (30 i/s, H.264, sans son), fondu enchaîné de 0,6 s entre les scènes.
 """
 import json
