@@ -9,3 +9,5 @@ Humeurs : (aucune) = neutre, `moqueur`, `depite`.
 
 Règles : on se chambre sur le foot (palmarès, résultats, derniers duels), jamais sur les origines, les cultures ou le physique ;
 aucun personnage ne doit ressembler à un joueur ou à une personne connue ; mention « Contenu généré par IA » dans chaque vidéo.
+
+Visages disponibles (janv. 2027) : senegal (f, h + moqueur, depite), maroc (f, h), cote-divoire (f, h + moqueur, depite), tunisie (f + moqueur, depite ; h + depite).
