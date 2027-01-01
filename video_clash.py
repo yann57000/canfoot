@@ -39,8 +39,8 @@ BG, W, GOLD = (11, 37, 69), (255, 255, 255), (242, 193, 78)
 # zone sûre : diapo reel 1080x900 affichée en 960x800 pleine largeur en haut (les boutons TikTok ne couvrent que la moitié basse à droite),
 # les deux supporters de part et d'autre de la bulle juste dessous, rien d'important sous y=1345
 SX, SY, SW, SH = 60, 220, 960, 800
-D, CY = 160, 1175
-AX, BX = 145, 795            # centres des deux cercles (a à gauche, b à droite)
+D, CY = 190, 1180
+AX, BX = 150, 800            # centres des deux cercles (a à gauche, b à droite)
 
 # nation : (nom, prénom elle, prénom lui, couleurs du maillot)
 NATIONS = {
