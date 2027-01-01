@@ -3,7 +3,7 @@
 articles.json (à la racine) : {"articles": [ … ]}, le plus récent en tête. Chaque article :
   slug, date (ISO +00:00), cat, kicker, title, seo_title, chapo, img (nom du visuel dans static/articles/, sans extension, .jpg + .webp),
   img_alt, img_cap, credit, players, nations (ex. ["Sénégal", "Maroc"]), éventuellement serie / episode,
-  body : blocs ["p", texte], ["h2", intertitre], ["ul", [éléments]] ; **gras** autorisé.
+  body : blocs ["p", texte], ["h2", intertitre], ["ul", [éléments]] ; **gras** et [texte](../page.html) autorisés.
 Chaque article devient une page articles/<slug>.html (version française), entre dans le sitemap
 et apparaît en tête du fil d'actu (média « CanFoot »)."""
 import datetime as dt
@@ -30,7 +30,9 @@ def _e(s):
 
 
 def _md(s):
-    return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", _e(s))
+    """**gras** et [texte](lien) : liens internes vers les autres pages de CanFoot (garder le lecteur sur le site)."""
+    s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", _e(s))
+    return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', s)
 
 
 def url(E, a):
@@ -51,7 +53,7 @@ def merge(E, news, lang):
 
 CSS = """<style>.art .k{font:800 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#1d4e89}
 .art h1{font:800 34px/1.1 'Inter Tight',Inter,sans-serif;margin:8px 0 12px}.art .ch{font-size:18px;line-height:1.55;font-weight:600;color:#2c3b4f;margin:0 0 12px}
-.art .mt{font-size:13px;color:#56657a;margin-bottom:14px}.art figure{margin:0 0 6px}.art figure img{display:block;width:100%;border-radius:16px}
+.art .mt{font-size:13px;color:#56657a;margin-bottom:14px}.art figure{margin:0 0 6px}.art figure img{display:block;width:100%;height:auto;border-radius:16px}
 .art .cap{font-size:13px;color:#56657a;margin:6px 2px 18px}.art h2{margin-top:28px}.art p,.art li{font-size:17px;line-height:1.7}
 .art ul.li{padding-left:20px}.art ul.li li{margin-bottom:6px}.art .ser{display:inline-block;background:#f2c14e;color:#0b2545;font:800 12px Inter,sans-serif;padding:4px 10px;border-radius:8px;margin-left:8px}</style>"""
 
