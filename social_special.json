@@ -208,6 +208,22 @@
    "not_before": "2027-01-01T18:44:03+00:00",
    "wait_url": "https://canfoot.live/legends.html",
    "reel": "social_special/senegal-plus-grand-lion-histoire-mane-diouf-bocande-reel.mp4"
+  },
+  {
+   "id": "senegal-plus-grand-lion-histoire-mane-diouf-bocande-tiktok-v2",
+   "_note": "Version TikTok sans la mention « Contenu généré par IA » (étiquette activée à la publication), envoi immédiat en brouillon.",
+   "done": true,
+   "not_before": "2027-01-01T19:53:01+00:00",
+   "wait_url": "https://canfoot.live/legends.html",
+   "reel": "social_special/senegal-plus-grand-lion-histoire-mane-diouf-bocande-reel.mp4"
+  },
+  {
+   "id": "ahmed-hassan-mister-can-legende-pharaons-egypte-tiktok-v2",
+   "_note": "Version TikTok sans la mention « Contenu généré par IA » (étiquette activée à la publication), envoi immédiat en brouillon.",
+   "done": true,
+   "not_before": "2027-01-01T19:53:01+00:00",
+   "wait_url": "https://canfoot.live/articles/ahmed-hassan-mister-can-legende-pharaons-egypte.html",
+   "reel": "social_special/ahmed-hassan-mister-can-legende-pharaons-egypte-reel.mp4"
   }
  ]
 }

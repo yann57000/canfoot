@@ -4,7 +4,7 @@ sur la fierté culturelle (cuisine, musique, ambiance des supporters…) avec af
 Jamais de moquerie sur les origines, l'ethnie, la religion, la politique, le physique, la pauvreté ; on célèbre ce que chacun aime chez lui.
 Pour les formats non-clash (légende, star, info, prono), on peut prendre la femme et l'homme d'une même nation (ex. "cote-divoire-f" et "cote-divoire-h").
 
-Les supporters sont des personnages VIRTUELS (images IA, inventés) : la vidéo affiche discrètement « Contenu généré par IA ».
+Les supporters sont des personnages VIRTUELS (images IA, inventés) : la vidéo Instagram affiche discrètement « Contenu généré par IA » ; la version TikTok (<slug>-reel-tiktok.mp4) ne l'affiche pas, car l'étiquette IA de TikTok est activée à la publication.
 
   python3 video_clash.py <slug> <script.json>
 
@@ -136,7 +136,6 @@ def main(slug, script_path):
             im = Image.new("RGB", (W0, H0), BG)
             im.paste(sl, (SX, SY))
             d = ImageDraw.Draw(im)
-            d.text((SX + 4, SY + SH + 6), "Contenu généré par IA", font=font("s", 19), fill=(120, 138, 160))
             if sc.get("episode"):
                 f2 = font("x", 28)
                 tw = d.textlength(sc["episode"], font=f2)
@@ -182,9 +181,17 @@ def main(slug, script_path):
             last = im
             n += 1
         prev = last
-    out = os.path.join(ROOT, "static", "social_special", f"{slug}-reel.mp4")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "30", "-i", f"{tmp}/f%04d.jpg", "-c:v", "libx264",
-                    "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-an", out], check=True)
+    # deux versions (demande de Yann) : <slug>-reel.mp4 avec la mention « Contenu généré par IA » (Instagram/Facebook),
+    # <slug>-reel-tiktok.mp4 sans la mention (sur TikTok, l'étiquette IA est activée à la publication) ; tiktok.py prend la seconde.
+    base = os.path.join(ROOT, "static", "social_special", f"{slug}-reel")
+    enc = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-an"]
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "30", "-i", f"{tmp}/f%04d.jpg"] + enc + [base + "-tiktok.mp4"], check=True)
+    ov = Image.new("RGBA", (W0, H0), (0, 0, 0, 0))
+    ImageDraw.Draw(ov).text((SX + 4, SY + SH + 6), "Contenu généré par IA", font=font("s", 19), fill=(120, 138, 160))
+    ov.save(f"{tmp}/ia.png")
+    out = base + ".mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "30", "-i", f"{tmp}/f%04d.jpg", "-i", f"{tmp}/ia.png",
+                    "-filter_complex", "[0][1]overlay=0:0"] + enc + [out], check=True)
     shutil.rmtree(tmp)
     print(out, n / 30, "s")
 
