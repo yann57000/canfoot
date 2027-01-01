@@ -787,7 +787,9 @@ def une_card(news, lang):
 
 
 def _xb(lang, place):
-    """encadré XibaarFoot (foot sénégalais et gambien)"""
+    """encadré XibaarFoot (foot sénégalais et gambien) : retiré à la demande de Yann (trop voyant).
+    XibaarFoot reste accessible par l'onglet discret « Foot sénégalais ↗ » du menu (site.json, nav)."""
+    return ""
     try:
         import xibaar
         return xibaar.block(lang, place)
