@@ -16,6 +16,8 @@ script.json : {"a": "senegal-f", "b": "maroc-h",          # les deux supporters 
 Bulles : personnages/bulles/<nation>-<f|h>[_<mood>].png (carrés, visage centré). Si l'image manque : pastille aux couleurs du pays.
 Texte des bulles : une réplique parlée qui COMPLÈTE la diapo, jamais la copie du texte de la diapo.
 Sortie : static/social_special/<slug>-reel.mp4 (30 i/s, H.264, sans son), fondu enchaîné de 0,6 s entre les scènes.
+Cadrage « zone sûre » TikTok/Reels : tout tient dans x 110-880 et y 130-1345 (bords rognés sur les téléphones allongés,
+boutons J'aime/Commentaires à droite, légende et lieu en bas).
 """
 import json
 import math
@@ -31,6 +33,10 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 FD = os.path.join(ROOT, "fonts")
 W0, H0 = 1080, 1920
 BG, W, GOLD = (11, 37, 69), (255, 255, 255), (242, 193, 78)
+# zone sûre : diapo 700x875 en haut, les deux supporters de part et d'autre de la bulle juste dessous
+SX, SY, SW, SH = 145, 180, 700, 875
+D, CY = 140, 1200
+AX, BX = 190, 800            # centres des deux cercles (a à gauche, b à droite)
 
 # nation : (nom, prénom elle, prénom lui, couleurs du maillot)
 NATIONS = {
@@ -107,33 +113,33 @@ def main(slug, script_path):
     F = {s: face(sc[s], moods.get(s)) for s in ("a", "b")}
     tmp = tempfile.mkdtemp()
     n, prev, last, FADE = 0, None, None, 18
-    D = 176
-    pos = {"a": (60 + D // 2, 1345 + D // 2), "b": (W0 - 60 - D // 2, 1345 + D // 2)}
+    pos = {"a": (AX, CY), "b": (BX, CY)}
     for s in sc["scenes"]:
         slide = Image.open(os.path.join(ROOT, "static", "social_special", f"{slug}-{int(s['slide']):02d}.jpg")).convert("RGB")
-        sl = slide.resize((960, 1200), Image.LANCZOS)
+        sl = slide.resize((SW, SH), Image.LANCZOS)
         who = s.get("who", "a")
         other = "b" if who == "a" else "a"
         text = s["text"].replace(" :", "\u00a0:").replace(" ?", "\u00a0?").replace(" !", "\u00a0!")
         tmpd = ImageDraw.Draw(Image.new("RGB", (10, 10)))
-        ft = font("b", 38)
-        lines = wrap(tmpd, text, ft, 600)
-        if len(lines) > 3:
-            ft = font("b", 32)
-            lines = wrap(tmpd, text, ft, 600)
+        BW = (BX - D // 2 - 24) - (AX + D // 2 + 24) - 52       # largeur utile du texte dans la bulle
+        ft = font("b", 32)
+        lines = wrap(tmpd, text, ft, BW)
+        if len(lines) > 4:
+            ft = font("b", 28)
+            lines = wrap(tmpd, text, ft, BW)
         lh = int(ft.size * 1.28)
         N = int(max(float(s.get("sec", 5)), 4.5) * 30)
         for i in range(N):
             t_ = i / 30.0
             im = Image.new("RGB", (W0, H0), BG)
-            im.paste(sl, (60, 110))
+            im.paste(sl, (SX, SY))
             d = ImageDraw.Draw(im)
-            d.text((34, 40), "Contenu généré par IA", font=font("s", 19), fill=(120, 138, 160))
+            d.text((SX + 4, SY + SH + 6), "Contenu généré par IA", font=font("s", 19), fill=(120, 138, 160))
             if sc.get("episode"):
                 f2 = font("x", 28)
                 tw = d.textlength(sc["episode"], font=f2)
-                d.rounded_rectangle([W0 - 30 - tw - 30, 34, W0 - 30, 78], 10, fill=GOLD)
-                d.text((W0 - 30 - tw - 15, 40), sc["episode"], font=f2, fill=BG)
+                d.rounded_rectangle([SX + SW - tw - 30, SY - 52, SX + SW, SY - 8], 10, fill=GOLD)
+                d.text((SX + SW - tw - 15, SY - 46), sc["episode"], font=f2, fill=BG)
             # les deux supporters : celui qui parle « pop », l'autre reste en retrait
             k = min(1.0, t_ / 0.6)
             pop = 0.7 + 0.3 * k + 0.08 * math.sin(math.pi * k) if k < 1 else 1.0
@@ -142,7 +148,7 @@ def main(slug, script_path):
                 speak = sd == who
                 dd = int(D * pop) if speak else int(D * 0.72)
                 circle(im, F[sd], cx, cy, dd, GOLD if speak else (90, 110, 140), dim=not speak)
-                f2 = font("x", 22)
+                f2 = font("x", 19)
                 lab = f"{P[sd]['prenom']} · {P[sd]['nation']}"
                 tw = d.textlength(lab, font=f2)
                 c0 = P[sd]["cols"][0]
@@ -157,11 +163,11 @@ def main(slug, script_path):
             y0 = cy - h // 2
             fill = W if who == "a" else GOLD
             if who == "a":
-                x0, x1 = 270 + off, W0 - 60 - int(D * 0.72) - 24
+                x0, x1 = AX + D // 2 + 24 + off, BX - D // 2 - 24
                 d.rounded_rectangle([x0, y0, x1, y0 + h], 26, fill=fill)
                 d.polygon([(x0 + 2, cy - 18), (x0 + 2, cy + 18), (x0 - 28, cy + 4)], fill=fill)
             else:
-                x0, x1 = 60 + int(D * 0.72) + 24, W0 - 270 - off
+                x0, x1 = AX + D // 2 + 24, BX - D // 2 - 24 - off
                 d.rounded_rectangle([x0, y0, x1, y0 + h], 26, fill=fill)
                 d.polygon([(x1 - 2, cy - 18), (x1 - 2, cy + 18), (x1 + 28, cy + 4)], fill=fill)
             y = y0 + 20
