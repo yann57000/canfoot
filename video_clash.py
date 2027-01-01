@@ -12,7 +12,7 @@ script.json : {"a": "senegal-f", "b": "maroc-h",          # les deux supporters 
                "moods": {"a": "moqueur", "b": "depite"},  # facultatif : UNE expression par supporter pour toute la vidéo
                "episode": "SÉNÉGAL–MAROC" (facultatif),
                "scenes": [{"slide": 1, "who": "a", "text": "…"}, {"slide": 2, "who": "b", "text": "…"}, …]}
-"slide" = diapo static/social_special/<slug>-0N.jpg ; "who" = "a" ou "b" ; "sec" facultatif (5 s par défaut, 4,5 s minimum).
+"slide" = diapo static/social_special/<slug>-0N.jpg (ou <slug>-r0N.jpg avec "slide_prefix": "r" : diapos reel au texte plus gros, conseillé) ; "who" = "a" ou "b" ; "sec" facultatif (5 s par défaut, 4,5 s minimum).
 Bulles : personnages/bulles/<nation>-<f|h>[_<mood>].png (carrés, visage centré). Si l'image manque : pastille aux couleurs du pays.
 Texte des bulles : une réplique parlée qui COMPLÈTE la diapo, jamais la copie du texte de la diapo.
 Sortie : static/social_special/<slug>-reel.mp4 (30 i/s, H.264, sans son), fondu enchaîné de 0,6 s entre les scènes.
@@ -33,9 +33,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 FD = os.path.join(ROOT, "fonts")
 W0, H0 = 1080, 1920
 BG, W, GOLD = (11, 37, 69), (255, 255, 255), (242, 193, 78)
-# zone sûre : diapo 700x875 en haut, les deux supporters de part et d'autre de la bulle juste dessous
-SX, SY, SW, SH = 145, 180, 700, 875
-D, CY = 140, 1200
+# zone sûre : diapo 770x962 en haut, les deux supporters de part et d'autre de la bulle juste dessous
+SX, SY, SW, SH = 115, 150, 770, 962
+D, CY = 140, 1240
 AX, BX = 190, 800            # centres des deux cercles (a à gauche, b à droite)
 
 # nation : (nom, prénom elle, prénom lui, couleurs du maillot)
@@ -115,7 +115,8 @@ def main(slug, script_path):
     n, prev, last, FADE = 0, None, None, 18
     pos = {"a": (AX, CY), "b": (BX, CY)}
     for s in sc["scenes"]:
-        slide = Image.open(os.path.join(ROOT, "static", "social_special", f"{slug}-{int(s['slide']):02d}.jpg")).convert("RGB")
+        pre = sc.get("slide_prefix", "")                # ex. "r" : diapos spéciales reel <slug>-r0N.jpg, au texte plus gros
+        slide = Image.open(os.path.join(ROOT, "static", "social_special", f"{slug}-{pre}{int(s['slide']):02d}.jpg")).convert("RGB")
         sl = slide.resize((SW, SH), Image.LANCZOS)
         who = s.get("who", "a")
         other = "b" if who == "a" else "a"
