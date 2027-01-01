@@ -1,5 +1,8 @@
 """Vidéo « Le clash CanFoot » (1080x1920) : les diapos de l'article au centre, et en petite annexe deux supporters
-de deux nations qui se chambrent en bulles de BD, sur de vrais faits de foot (jamais sur les origines, les cultures ou le physique).
+de deux nations qui se chambrent en bulles de BD : sur le foot (vrais faits : palmarès, duels, stars) ou, pour les clashs « fun »,
+sur la fierté culturelle (cuisine, musique, ambiance des supporters…) avec affection et sans stéréotype.
+Jamais de moquerie sur les origines, l'ethnie, la religion, la politique, le physique, la pauvreté ; on célèbre ce que chacun aime chez lui.
+Pour les formats non-clash (légende, star, info, prono), on peut prendre la femme et l'homme d'une même nation (ex. "cote-divoire-f" et "cote-divoire-h").
 
 Les supporters sont des personnages VIRTUELS (images IA, inventés) : la vidéo affiche discrètement « Contenu généré par IA ».
 
