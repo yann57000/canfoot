@@ -3,7 +3,7 @@
 articles.json (à la racine) : {"articles": [ … ]}, le plus récent en tête. Chaque article :
   slug, date (ISO +00:00), cat, kicker, title, seo_title, chapo, img (nom du visuel dans static/articles/, sans extension, .jpg + .webp),
   img_alt, img_cap, credit, players, nations (ex. ["Sénégal", "Maroc"]), éventuellement serie / episode,
-  body : blocs ["p", texte], ["h2", intertitre], ["ul", [éléments]] ; **gras** autorisé.
+  body : blocs ["p", texte], ["h2", intertitre], ["ul", [éléments]] ; **gras** et [texte](../page.html) autorisés.
 Chaque article devient une page articles/<slug>.html (version française), entre dans le sitemap
 et apparaît en tête du fil d'actu (média « CanFoot »)."""
 import datetime as dt
@@ -30,7 +30,9 @@ def _e(s):
 
 
 def _md(s):
-    return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", _e(s))
+    """**gras** et [texte](lien) : liens internes vers les autres pages de CanFoot (garder le lecteur sur le site)."""
+    s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", _e(s))
+    return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', s)
 
 
 def url(E, a):
