@@ -2,6 +2,94 @@
  "_aide": "Articles rédigés par CanFoot (rédaction automatique). Voir l'en-tête de articles.py pour le format. Images dans static/articles/ (.jpg + .webp, même nom).",
  "articles": [
   {
+   "slug": "herve-renard-legende-can-ou-surcote-cote-d-ivoire-elephants",
+   "date": "2027-01-01T20:58:58+00:00",
+   "cat": "Débat",
+   "format": "debat",
+   "kicker": "Débat · Côte d'Ivoire",
+   "title": "Hervé Renard, légende de la CAN ou sélectionneur surcoté ? Les Éléphants ont fait leur choix",
+   "seo_title": "Hervé Renard Côte d'Ivoire : légende de la CAN (Zambie 2012, Côte d'Ivoire 2015) ou surcoté ? Le débat, son bilan et ses échecs",
+   "chapo": "Revenu sur le banc des Éléphants onze ans après le sacre de 2015, Hervé Renard vise une troisième CAN. Record unique ou CV plein de trous : on a pesé les arguments des deux camps.",
+   "img": "herve-renard-legende-can-ou-surcote-cote-d-ivoire-elephants",
+   "img_alt": "Visuel CanFoot : Hervé Renard, légende de la CAN ou sélectionneur surcoté, débat Côte d'Ivoire",
+   "img_cap": "Hervé Renard a remporté la CAN avec la Zambie en 2012 et la Côte d'Ivoire en 2015.",
+   "credit": "CanFoot",
+   "players": [
+    "Hervé Renard",
+    "Emerse Faé"
+   ],
+   "nations": [
+    "Côte d'Ivoire"
+   ],
+   "body": [
+    [
+     "p",
+     "Le 4 août 2026, la Fédération ivoirienne a annoncé le retour d'**Hervé Renard** sur le banc des **Éléphants**, onze ans après le sacre de 2015. Objectif affiché : une troisième CAN pour lui, au Kenya, en Tanzanie et en Ouganda. Pour certains, c'est le retour d'un sorcier. Pour d'autres, celui d'un coach qui vit sur deux exploits. Alors, légende de la CAN ou sélectionneur surcoté ? On vous donne les arguments des deux camps."
+    ],
+    [
+     "h2",
+     "Le camp « légende » : deux CAN, deux pays, un record unique"
+    ],
+    [
+     "ul",
+     [
+      "**Le seul** sélectionneur à avoir gagné la CAN avec deux pays différents : la Zambie en 2012, la Côte d'Ivoire en 2015.",
+      "**2012, le conte de fées** : avec une Zambie que personne n'attendait, il bat… les Éléphants en finale, aux tirs au but (8-7), à Libreville.",
+      "**2015, la délivrance** : il offre enfin la deuxième étoile à la Côte d'Ivoire, face au Ghana, au bout d'une séance de tirs au but interminable (9-8).",
+      "**Des coups d'éclat hors d'Afrique** : le Maroc qualifié pour le Mondial 2018, vingt ans après sa dernière participation, puis l'Arabie saoudite qui bat l'Argentine 2-1 au Mondial 2022. Cette Argentine finira championne du monde.",
+      "**Un meneur d'hommes** : ceux qui l'ont côtoyé vantent son talent pour piquer l'orgueil de ses joueurs, idéal sur un tournoi court."
+     ]
+    ],
+    [
+     "h2",
+     "Le camp « surcoté » : un CV plein de trous"
+    ],
+    [
+     "ul",
+     [
+      "**En club, ça coince** : Sochaux relégué en 2014, puis un licenciement à Lille en novembre 2015, avec seulement 13 points en 13 journées.",
+      "**Des sorties de route en sélection** : l'Angola en 2010 (trois matchs, aucune victoire), la Zambie éliminée dès le premier tour de la CAN 2013 alors qu'elle était tenante du titre, et le Maroc sorti par le Bénin en huitièmes de la CAN 2019.",
+      "**Une année 2026 agitée** : limogé par l'Arabie saoudite le 17 avril, à deux mois du Mondial qu'il avait pourtant qualifié, puis appelé en urgence par la Tunisie pendant le tournoi, avec deux défaites avant sa démission.",
+      "**Le poids de l'héritage** : son prédécesseur Emerse Faé venait de mener les Éléphants en phase à élimination directe du Mondial, une première en quatre participations."
+     ]
+    ],
+    [
+     "h2",
+     "Depuis son retour : le terrain a commencé à répondre"
+    ],
+    [
+     "p",
+     "En éliminatoires, les chiffres plaident pour lui : **trois victoires et un nul** en quatre matchs, 10 points et la première place du groupe C. Il y a eu le 2-0 d'entrée contre le Ghana, un succès 2-0 en Somalie, puis une victoire 2-1 et un nul 2-2 face à la Gambie. La qualification n'est pas encore mathématique : rendez-vous en mars au Ghana, puis contre la Somalie à domicile. Pour suivre ce groupe, voyez nos pages [éliminatoires](../eliminatoires.html)."
+    ],
+    [
+     "p",
+     "**Notre avis :** légende de la CAN, oui, sans discussion. Aucun autre sélectionneur n'a gagné le trophée avec deux pays, et ses deux titres ont été arrachés dans des matchs à couper le souffle. Coach universel, en revanche, non : en club et sur la durée, son bilan est beaucoup plus irrégulier. Mais Renard est un spécialiste des tournois courts, des groupes soudés et des nuits de tirs au but. Bonne nouvelle pour les Éléphants : la CAN 2027, c'est exactement son terrain de jeu."
+    ],
+    [
+     "h2",
+     "À vous de juger"
+    ],
+    [
+     "p",
+     "Hervé Renard, légende de la CAN ou sélectionneur surcoté ? Et le voyez-vous offrir une troisième étoile à la Côte d'Ivoire en juillet ? Dites-le-nous en commentaire sur nos réseaux."
+    ],
+    [
+     "h2",
+     "Sources"
+    ],
+    [
+     "ul",
+     [
+      "Al Jazeera : Ivory Coast reappoint Herve Renard for attempt at repeat of AFCON title",
+      "AllAfrica : Côte d'Ivoire, Hervé Renard de retour au pays, le sorcier blanc revient",
+      "Wikipedia : Hervé Renard (parcours d'entraîneur)",
+      "DH Les Sports+ : Hervé Renard, le faiseur de miracles, raconté par ceux qui l'ont connu",
+      "CanFoot : classement et résultats du groupe C des éliminatoires de la CAN 2027"
+     ]
+    ]
+   ]
+  },
+  {
    "slug": "can-2028-pays-hote-candidats-maroc-ethiopie-afrique-du-sud",
    "date": "2027-01-01T20:55:52+00:00",
    "cat": "Organisation",

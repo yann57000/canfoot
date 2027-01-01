@@ -12,6 +12,9 @@ script.json : {"a": "senegal-f", "b": "maroc-h",          # les deux supporters 
                "moods": {"a": "moqueur", "b": "depite"},  # facultatif : UNE expression par supporter pour toute la vidéo
                "episode": "SÉNÉGAL–MAROC" (facultatif),
                "scenes": [{"slide": 1, "who": "a", "text": "…"}, {"slide": 2, "who": "b", "text": "…"}, …]}
+Mode « diapos » (demande de Yann) : {"mode": "diapos", "slide_prefix": "r", "scenes": [{"slide": 1}, {"slide": 2}, …]} : seulement les diapos,
+sans supporters ni bulles. À utiliser pour les formats informatifs (info, organisation, légende, star, stars-pays, pronos) ;
+automatique si aucun des deux supporters n'a encore de visage dans personnages/bulles/. Les dialogues sont réservés aux clashs et débats.
 "slide" = diapo static/social_special/<slug>-0N.jpg (ou, conseillé, <slug>-r0N.jpg avec "slide_prefix": "r" : diapos reel 1080x900, texte très gros, sans zone vide) ; "who" = "a" ou "b" ; "sec" facultatif (5 s par défaut, 4,5 s minimum).
 Bulles : personnages/bulles/<nation>-<f|h>[_<mood>].png (carrés, visage centré). Si l'image manque : pastille aux couleurs du pays.
 Texte des bulles : une réplique parlée qui COMPLÈTE la diapo, jamais la copie du texte de la diapo.
@@ -107,11 +110,22 @@ def circle(im, img, cx, cy, dd, ring, dim=False):
     ImageDraw.Draw(im).ellipse([cx - dd // 2 - 4, cy - dd // 2 - 4, cx + dd // 2 + 4, cy + dd // 2 + 4], outline=ring, width=6)
 
 
+def has_face(key):
+    return bool(key) and os.path.exists(os.path.join(ROOT, "personnages", "bulles", f"{key}.png"))
+
+
 def main(slug, script_path):
+    global SX, SY
     sc = json.load(open(script_path, encoding="utf-8"))
-    P = {s: who_info(sc[s]) for s in ("a", "b")}
-    moods = sc.get("moods", {})
-    F = {s: face(sc[s], moods.get(s)) for s in ("a", "b")}
+    # mode « diapos » (demande de Yann) : pas de dialogue pour les posts informatifs (info, organisation, légende, star, pronos…)
+    # ni quand les supporters n'ont pas encore de visage : seulement les diapos, plus grandes, centrées dans la zone sûre.
+    diapos = sc.get("mode") == "diapos" or not (has_face(sc.get("a")) or has_face(sc.get("b")))
+    if diapos:
+        SX, SY = 60, 330
+        P = F = {}
+    else:
+        P = {s: who_info(sc[s]) for s in ("a", "b")}
+        F = {s: face(sc[s], sc.get("moods", {}).get(s)) for s in ("a", "b")}
     tmp = tempfile.mkdtemp()
     n, prev, last, FADE = 0, None, None, 18
     pos = {"a": (AX, CY), "b": (BX, CY)}
@@ -120,8 +134,7 @@ def main(slug, script_path):
         slide = Image.open(os.path.join(ROOT, "static", "social_special", f"{slug}-{pre}{int(s['slide']):02d}.jpg")).convert("RGB")
         sl = slide.resize((SW, SH), Image.LANCZOS)
         who = s.get("who", "a")
-        other = "b" if who == "a" else "a"
-        text = s["text"].replace(" :", "\u00a0:").replace(" ?", "\u00a0?").replace(" !", "\u00a0!")
+        text = s.get("text", "").replace(" :", "\u00a0:").replace(" ?", "\u00a0?").replace(" !", "\u00a0!")
         tmpd = ImageDraw.Draw(Image.new("RGB", (10, 10)))
         BW = (BX - D // 2 - 24) - (AX + D // 2 + 24) - 52       # largeur utile du texte dans la bulle
         ft = font("b", 36)
@@ -141,6 +154,13 @@ def main(slug, script_path):
                 tw = d.textlength(sc["episode"], font=f2)
                 d.rounded_rectangle([SX + SW - tw - 30, SY - 52, SX + SW, SY - 8], 10, fill=GOLD)
                 d.text((SX + SW - tw - 15, SY - 46), sc["episode"], font=f2, fill=BG)
+            if diapos:
+                if prev is not None and i < FADE:
+                    im = Image.blend(prev, im, (i + 1) / (FADE + 1))
+                im.save(f"{tmp}/f{n:04d}.jpg", quality=88)
+                last = im
+                n += 1
+                continue
             # les deux supporters : celui qui parle « pop », l'autre reste en retrait
             k = min(1.0, t_ / 0.6)
             pop = 0.7 + 0.3 * k + 0.08 * math.sin(math.pi * k) if k < 1 else 1.0
