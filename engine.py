@@ -247,6 +247,16 @@ def crumbs(lang, rel):
     return out
 
 
+TT_SVG = ('<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.5v13.6a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.5 6.5 0 1 0 5.5 6.4V8.7a8 8 0 0 0 4.6 1.5V6.7a4.6 4.6 0 0 1-4.6-4.7Z"/></svg>')
+
+
+def tiktok_link(cls, text=""):
+    """Lien vers le compte TikTok (adresse dans site.json, clé « tiktok ») ; rien si la clé est absente."""
+    if not CFG.get("tiktok"):
+        return ""
+    return f'<a class="{cls}" href="{e(CFG["tiktok"])}" target="_blank" rel="noopener" aria-label="TikTok {e(CFG["name"])}">{TT_SVG}{text}</a>'
+
+
 def page(lang, rel, title, desc, body, active="", ld=None, og=None):
     """rel : chemin de la page depuis la racine de la langue (index.html, stars.html…)."""
     c = CFG["colors"]
@@ -275,7 +285,8 @@ def page(lang, rel, title, desc, body, active="", ld=None, og=None):
     if rel == "index.html":
         graph += [{"@type": "WebSite", "@id": base + "#site", "name": CFG["name"], "url": base, "inLanguage": lang,
                    "potentialAction": {"@type": "SearchAction", "target": base + lang_prefix(lang) + "?q={q}", "query-input": "required name=q"}},
-                  {"@type": "Organization", "@id": base + "#org", "name": CFG["name"], "url": base, "logo": base + "icon-512.png"}]
+                  {"@type": "Organization", "@id": base + "#org", "name": CFG["name"], "url": base, "logo": base + "icon-512.png",
+                   **({"sameAs": [CFG["tiktok"]]} if CFG.get("tiktok") else {})}]
     ldtag = f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)}</script>' if graph else ""
     nav = "".join(f'<a{" class=on" if it["href"] == active else ""} href="{it["href"] if it["href"].startswith("http") else sub + (it["href"] if it["href"] != "index.html" else "./")}">{e(it["label"])}</a>'
                   for it in CFG["nav"][lang])
@@ -298,11 +309,11 @@ def page(lang, rel, title, desc, body, active="", ld=None, og=None):
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{ogimg}">{ldtag}<link rel="icon" href="{up}icon.svg"><link rel="manifest" href="{up}manifest.webmanifest"><link rel="apple-touch-icon" href="{up}icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@800&display=swap" rel="stylesheet">
 <style>{css()}</style>{ga}</head><body>
-<header><div class="in"><a class="lg" href="{sub}./">{CFG['logo_html']}</a><nav class="lang" aria-label="{T[lang]['lang']}">{langs}</nav></div>
+<header><div class="in"><a class="lg" href="{sub}./">{CFG['logo_html']}</a><nav class="lang" aria-label="{T[lang]['lang']}">{langs}{tiktok_link("tt")}</nav></div>
 <div class="srch"><input id="q" type="search" placeholder="{e(ui(lang)['q'])}" aria-label="{e(ui(lang)['q'])}" autocomplete="off"><div id="sug" hidden></div></div>
 <nav class="rub">{nav}</nav></header>
 <main>{bc}{body}{share_bar(canon, title, lang) if "/" in rel else ""}</main>
-<footer><div class="in">{foot}<p class="fx"><button type="button" data-install hidden>{ui(lang)['install']}</button>
+<footer><div class="in">{foot}<p class="fx">{tiktok_link("ttf", "TikTok")}<button type="button" data-install hidden>{ui(lang)['install']}</button>
 <a href="https://www.google.com/preferences/source?q={CFG['site'].split('//')[1].strip('/')}" target="_blank" rel="noopener">{ui(lang)['pref']}</a></p></div></footer>
 {site_js(sub, lang, up)}</body></html>"""
 
@@ -331,7 +342,7 @@ def css():
     return f"""body{{margin:0;background:{c['page']};color:#151a22;font:16px/1.55 Inter,system-ui,sans-serif}}a{{color:{c['link']}}}
 header{{background:{c['bg']};padding:14px 16px 12px;position:relative}}header .in{{max-width:860px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}}
 .lg{{color:#fff;text-decoration:none;font:800 26px 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}}.lg span{{color:{c['accent']}}}
-.lang{{display:flex;gap:4px}}.lang a{{color:#fff;opacity:.7;text-decoration:none;font:700 12px Inter;padding:4px 7px;border-radius:6px;border:1px solid #ffffff40}}.lang a.on{{opacity:1;background:#ffffff26}}
+.lang{{display:flex;gap:4px}}.lang a{{color:#fff;opacity:.7;text-decoration:none;font:700 12px Inter;padding:4px 7px;border-radius:6px;border:1px solid #ffffff40}}.lang a.on{{opacity:1;background:#ffffff26}}.lang{{align-items:center}}.lang a.tt{{opacity:1;display:flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;margin-left:4px;border:0;border-radius:50%;background:#010101}}.fx .ttf{{display:inline-flex;align-items:center;gap:6px;background:#010101}}
 .rub{{display:flex;gap:8px;overflow-x:auto;max-width:860px;margin:12px auto 0;scrollbar-width:none}}
 .rub a{{flex:none;color:#fff;background:#ffffff1f;border-radius:99px;padding:6px 13px;font:600 14px Inter;text-decoration:none}}.rub a.on{{background:{c['accent']};color:{c['bg']}}}
 main{{max-width:860px;margin:0 auto;padding:6px 16px 40px}}
