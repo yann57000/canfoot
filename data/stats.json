@@ -1,12 +1,30 @@
 {
- "ts": "2027-01-02T05:51:34+00:00",
+ "ts": "2027-01-02T12:26:42+00:00",
  "site": {
   "erreur": "GOATCOUNTER_TOKEN ou SITE_GC absent"
  },
  "meta": {
   "instagram_abonnes": 0,
-  "instagram_posts": 4,
+  "instagram_posts": 6,
   "instagram_posts_recents": [
+   {
+    "date": "2027-01-02T12:26:30+0000",
+    "type": "REELS",
+    "texte": "🥊 Badou Zaki ou Ahmed Faras ?\n\n1️⃣ Badou Zaki\n2️⃣ Ahmed Faras\n\nLes deux fiches complètes s",
+    "likes": 0,
+    "commentaires": 0,
+    "lien": "https://www.instagram.com/reel/DhsX5LATEtu/",
+    "insights_erreur": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtr"
+   },
+   {
+    "date": "2027-01-02T07:30:13+0000",
+    "type": "REELS",
+    "texte": "🏆 Hossam Hassan — Égypte · 1985–2006\n\nAvant-centre légendaire des Pharaons, champion d'Afr",
+    "likes": 0,
+    "commentaires": 0,
+    "lien": "https://www.instagram.com/reel/Dhr1_DroHAR/",
+    "insights_erreur": "{\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtr"
+   },
    {
     "date": "2027-01-01T20:31:51+0000",
     "type": "REELS",
@@ -48,8 +66,8 @@
   "facebook_erreur": "{\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https:\\/\\/developers.facebook.com\\/docs\\/apps\\/review\\/login-permissions#manage-pages and https:\\/\\/developers.facebook.com\\/docs\\/apps\\/review\\/feature#re"
  },
  "tiktok": {
-  "compte_erreur": "{\"data\":{},\"error\":{\"code\":\"scope_not_authorized\",\"message\":\"The user did not authorize the scope required for completing this request.\",\"log_id\":\"202701020551366C4C44A08514051E44D5\"}} (autorisation user.info.stats nécessaire)",
-  "videos_erreur": "HTTP 401 video/list/?fields=id,title,create_time,view_count,like_count,comment_count,share_count,duration,share_url : {\"data\":{},\"error\":{\"code\":\"scope_not_authorized\",\"message\":\"The user did not authorize the scope required for completing this request.\",\"log_id\":\"202701020551369B6F115C71B54F17726E\" (autorisation video.list nécessaire)"
+  "compte_erreur": "{\"data\":{},\"error\":{\"code\":\"scope_not_authorized\",\"message\":\"The user did not authorize the scope required for completing this request.\",\"log_id\":\"20270102122644B24DE12969FC8D82AA36\"}} (autorisation user.info.stats nécessaire)",
+  "videos_erreur": "HTTP 401 video/list/?fields=id,title,create_time,view_count,like_count,comment_count,share_count,duration,share_url : {\"data\":{},\"error\":{\"code\":\"scope_not_authorized\",\"message\":\"The user did not authorize the scope required for completing this request.\",\"log_id\":\"202701021226440844B1A4AB17176ACD1D\" (autorisation video.list nécessaire)"
  },
  "history": [
   {
