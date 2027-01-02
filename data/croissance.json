@@ -1,0 +1,57 @@
+{
+ "_aide": "Mémoire de la cellule croissance entre deux passages.",
+ "objectifs": {
+  "avant_CAN_2027": "Mesurer d'abord : chiffres de visites dans stats.json ; puis viser une hausse hebdomadaire régulière des visites et des abonnés (objectifs chiffrés fixés dès la première semaine de données)."
+ },
+ "releves": [
+  {
+   "jour": "2027-01-02",
+   "canfoot": {
+    "visites": null,
+    "instagram_abonnes": 0,
+    "facebook_abonnes": 0,
+    "tiktok": null
+   },
+   "xibaarfoot": {
+    "visites": null,
+    "instagram_abonnes": 5,
+    "facebook_abonnes": 1,
+    "tiktok": null
+   },
+   "remarque": "Visites et TikTok indisponibles (accès manquants)."
+  }
+ ],
+ "actions": [
+  {
+   "date": "2027-01-02",
+   "site": "canfoot",
+   "action": "Titre de stades.html corrigé : la coupe automatique affichait « les 8 stades au Kenya » (faux : Kenya, Tanzanie, Ouganda)."
+  },
+  {
+   "date": "2027-01-02",
+   "site": "canfoot",
+   "action": "Titres SEO plus descriptifs pour stars.html, legends.html, pays.html (FR et EN), h1 inchangés."
+  },
+  {
+   "date": "2027-01-02",
+   "site": "les deux",
+   "action": "Première data/strategie.json (v1, hypothèses sans données)."
+  },
+  {
+   "date": "2027-01-02",
+   "site": "les deux",
+   "action": "Vérification des horaires programmés : aucun conflit de moins de 3 h entre carrousels ou entre reels."
+  }
+ ],
+ "a_surveiller": [
+  "seo.py (short_title) retire les derniers éléments d'une énumération : peut changer le sens d'un titre. Garder les titres sources sous 65 caractères hors marque.",
+  "Aucun moteur ne lit encore data/strategie.json : proposer à Yann de le brancher dans les rédactions."
+ ],
+ "propositions_en_attente": [
+  {
+   "date": "2027-01-02",
+   "objet": "Accès statistiques",
+   "detail": "Ajouter GOATCOUNTER_TOKEN dans les secrets des deux dépôts ; autorisations Facebook (pages_read_user_content / instagram_manage_insights) ; relancer « Connexion TikTok » avec user.info.stats et video.list."
+  }
+ ]
+}

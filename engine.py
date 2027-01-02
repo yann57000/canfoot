@@ -472,11 +472,11 @@ def update_people_news(people, lang, offline, per_run=4):
     return store
 
 
-PT = {"fr": {"stars": "Les stars de la CAN 2027", "stars_sub": "Les joueurs à suivre, sous réserve de la qualification de leur pays. Clique pour la fiche complète et l'actu du joueur.",
+PT = {"fr": {"stars": "Les stars de la CAN 2027", "stars_t": "Stars de la CAN 2027 : les joueurs africains à suivre", "legends_t": "Légendes de la CAN : les plus grands joueurs de l'histoire", "stars_sub": "Les joueurs à suivre, sous réserve de la qualification de leur pays. Clique pour la fiche complète et l'actu du joueur.",
              "legends": "Les légendes de la CAN", "legends_sub": "Les joueurs qui ont écrit l'histoire de la Coupe d'Afrique, pays par pays. Clique pour savoir pourquoi ils sont entrés dans la légende.",
              "news": "Son actu", "why": "Pourquoi c'est une légende", "pal": "Palmarès et records", "allstars": "← Toutes les stars", "alllegends": "← Toutes les légendes",
              "others": "Les autres stars", "same": "Autres légendes"},
-      "en": {"stars": "AFCON 2027 stars", "stars_sub": "The players to watch, subject to their country qualifying. Tap for the full profile and the player's latest news.",
+      "en": {"stars": "AFCON 2027 stars", "stars_t": "AFCON 2027 stars: the African players to watch", "legends_t": "AFCON legends: the greatest players of all time", "stars_sub": "The players to watch, subject to their country qualifying. Tap for the full profile and the player's latest news.",
              "legends": "AFCON legends", "legends_sub": "The players who wrote Africa Cup of Nations history, country by country. Tap to find out why they became legends.",
              "news": "Latest news", "why": "Why he is a legend", "pal": "Honours and records", "star_title": "{n} · AFCON 2027 · {c}", "allstars": "← All stars", "alllegends": "← All legends",
              "others": "Other stars", "same": "More legends"}}
@@ -504,7 +504,7 @@ def people_pages(lang, offline, urls, base_out):
     body = f'<section class="hero"><h1>{L["stars"]}</h1><p>{L["stars_sub"]}</p></section><div class="grid">{grid}</div>'
     if stars:
         with open(os.path.join(base_out, "stars.html"), "w", encoding="utf-8") as f:
-            f.write(page(lang, "stars.html", f'{L["stars"]} | {name}', L["stars_sub"], body, "stars.html"))
+            f.write(page(lang, "stars.html", f'{L.get("stars_t", L["stars"])} | {name}', L["stars_sub"], body, "stars.html"))
         urls.append(CFG["site"] + lang_prefix(lang) + "stars.html")
     for p in stars:
         news = pn.get(p["slug"], {}).get("items", [])
@@ -533,7 +533,7 @@ def people_pages(lang, offline, urls, base_out):
                   + "".join(card(p, f'legends/{p["slug"]}.html', p["era"]) for p in grp) + "</div>" for c, grp in by.items())
     body = f'<section class="hero"><h1>{L["legends"]}</h1><p>{L["legends_sub"]}</p></section>{sec}'
     with open(os.path.join(base_out, "legends.html"), "w", encoding="utf-8") as f:
-        f.write(page(lang, "legends.html", f'{L["legends"]} | {name}', L["legends_sub"], body, "legends.html"))
+        f.write(page(lang, "legends.html", f'{L.get("legends_t", L["legends"])} | {name}', L["legends_sub"], body, "legends.html"))
     urls.append(CFG["site"] + lang_prefix(lang) + "legends.html")
     for p in legends:
         pal = "".join(f"<li>{e(k)}</li>" for k in p["palmares"][lang])
@@ -552,10 +552,10 @@ def people_pages(lang, offline, urls, base_out):
         urls.append(CFG["site"] + lang_prefix(lang) + rel)
 
 
-TT = {"fr": {"idx": "Les sélections de la CAN", "idx_sub": "Le surnom de chaque équipe, son histoire et son palmarès dans la compétition, et toute son actu.",
+TT = {"fr": {"idx": "Les sélections de la CAN", "idx_t": "Sélections de la CAN : surnoms, palmarès et histoire", "idx_sub": "Le surnom de chaque équipe, son histoire et son palmarès dans la compétition, et toute son actu.",
               "nick": "Pourquoi ce surnom ?", "pal": "Palmarès à la CAN", "titles": "Titres", "finals": "Finales perdues", "none": "Aucun", "hist": "Son histoire dans la compétition",
               "leg": "Ses légendes", "stars": "Ses stars", "news": "Son actu", "all": "← Toutes les sélections"},
-      "en": {"idx": "AFCON nations", "idx_sub": "Each team's nickname, its history and record in the competition, and all its news.",
+      "en": {"idx": "AFCON nations", "idx_t": "AFCON nations: nicknames, records and history", "idx_sub": "Each team's nickname, its history and record in the competition, and all its news.",
               "nick": "Where does the nickname come from?", "pal": "AFCON record", "titles": "Titles", "finals": "Lost finals", "none": "None", "hist": "Its AFCON story",
               "leg": "Its legends", "stars": "Its stars", "news": "Latest news", "all": "← All nations"}}
 
@@ -651,7 +651,7 @@ def team_pages(lang, urls, base_out, news):
         urls.append(CFG["site"] + lang_prefix(lang) + rel)
     body = f'<section class="hero"><h1>{L["idx"]}</h1><p>{L["idx_sub"]}</p></section><div class="grid">{"".join(cards)}</div>'
     with open(os.path.join(base_out, "pays.html"), "w", encoding="utf-8") as f:
-        f.write(page(lang, "pays.html", f'{L["idx"]} | {name}', L["idx_sub"], body, "pays.html"))
+        f.write(page(lang, "pays.html", f'{L.get("idx_t", L["idx"])} | {name}', L["idx_sub"], body, "pays.html"))
     urls.append(CFG["site"] + lang_prefix(lang) + "pays.html")
 
 

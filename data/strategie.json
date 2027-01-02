@@ -1,0 +1,53 @@
+{
+ "maj": "2027-01-02",
+ "source": "cellule croissance",
+ "note": "Version 1 (2 janvier 2027). Pas encore de données de trafic ni d'engagement fiables (GoatCounter, TikTok et Facebook non autorisés ; likes Instagram à 0-1) : priorités fondées sur l'intention de recherche et le calendrier, à réviser dès que data/stats.json aura des chiffres.",
+ "sujets_prioritaires": [
+  "Pays qualifiés et chances de qualification CAN 2027 (pages pays-qualifies et chances-qualification à relier depuis chaque article d'éliminatoires)",
+  "Billets, visa, Fan ID pour le Kenya, la Tanzanie et l'Ouganda (ne jamais inventer de date de vente ni de prix)",
+  "Où regarder la CAN 2027 (chaînes TV par pays)",
+  "Calendrier, stades et villes hôtes",
+  "Stars africaines en forme en Europe, reliées à leur fiche joueur et à leur sélection",
+  "Histoire de la CAN : finales, légendes, polémiques (format qui sert aussi les réseaux)"
+ ],
+ "formats_a_privilegier": [
+  "Pages-réponses qui répondent à une question précise dans le titre (où, quand, combien, qui)",
+  "Listes à jour (qualifiés, buteurs, stades)",
+  "Carrousels récit en 5-8 images",
+  "Quiz et duels de légendes"
+ ],
+ "formats_a_eviter": [
+  "Titres vagues sans mot-clé (ex. « Les légendes de la CAN » seul)",
+  "Articles sans lien vers une page pays, joueur ou guide"
+ ],
+ "pays_a_cibler": [
+  "Sénégal",
+  "Maroc",
+  "Côte d'Ivoire",
+  "Cameroun",
+  "France (diaspora)",
+  "Kenya",
+  "Tanzanie",
+  "Ouganda"
+ ],
+ "series_a_lancer": [
+  "« Qualifié ou pas ? » : un pays par jour avec ses chances de qualification",
+  "« J-… avant la CAN 2027 » hebdomadaire"
+ ],
+ "heures_publication_utc": {
+  "carrousel": [
+   "12:30",
+   "17:30"
+  ],
+  "reel": [
+   "18:00",
+   "19:30"
+  ],
+  "tiktok": [
+   "17:00",
+   "20:00"
+  ],
+  "remarque": "Heures actuelles conservées faute de données ; à tester quand les stats arriveront."
+ },
+ "maillage": "Chaque article doit lier au moins une page pays (/pays/xx.html), une page guide (calendrier, billets-visa, can-tv ou pays-qualifies) et, si un joueur est cité, sa fiche /stars/."
+}
